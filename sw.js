@@ -1,11 +1,10 @@
-const CACHE_NAME = "fasikaw-tech-v1";
+const CACHE_NAME = "fasikaw-tech-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
-  "./dld-quiz.html",
-  "./style.css",
-  "./script.js"
+  "./dld-quiz.html"
 ];
+
 
 // Install event: አስፈላጊ ፋይሎችን ያስቀምጣል
 self.addEventListener("install", (event) => {
