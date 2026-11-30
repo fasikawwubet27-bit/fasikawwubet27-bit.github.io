@@ -11,6 +11,8 @@
   <meta name="google-site-verification" content="2Y_Khya-_8IvvXuz" />
   <meta name="description" content="Fasikaw Tech - International Laptop & Smartphone Store in Bishoftu, plus Java OOP & C++ Programming Tutorials." />
   <title>Fasikaw Tech | Laptop, Smartphone Store & Programming Academy</title>
+      <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
@@ -127,5 +129,12 @@
 <footer>
   &copy; 2026 Fasikaw Tech. All Rights Reserved. | Hosted Free Forever on GitHub Pages.
 </footer>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Fasikaw Tech App Ready!"))
+      .catch((err) => console.log("SW Error:", err));
+  }
+</script>
 </body>
 </html>
