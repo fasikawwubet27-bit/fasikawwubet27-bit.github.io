@@ -56,19 +56,20 @@
     </div>
 
     <!-- መጽሐፉ/ስላይዱ እዚያው የሚነበብበት ስክሪን -->
+      <!-- መጽሐፉ/ስላይዱ እዚያው የሚነበብበት ስክሪን -->
     <iframe id="oopViewer" 
         src="https://google.com" 
-        style="width: 100%; height: 500px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;" 
-        allowfullscreen="true">
+        style="width: 100%; height: 500px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;">
     </iframe>
 </div>
 
 <script>
 function openOopSlide(fileId) {
-    document.getElementById('oopViewer').src = 'https://docs.google.com/presentation/d/' + fileId + '/preview';
-    document.getElementById('oopFullLink').href = 'https://docs.google.com/presentation/d/' + fileId + '/edit?usp=sharing';
+    document.getElementById('oopViewer').src = 'https://google.com' + fileId;
+    document.getElementById('oopFullLink').href = 'https://google.com' + fileId + '/edit?usp=sharing';
 }
 </script>
+
         <div class="card">
     <div class="card-tag">Database Systems (PPT)</div>
     <h3>FDBS All-in-One Lecture Slides</h3>
