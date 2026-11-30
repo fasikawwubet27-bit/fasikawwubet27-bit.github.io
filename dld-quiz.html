@@ -41,34 +41,36 @@
       <p class="section-subtitle">Select a module or link your uploaded HTML/PDF quiz files here.</p>
 
       <div class="cards-grid">
- <div class="card" style="grid-column: 1 / -1;">
+<div class="card" style="grid-column: 1 / -1;">
     <div class="card-tag">Java OOP Course (Read Online)</div>
-    <h3>Object-Oriented Programming (OOP) — Course Slides</h3>
-    <p>ከታች ካሉት ምዕራፎች ውስጥ የሚፈልጉትን ቁልፍ ሲነኩ እዚያው ስክሪን ላይ ይከፈታል፦</p>
+    <h3>Object-Oriented Programming (OOP) — Chapters 1 to 6</h3>
+    <p>ከታች ካሉት 5 ምዕራፎች ውስጥ የሚፈልጉትን ቁልፍ ሲነኩ እዚያው ስክሪን ላይ ይከፈታል፦</p>
 
-    <!-- የምዕራፍ መምረጫ ቁልፎች -->
+    <!-- የ5ቱ ምዕራፎች መምረጫ ቁልፎች -->
     <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0;">
-        <button class="btn btn-small" onclick="openOopSlide('1zB3cqcwMi_COpU52qZbcwIgRA4EEl0qi')">Chapter 1: Intro to OOP</button>
-        <button class="btn btn-small" onclick="openOopSlide('1SFdns_O6EOpDhEMkrw3Mkt7NfVjvTfzr')">Chapter 2: Objects &amp; Classes</button>
-        <button class="btn btn-small" onclick="openOopSlide('17YdWvlE0HcNKn_Xj3TJtXJOqgUeEsoJH')">Chapter 3: Inheritance</button>
-        <button class="btn btn-small" onclick="openOopSlide('1J_3wykV247ucfsIANp602UgDbSuSBUez')">Chapter 5 / 6 Slides</button>
-        <a id="oopFullLink" href="https://google.com" target="_blank" class="btn btn-small" style="background:#0f172a; color:#ffffff;">Open Full Screen ↗</a>
+        <button class="btn btn-small" onclick="openOopPdf('1RkEwVbCuLNpsL-bhSn3vqzcKJ0TE77pi')">Chapter 1: Intro to OOP</button>
+        <button class="btn btn-small" onclick="openOopPdf('1CjfjhYuFuo4lUyKXSSBg0o0UCNR4rH6y')">Chapter 2: Objects &amp; Classes</button>
+        <button class="btn btn-small" onclick="openOopPdf('1CJ_4-JQNsTGe-4ePFmwPC7zWhZOwSJ2I')">Chapter 3: Inheritance</button>
+        <button class="btn btn-small" onclick="openOopPdf('1nRaKQTLUhmTPuxlXUmt1mMNkfSQuVH0v')">Chapter 5: Packages</button>
+        <button class="btn btn-small" onclick="openOopPdf('1cHSPPfoNRiqm_cxd2Xo3kXD7qkkVAyyZ')">Chapter 6: Collections</button>
+        <a id="oopFullLink" href="https://google.com" target="_blank" class="btn btn-small" style="background:#0f172a; color:#ffffff;">Open Full Screen / Download ↗</a>
     </div>
 
-    <!-- መጽሐፉ/ስላይዱ እዚያው የሚነበብበት ስክሪን -->
-      <!-- መጽሐፉ/ስላይዱ እዚያው የሚነበብበት ስክሪን -->
+    <!-- PDF መጽሐፉ እዚያው የሚነበብበት ስክሪን -->
     <iframe id="oopViewer" 
         src="https://google.com" 
-        style="width: 100%; height: 500px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;">
+        style="width: 100%; height: 550px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;" 
+        allowfullscreen="true">
     </iframe>
 </div>
 
 <script>
-function openOopSlide(fileId) {
-    document.getElementById('oopViewer').src = 'https://google.com' + fileId;
-    document.getElementById('oopFullLink').href = 'https://google.com' + fileId + '/edit?usp=sharing';
+function openOopPdf(fileId) {
+    document.getElementById('oopViewer').src = 'https://drive.google.com/file/d/' + fileId + '/preview';
+    document.getElementById('oopFullLink').href = 'https://drive.google.com/file/d/' + fileId + '/view?usp=sharing';
 }
 </script>
+
 
         <div class="card">
     <div class="card-tag">Database Systems (PPT)</div>
