@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.fasikawwubet27_bit.twa",
+        "sha256_cert_fingerprints": ["93:1E:40:BD:FD:C4:FA:D0:82:BD:E3:13:68:B0:27:59:DC:3F:AF:83:D0:B5:64:26:06:55:4C:28:A8:26:4A:97"]
+      }
+    }]
