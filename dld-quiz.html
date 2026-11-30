@@ -43,32 +43,32 @@
       <div class="cards-grid">
  <div class="card" style="grid-column: 1 / -1;">
     <div class="card-tag">Java OOP Course (Read Online)</div>
-    <h3>Object-Oriented Programming (OOP) — Chapters 1 to 6</h3>
+    <h3>Object-Oriented Programming (OOP) — Course Slides</h3>
     <p>ከታች ካሉት ምዕራፎች ውስጥ የሚፈልጉትን ቁልፍ ሲነኩ እዚያው ስክሪን ላይ ይከፈታል፦</p>
 
     <!-- የምዕራፍ መምረጫ ቁልፎች -->
     <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0;">
-        <button class="btn btn-small" onclick="openOopSlide('FILE_ID_1')">Chapter 1: Intro to OOP</button>
-        <button class="btn btn-small" onclick="openOopSlide('FILE_ID_2')">Chapter 2: Objects &amp; Classes</button>
-        <button class="btn btn-small" onclick="openOopSlide('FILE_ID_3')">Chapter 3: Inheritance</button>
-        <button class="btn btn-small" onclick="openOopSlide('FILE_ID_5')">Chapter 5: Packages</button>
-        <button class="btn btn-small" onclick="openOopSlide('FILE_ID_6')">Chapter 6: Collections</button>
+        <button class="btn btn-small" onclick="openOopSlide('1zB3cqcwMi_COpU52qZbcwIgRA4EEl0qi')">Chapter 1: Intro to OOP</button>
+        <button class="btn btn-small" onclick="openOopSlide('1SFdns_O6EOpDhEMkrw3Mkt7NfVjvTfzr')">Chapter 2: Objects &amp; Classes</button>
+        <button class="btn btn-small" onclick="openOopSlide('17YdWvlE0HcNKn_Xj3TJtXJOqgUeEsoJH')">Chapter 3: Inheritance</button>
+        <button class="btn btn-small" onclick="openOopSlide('1J_3wykV247ucfsIANp602UgDbSuSBUez')">Chapter 5 / 6 Slides</button>
+        <a id="oopFullLink" href="https://google.com" target="_blank" class="btn btn-small" style="background:#0f172a; color:#ffffff;">Open Full Screen ↗</a>
     </div>
 
     <!-- መጽሐፉ/ስላይዱ እዚያው የሚነበብበት ስክሪን -->
-    <iframe id="oopViewer" src="https://google.com" 
-        style="width: 100%; height: 480px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;" 
+    <iframe id="oopViewer" 
+        src="https://google.com" 
+        style="width: 100%; height: 500px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;" 
         allowfullscreen="true">
     </iframe>
 </div>
 
 <script>
 function openOopSlide(fileId) {
-    document.getElementById('oopViewer').src = 'https://google.com' + fileId + '/preview';
+    document.getElementById('oopViewer').src = 'https://docs.google.com/presentation/d/' + fileId + '/preview';
+    document.getElementById('oopFullLink').href = 'https://docs.google.com/presentation/d/' + fileId + '/edit?usp=sharing';
 }
 </script>
-
-
         <div class="card">
     <div class="card-tag">Database Systems (PPT)</div>
     <h3>FDBS All-in-One Lecture Slides</h3>
