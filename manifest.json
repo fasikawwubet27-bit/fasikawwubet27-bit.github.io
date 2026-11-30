@@ -1,22 +1,25 @@
 {
+  "id": "/index.html",
   "name": "Fasikaw Tech — E-Learning & CS Hub",
   "short_name": "Fasikaw Tech",
   "description": "Grade 9-12 Textbooks, Computer Science Courses, and Self-Grading Quizzes.",
-  "start_url": "./index.html",
+  "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#2563eb",
-  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icon-192.jpg",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
       "src": "icon-512.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
