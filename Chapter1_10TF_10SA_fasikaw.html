@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: Digital Systems - True/False & Short Answer Exam</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f0f4f8; color: #1e293b; margin: 0; padding: 15px; }
+  .container { max-width: 850px; margin: 0 auto; background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+  header { text-align: center; border-bottom: 3px solid #0f4c81; padding-bottom: 15px; margin-bottom: 20px; }
+  header h1 { color: #0f4c81; margin: 0 0 6px 0; font-size: 1.55rem; }
+  header p { color: #475569; margin: 0; font-size: 0.95rem; }
+  .section-title { background: #0f4c81; color: #fff; padding: 10px 15px; border-radius: 6px; margin: 25px 0 15px 0; font-size: 1.1rem; font-weight: 600; }
+  .question-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 15px; margin-bottom: 15px; transition: 0.2s; }
+  .q-text { font-weight: 600; font-size: 1rem; margin-bottom: 12px; line-height: 1.45; }
+  .tf-options { display: flex; gap: 15px; flex-wrap: wrap; }
+  .tf-label { display: flex; align-items: center; gap: 8px; background: #fff; border: 1.5px solid #94a3b8; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+  .tf-label:hover { border-color: #0f4c81; background: #eff6ff; }
+  input[type="radio"] { transform: scale(1.2); accent-color: #0f4c81; }
+  input[type="text"] { width: 100%; padding: 10px 12px; border: 1.5px solid #94a3b8; border-radius: 6px; font-size: 1rem; outline: none; }
+  input[type="text"]:focus { border-color: #0f4c81; box-shadow: 0 0 0 3px rgba(15,76,129,0.15); }
+  .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 0.92rem; line-height: 1.4; }
+  .correct-box { background: #dcfce7; border-left: 4px solid #16a34a; color: #14532d; }
+  .incorrect-box { background: #fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d; }
+  .btn-group { display: flex; gap: 12px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+  button { padding: 12px 26px; font-size: 1rem; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+  .submit-btn { background: #0f4c81; color: #fff; }
+  .submit-btn:hover { background: #0a365c; }
+  .reset-btn { background: #64748b; color: #fff; }
+  .reset-btn:hover { background: #475569; }
+  #result-banner { display: none; text-align: center; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.25rem; font-weight: 700; }
+  footer { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 2px solid #e2e8f0; font-weight: 700; color: #0f4c81; font-size: 1.05rem; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Chapter 1: Introduction to Digital Systems</h1>
+    <p>Interactive Exam (10 True/False &amp; 10 Short Answer Questions &bull; Total 100%)</p>
+  </header>
+
+  <form id="quizForm">
+    <div class="section-title">Part I: True or False (Questions 1–10 &bull; 5% each)</div>
+    <div id="tf-container"></div>
+
+    <div class="section-title">Part II: Short Answer (Questions 11–20 &bull; 5% each)</div>
+    <div id="sa-container"></div>
+
+    <div class="btn-group">
+      <button type="button" class="submit-btn" onclick="gradeExam()">Submit Exam (ውጤት ይታይ)</button>
+      <button type="button" class="reset-btn" onclick="resetExam()">Reset (እንደገና ጀምር)</button>
+    </div>
+  </form>
+
+  <div id="result-banner"></div>
+
+  <footer>prepared by fasikaw.w</footer>
+</div>
+
+<script>
+const tfQuestions = [
+  {
+    q: "1. Analog quantities vary over a continuous range of values rather than discrete steps.",
+    ans: "True",
+    exp: "True. Analog electronics deals with quantities (like temperature, time, and sound) that take on infinite continuous values."
+  },
+  {
+    q: "2. Noise (unwanted voltage fluctuations) affects digital data much more severely than analog signals.",
+    ans: "False",
+    exp: "False. One of the main advantages of digital data over analog is that noise does NOT affect digital data nearly as much as analog signals."
+  },
+  {
+    q: "3. In a negative logic system, a HIGH voltage level represents binary 1 and a LOW voltage level represents binary 0.",
+    ans: "False",
+    exp: "False. HIGH = 1 and LOW = 0 is positive logic; in negative logic, LOW = 1 and HIGH = 0."
+  },
+  {
+    q: "4. Voltage values falling between VL(max) and VH(min) are unacceptable for proper digital circuit operation.",
+    ans: "True",
+    exp: "True. Voltages in the unacceptable region (between VL(max) and VH(min)) can be unpredictably interpreted as either HIGH or LOW."
+  },
+  {
+    q: "5. In practice, rise time (tr) is measured from 10% to 90% of the pulse amplitude.",
+    ans: "True",
+    exp: "True. Rise time is measured from 10% to 90% of pulse amplitude to exclude nonlinearities at the bottom and top 10%."
+  },
+  {
+    q: "6. A clock waveform carries actual binary data such as letters and numbers.",
+    ans: "False",
+    exp: "False. The clock waveform is a periodic timing signal used for synchronization and does NOT carry information itself."
+  },
+  {
+    q: "7. Parallel data transfer is faster than serial data transfer at the same clock frequency, though it requires more lines.",
+    ans: "True",
+    exp: "True. Parallel transfer sends all bits simultaneously on separate lines in one time interval, whereas serial sends one bit at a time."
+  },
+  {
+    q: "8. An AND gate produces a HIGH (1) output when at least one of its inputs is HIGH.",
+    ans: "False",
+    exp: "False. An AND gate produces a HIGH output ONLY when ALL inputs are HIGH (producing HIGH when at least one input is HIGH describes an OR gate)."
+  },
+  {
+    q: "9. A GAL (Generic Array Logic) can be reprogrammed many times, whereas a PAL is programmed only once.",
+    ans: "True",
+    exp: "True. PAL is one-time programmable, while GAL is essentially a reprogrammable PAL."
+  },
+  {
+    q: "10. Very Large-Scale Integration (VLSI) describes fixed-function ICs with more than 100,000 equivalent gates per chip.",
+    ans: "False",
+    exp: "False. VLSI covers 10,000 to 100,000 gates; more than 100,000 gates per chip is classified as ULSI (Ultra Large-Scale Integration)."
+  }
+];
+
+const saQuestions = [
+  {
+    q: "11. What is the contraction of the words 'binary digit' called?",
+    keywords: ["bit"],
+    displayAns: "Bit",
+    exp: "Each of the two digits in the binary system (0 and 1) is called a bit (binary digit)."
+  },
+  {
+    q: "12. What is the interdisciplinary field that combines both mechanical and electronic components (such as robotic arms and washing machines)?",
+    keywords: ["mechatronics", "mechatronic"],
+    displayAns: "Mechatronics",
+    exp: "Mechatronics is the interdisciplinary field comprising both mechanical and electronic components."
+  },
+  {
+    q: "13. Calculate the frequency (in Hz) of a periodic digital waveform with a period T = 10 ms.",
+    keywords: ["100"],
+    displayAns: "100 Hz",
+    exp: "f = 1 / T = 1 / (10 × 10^-3 s) = 100 Hz."
+  },
+  {
+    q: "14. A periodic waveform has a pulse width (tW) of 25 µs and a period (T) of 150 µs. What is its duty cycle (in %)?",
+    keywords: ["16.6", "16.7", "16.67"],
+    displayAns: "16.67%",
+    exp: "Duty cycle = (tW / T) × 100% = (25 µs / 150 µs) × 100% = 16.67%."
+  },
+  {
+    q: "15. How long (in µs) does it take to serially transfer 8 bits using a 1 MHz reference clock?",
+    keywords: ["8"],
+    displayAns: "8 µs",
+    exp: "Period T = 1 / 1 MHz = 1 µs per bit. For 8 bits serially: 8 × 1 µs = 8 µs."
+  },
+  {
+    q: "16. Which basic logic circuit implements the NOT function by changing one logic level to the opposite level?",
+    keywords: ["inverter"],
+    displayAns: "Inverter",
+    exp: "The NOT function is implemented by a logic circuit known as an inverter."
+  },
+  {
+    q: "17. Which logic circuit converts coded information (such as binary) into a noncoded form (such as lighting a 7-segment decimal display)?",
+    keywords: ["decoder"],
+    displayAns: "Decoder",
+    exp: "A decoder converts coded information (like binary) into a noncoded form (like decimal digits on a 7-segment display)."
+  },
+  {
+    q: "18. Which data-selection logic circuit switches digital data from several input lines onto a single output line?",
+    keywords: ["multiplexer", "mux"],
+    displayAns: "Multiplexer (MUX)",
+    exp: "A multiplexer (MUX) switches digital data from multiple input lines onto a single output line in a specified time sequence."
+  },
+  {
+    q: "19. What is a bistable logic circuit capable of storing only one bit (1 or 0) at a time called?",
+    keywords: ["flip-flop", "flip flop", "flipflop"],
+    displayAns: "Flip-flop",
+    exp: "A flip-flop is a bistable logic circuit that stores a single bit (either 1 or 0)."
+  },
+  {
+    q: "20. Which widely used test and measurement instrument traces the graph of a measured electrical signal on its screen?",
+    keywords: ["oscilloscope", "scope"],
+    displayAns: "Oscilloscope (Scope)",
+    exp: "An oscilloscope (scope) is a graph-displaying instrument that traces electrical waveforms on its screen for testing and troubleshooting."
+  }
+];
+
+function renderQuiz() {
+  const tfDiv = document.getElementById("tf-container");
+  tfQuestions.forEach((item, idx) => {
+    tfDiv.innerHTML += `
+      <div class="question-card" id="tf-card-${idx}">
+        <div class="q-text">${item.q}</div>
+        <div class="tf-options">
+          <label class="tf-label"><input type="radio" name="tf_${idx}" value="True"> True</label>
+          <label class="tf-label"><input type="radio" name="tf_${idx}" value="False"> False</label>
+        </div>
+        <div class="feedback" id="tf-fb-${idx}"></div>
+      </div>`;
+  });
+
+  const saDiv = document.getElementById("sa-container");
+  saQuestions.forEach((item, idx) => {
+    saDiv.innerHTML += `
+      <div class="question-card" id="sa-card-${idx}">
+        <div class="q-text">${item.q}</div>
+        <input type="text" id="sa-input-${idx}" placeholder="Type your answer here...">
+        <div class="feedback" id="sa-fb-${idx}"></div>
+      </div>`;
+  });
+}
+
+function gradeExam() {
+  let correctCount = 0;
+  const total = tfQuestions.length + saQuestions.length;
+
+  tfQuestions.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="tf_${idx}"]:checked`);
+    const fb = document.getElementById(`tf-fb-${idx}`);
+    fb.style.display = "block";
+    if (selected && selected.value === item.ans) {
+      correctCount++;
+      fb.className = "feedback correct-box";
+      fb.innerHTML = `<strong>&#10004; Correct!</strong> ${item.exp}`;
+    } else {
+      fb.className = "feedback incorrect-box";
+      fb.innerHTML = `<strong>&#10008; Incorrect (Correct Answer: ${item.ans}).</strong> ${item.exp}`;
+    }
+  });
+
+  saQuestions.forEach((item, idx) => {
+    const userVal = document.getElementById(`sa-input-${idx}`).value.trim().toLowerCase();
+    const fb = document.getElementById(`sa-fb-${idx}`);
+    fb.style.display = "block";
+    const isMatch = userVal.length > 0 && item.keywords.some(kw => userVal.includes(kw));
+    if (isMatch) {
+      correctCount++;
+      fb.className = "feedback correct-box";
+      fb.innerHTML = `<strong>&#10004; Correct! (Answer: ${item.displayAns})</strong> &mdash; ${item.exp}`;
+    } else {
+      fb.className = "feedback incorrect-box";
+      fb.innerHTML = `<strong>&#10008; Incorrect (Expected Answer: ${item.displayAns})</strong> &mdash; ${item.exp}`;
+    }
+  });
+
+  const percentage = ((correctCount / total) * 100).toFixed(1);
+  const banner = document.getElementById("result-banner");
+  banner.style.display = "block";
+  banner.style.background = percentage >= 50 ? "#dcfce7" : "#fee2e2";
+  banner.style.color = percentage >= 50 ? "#14532d" : "#7f1d1d";
+  banner.style.border = percentage >= 50 ? "2px solid #16a34a" : "2px solid #dc2626";
+  banner.innerHTML = `Final Result: ${correctCount} / ${total} &nbsp;|&nbsp; Total Score: ${percentage}%`;
+  banner.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetExam() {
+  document.getElementById("quizForm").reset();
+  document.querySelectorAll(".feedback").forEach(el => { el.style.display = "none"; });
+  document.getElementById("result-banner").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

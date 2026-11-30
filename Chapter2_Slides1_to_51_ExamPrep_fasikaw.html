@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 Exam Prep Quiz (Slides 1–51) - Prepared by fasikaw.w</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1e293b;
+    margin: 0;
+    padding: 16px;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #ffffff;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 4px 0;
+    font-size: 14px;
+    opacity: 0.92;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  .quiz-body {
+    padding: 20px;
+  }
+  .question-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .question-title {
+    font-weight: 700;
+    font-size: 15.5px;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14.5px;
+    transition: all 0.15s ease;
+  }
+  .option-label:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  .option-label input[type="radio"] {
+    margin-top: 4px;
+    transform: scale(1.15);
+    accent-color: #1d4ed8;
+    cursor: pointer;
+  }
+  .option-correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    font-weight: 600;
+  }
+  .option-wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+  }
+  .explanation {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #1e3a8a;
+  }
+  .actions {
+    text-align: center;
+    margin: 24px 0 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 13px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-submit {
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+  .btn-submit:hover {
+    background: #1e40af;
+  }
+  .btn-reset {
+    background: #64748b;
+    color: #ffffff;
+  }
+  .btn-reset:hover {
+    background: #475569;
+  }
+  #resultBox {
+    display: none;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    background: #f0fdf4;
+    border: 2px solid #16a34a;
+  }
+  #resultBox h2 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    color: #15803d;
+  }
+  #resultBox p {
+    margin: 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .footer {
+    background: #0f172a;
+    color: #f8fafc;
+    text-align: center;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>CHAPTER TWO: Number Systems, Operations &amp; Codes</h1>
+    <p>Conceptual &amp; Exam-Focused Practice Test (Slides 1 – 51)</p>
+    <div class="badge">20 Questions • Click Answers &amp; Submit for 100% Score</div>
+  </div>
+
+  <div class="quiz-body">
+    <div id="resultBox">
+      <h2 id="scorePercent">Final Score: 0%</h2>
+      <p id="scoreDetail">You answered 0 out of 20 questions correctly.</p>
+      <p id="gradeRemark"></p>
+    </div>
+
+    <form id="quizForm">
+      <div id="questionsContainer"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-submit" onclick="gradeQuiz()">Submit Exam (ውጤት ይታይ)</button>
+        <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz (እንደገና ጀምር)</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="footer">
+    prepared by fasikaw.w
+  </div>
+</div>
+
+<script>
+const quizData = [{'q': "1. What fundamentally defines a number system's 'radix' or 'base', and how does it govern the positional weight of digits?", 'options': ['It represents the maximum single digit allowed, while positional weights increase linearly by adding the radix from right to left.', "It represents the total number of unique symbols used in the system, and each digit's positional weight is a power of that radix.", 'It defines the number of bits required to store a sign, with positional weights decreasing from right to left.', 'It indicates the maximum value of a byte, where all positions share an identical constant weight.'], 'ans': 1, 'exp': "A number system's radix (base) equals the total count of unique digits/symbols (e.g., 10 for decimal, 2 for binary), and the weight of each position is determined by raising the radix to the position's power."}, {'q': '2. Why do fractional digits to the right of a decimal or binary point carry negative exponent weights (such as 10⁻¹ or 2⁻¹)?', 'options': ['Because fractional numbers always represent negative signed integers in digital hardware.', 'Because moving one position to the right divides the place value by the base (radix), decreasing the exponent by 1 at each step.', 'Because negative exponents prevent rounding errors when converting non-terminating fractions.', 'Because the Most Significant Bit (MSB) of any fraction is always assigned a negative sign.'], 'ans': 1, 'exp': 'Moving left multiplies by the base (increasing exponent: ..., 2², 2¹, 2⁰), while moving right divides by the base (decreasing exponent: 2⁻¹, 2⁻², 2⁻³, ...).'}, {'q': "3. Using the positional weight structure of decimal numbers, what is the exact mathematical value represented by the digit '9' in 67.924?", 'options': ['9 × 10⁰ = 9', '9 × 10⁻¹ = 0.9', '9 × 10⁻² = 0.09', '9 × 2⁻¹ = 4.5'], 'ans': 1, 'exp': 'The digit 9 is immediately to the right of the decimal point in the tenths position, which carries a weight of 10⁻¹ (0.1), giving 9 × 0.1 = 0.9.'}, {'q': '4. If a digital counter uses n = 6 bits to count binary sequences starting from 0, what is the largest decimal number it can represent and how many total unique states exist?', 'options': ['Largest number = 64; Total states = 63', 'Largest number = 63; Total states = 64', 'Largest number = 31; Total states = 32', 'Largest number = 127; Total states = 128'], 'ans': 1, 'exp': 'With n bits, the largest unsigned decimal number is 2ⁿ - 1 = 2⁶ - 1 = 63, while the total number of unique combinations (including 0) is 2ⁿ = 64.'}, {'q': '5. In a mixed binary number containing both integer and fractional parts (e.g., 1011.0101₂), which bit positions correspond to the Most Significant Bit (MSB) and Least Significant Bit (LSB)?', 'options': ['MSB is the bit immediately left of the binary point (2⁰); LSB is immediately right of the binary point (2⁻¹).', 'MSB is the left-most bit with the highest positive power of 2; LSB is the right-most bit with the lowest (most negative) power of 2.', 'MSB is always a 1 regardless of position; LSB is always a 0.', 'MSB is the right-most fractional bit; LSB is the left-most whole-number bit.'], 'ans': 1, 'exp': 'Across any weighted binary number, the left-most bit carries the largest weight (MSB) and the right-most bit carries the smallest weight (LSB).'}, {'q': '6. What is the exact decimal equivalent of the mixed binary number 10.111₂?', 'options': ['2.625', '2.750', '2.875', '3.375'], 'ans': 2, 'exp': '10.111₂ = (1 × 2¹) + (0 × 2⁰) + (1 × 2⁻¹) + (1 × 2⁻²) + (1 × 2⁻³) = 2 + 0 + 0.5 + 0.25 + 0.125 = 2.875.'}, {'q': '7. Why does converting the decimal fraction 0.3125₁₀ to binary terminate cleanly in 4 steps (0.0101₂), whereas 0.827₁₀ does not terminate cleanly?', 'options': ['Because 0.3125 is smaller than 0.5, whereas 0.827 is larger than 0.5.', 'Because 0.3125 = 5/16 has a denominator that is an exact power of 2 (2⁴), whereas 0.827 = 827/1000 contains factors of 5 that never divide evenly by 2.', 'Because repeated multiplication by 2 only works for even decimal digits.', 'Because binary fractions cannot represent numbers greater than 0.75.'], 'ans': 1, 'exp': 'Only fractions whose simplified denominator is a power of 2 (2, 4, 8, 16, ...) terminate in binary; factors of 5 in the denominator create non-terminating repeating binary fractions.'}, {'q': '8. During the repeated division-by-2 method for converting a decimal integer to binary, why is the very first remainder recorded as the Least Significant Bit (LSB)?', 'options': ['Because the first division tests whether the original number is odd or even, which determines the 2⁰ (units) place.', 'Because the first division always yields the largest quotient.', 'Because remainders must be read from top to bottom to preserve sign.', 'Because the 2⁰ bit is only used for negative numbers.'], 'ans': 0, 'exp': 'Dividing by 2 separates the 2⁰ (1s) remainder first; each subsequent division shifts right by one power of 2 until the final remainder yields the highest power of 2 (MSB).'}, {'q': '9. When adding three binary bits in a single column (a bit from each operand plus a carry-in of 1, i.e., 1 + 1 + 1), what sum and carry-out are generated?', 'options': ['Sum = 0, Carry-out = 1', 'Sum = 1, Carry-out = 0', 'Sum = 1, Carry-out = 1', 'Sum = 0, Carry-out = 0'], 'ans': 2, 'exp': 'In decimal, 1 + 1 + 1 = 3, which is 11₂ in binary—producing a sum bit of 1 in the current column and a carry-out of 1 to the next column left.'}, {'q': '10. In binary subtraction, when you try to subtract 1 from 0 (0 - 1) and borrow 1 from the next column to the left, why does the current column become 10₂ (decimal 2)?', 'options': ['Because borrowing adds 10 in base-10 to every column.', 'Because one unit in the adjacent left column has twice the positional weight (2¹ vs 2⁰) of the current column, which equals 2 (10₂).', "Because binary subtraction automatically converts the number into 1's complement.", 'Because borrowing flips all remaining bits to the left.'], 'ans': 1, 'exp': 'Each column to the left is worth 2 times the column to its right, so borrowing 1 from the left brings 2 (written 10₂) into the current column, giving 10₂ - 1₂ = 1₂.'}, {'q': '11. Why does binary multiplication of multi-bit numbers shift each successive partial product one bit position to the left before adding?', 'options': ['To discard any overflow bits on the right.', 'Because each bit of the multiplier represents a successively higher power of 2 (2⁰, 2¹, 2², ...), scaling its partial product by 2.', "To convert the partial products into 2's complement form.", 'Because binary adders can only add two bits per clock cycle.'], 'ans': 1, 'exp': 'Multiplying by the 2¹ bit is equivalent to multiplying by 2, which shifts all bits one place left; multiplying by the 2² bit shifts two places left, and so on.'}, {'q': "12. What is the primary architectural reason digital computers use 1's and 2's complement representations rather than standard sign-magnitude arithmetic?", 'options': ['Complements eliminate the need for binary digits (0 and 1) inside the CPU.', 'Complements allow negative numbers to be represented and subtraction to be performed using the exact same adder circuitry used for addition.', 'Complements double the storage capacity of every memory chip.', 'Complements prevent floating-point numbers from needing exponents.'], 'ans': 1, 'exp': 'Using complements turns subtraction A - B into addition A + (-B), enabling a single binary adder circuit to perform both addition and subtraction without dedicated subtractor hardware.'}, {'q': "13. Why is 2's complement preferred over 1's complement in almost all modern computers and microprocessors?", 'options': ["1's complement cannot represent negative numbers at all.", "2's complement has only one unique representation for zero (0000...) and does not require an extra end-around carry addition step.", "2's complement uses fewer bits per byte than 1's complement.", "1's complement requires floating-point normalization for integers."], 'ans': 1, 'exp': "1's complement suffers from dual representations of zero (+0 as 0000 and -0 as 1111) and requires adding back any carry-out (end-around carry), whereas 2's complement has a single zero and drops the carry-out."}, {'q': "14. How is the decimal number -39 represented as an 8-bit signed binary number in Sign-Magnitude, 1's Complement, and 2's Complement forms respectively? (Note: +39 = 00100111₂)", 'options': ["Sign-Magnitude: 10100111 | 1's Comp: 11011000 | 2's Comp: 11011001", "Sign-Magnitude: 11011000 | 1's Comp: 10100111 | 2's Comp: 11011001", "Sign-Magnitude: 10100111 | 1's Comp: 11011001 | 2's Comp: 11011000", "Sign-Magnitude: 00100111 | 1's Comp: 11011000 | 2's Comp: 11011010"], 'ans': 0, 'exp': "+39 is 00100111. Sign-Magnitude flips only the MSB to 1 (10100111); 1's complement inverts all bits (11011000); 2's complement adds 1 to the 1's complement (11011001)."}, {'q': "15. If an 8-bit register stores the signed 2's complement number 11100010₂, what is its exact decimal value?", 'options': ['-98', '-30', '-29', '+226'], 'ans': 1, 'exp': "Since the MSB is 1, the number is negative. Taking its 2's complement: invert 11100010 → 00011101, add 1 → 00011110₂ = 16 + 8 + 4 + 2 = 30. Attaching the minus sign gives -30."}, {'q': "16. What is the valid range of signed integer values that can be represented using n = 8 bits (1 byte) in 2's complement notation?", 'options': ['-127 to +127', '-128 to +127', '-128 to +128', '-255 to +256'], 'ans': 1, 'exp': 'Using the formula -(2ⁿ⁻¹) to +(2ⁿ⁻¹ - 1) for n = 8 gives -(2⁷) to +(2⁷ - 1), which is -128 to +127 (256 total values including 0).'}, {'q': "17. Why is the range of negative numbers in n-bit 2's complement one greater than the range of positive numbers (e.g., -8 to +7 for 4 bits)?", 'options': ['Because positive numbers require two sign bits.', 'Because zero (0000) uses one of the combinations with a 0 sign bit, leaving 2ⁿ⁻¹ - 1 positive integers, whereas all 2ⁿ⁻¹ combinations starting with 1 represent negative integers.', "Because 2's complement reserves 1111 for infinity.", 'Because negative numbers ignore the Least Significant Bit.'], 'ans': 1, 'exp': 'Half of all 2ⁿ bit patterns start with 0 (representing 0 and positive integers up to 2ⁿ⁻¹ - 1), while the other half start with 1 (representing negative integers down to -2ⁿ⁻¹).'}, {'q': "18. When subtracting 20 from 45 (45 - 20) using 8-bit 2's complement arithmetic (00101101₂ + 11101100₂), a carry-out of 1 is generated past the 8th bit. How is this carry-out handled?", 'options': ['It is added back to the Least Significant Bit (end-around carry).', 'It is discarded/ignored, and the remaining 8-bit result (00011001₂ = +25) is the valid answer.', 'It indicates an arithmetic overflow error.', 'It flips the sign bit of the result from 0 to 1.'], 'ans': 1, 'exp': "In 2's complement addition/subtraction, any carry-out beyond the fixed bit width is simply discarded; the remaining 8 bits (00011001₂ = 25) give the exact result."}, {'q': '19. What fundamental limitation of fixed-point integer representation does the Floating-Point number system solve?', 'options': ['It allows computers to operate without using binary 0s and 1s.', 'It represents extremely large and extremely small numbers—as well as numbers with both integer and fractional parts—without needing a massive increase in bit width.', 'It eliminates the need for sign bits in negative numbers.', 'It converts all hexadecimal numbers directly into octal.'], 'ans': 1, 'exp': 'Based on scientific notation, floating-point representation uses a mantissa and an exponent to express huge astronomical values, tiny fractions, and mixed real numbers within a fixed number of bits.'}, {'q': "20. In floating-point number representation (such as 0.2415068 × 10⁹), what are the specific roles of the 'mantissa' and the 'exponent'?", 'options': ['The mantissa sets the sign (+/-), while the exponent stores the whole number part.', 'The mantissa represents the normalized fractional magnitude of the number (between 0 and 1), while the exponent specifies the number of places the decimal/binary point must be moved.', "The mantissa counts the number of bytes, while the exponent stores the 1's complement.", 'The mantissa is always an integer greater than 10, while the exponent is always negative.'], 'ans': 1, 'exp': 'In normalized floating-point notation, the mantissa holds the significant fractional digits (between 0 and 1) and the exponent gives the power of the base indicating how many places to shift the radix point.'}];
+
+const container = document.getElementById("questionsContainer");
+
+function renderQuiz() {
+  container.innerHTML = "";
+  quizData.forEach((item, qIndex) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = "card_" + qIndex;
+
+    const title = document.createElement("div");
+    title.className = "question-title";
+    title.textContent = item.q;
+    card.appendChild(title);
+
+    item.options.forEach((opt, oIndex) => {
+      const label = document.createElement("label");
+      label.className = "option-label";
+      label.id = `label_${qIndex}_${oIndex}`;
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "q_" + qIndex;
+      radio.value = oIndex;
+
+      const span = document.createElement("span");
+      span.textContent = String.fromCharCode(65 + oIndex) + ". " + opt;
+
+      label.appendChild(radio);
+      label.appendChild(span);
+      card.appendChild(label);
+    });
+
+    const exp = document.createElement("div");
+    exp.className = "explanation";
+    exp.id = "exp_" + qIndex;
+    exp.innerHTML = "<strong>Explanation:</strong> " + item.exp;
+    card.appendChild(exp);
+
+    container.appendChild(card);
+  });
+}
+
+function gradeQuiz() {
+  let score = 0;
+  const total = quizData.length;
+
+  quizData.forEach((item, qIndex) => {
+    const selected = document.querySelector(`input[name="q_${qIndex}"]:checked`);
+    const expDiv = document.getElementById("exp_" + qIndex);
+    expDiv.style.display = "block";
+
+    item.options.forEach((_, oIndex) => {
+      const lbl = document.getElementById(`label_${qIndex}_${oIndex}`);
+      lbl.classList.remove("option-correct", "option-wrong");
+      if (oIndex === item.ans) {
+        lbl.classList.add("option-correct");
+      }
+    });
+
+    if (selected) {
+      const chosen = parseInt(selected.value, 10);
+      if (chosen === item.ans) {
+        score++;
+      } else {
+        document.getElementById(`label_${qIndex}_${chosen}`).classList.add("option-wrong");
+      }
+    }
+  });
+
+  const percent = ((score / total) * 100).toFixed(1);
+  const resultBox = document.getElementById("resultBox");
+  resultBox.style.display = "block";
+  document.getElementById("scorePercent").textContent = `Final Result: ${percent}% out of 100%`;
+  document.getElementById("scoreDetail").textContent = `Correct Answers: ${score} / ${total}`;
+
+  let remark = "";
+  if (percent >= 90) remark = "Excellent! You have mastered the concepts for your exam.";
+  else if (percent >= 75) remark = "Very Good! Review the highlighted explanations below to reach 100%.";
+  else if (percent >= 50) remark = "Fair effort. Study the explanations carefully and retake the quiz.";
+  else remark = "Needs more practice. Review the concepts and explanations below, then try again.";
+
+  document.getElementById("gradeRemark").textContent = remark;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetQuiz() {
+  document.getElementById("resultBox").style.display = "none";
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>

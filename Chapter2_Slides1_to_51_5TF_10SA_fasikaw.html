@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 Exam (Slides 1–51) - True/False & Short Answer</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #222;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 28px 34px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  .header {
+    border-bottom: 3px solid #1a5276;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    text-align: center;
+  }
+  .header h1 {
+    margin: 0;
+    color: #1a5276;
+    font-size: 24px;
+  }
+  .header p {
+    margin: 6px 0 0;
+    color: #555;
+    font-size: 14px;
+  }
+  .section-title {
+    background: #eaf2f8;
+    color: #1a5276;
+    padding: 10px 15px;
+    border-left: 5px solid #1a5276;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 26px 0 16px;
+    border-radius: 4px;
+  }
+  .question-card {
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    background: #fafcfd;
+  }
+  .question-text {
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 15.5px;
+  }
+  .tf-options {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .tf-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .tf-label:hover {
+    background: #ebf5fb;
+    border-color: #2980b9;
+  }
+  .sa-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+  .sa-input:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 3px rgba(41,128,185,0.15);
+  }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+  }
+  .feedback.correct {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    display: block;
+  }
+  .feedback.incorrect {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    display: block;
+  }
+  .btn-group {
+    text-align: center;
+    margin: 28px 0 18px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 26px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn-submit {
+    background: #1a5276;
+    color: #fff;
+  }
+  .btn-submit:hover {
+    background: #154360;
+  }
+  .btn-reset {
+    background: #7f8c8d;
+    color: #fff;
+  }
+  .btn-reset:hover {
+    background: #616a6b;
+  }
+  .result-box {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #eaf2f8;
+    border: 2px solid #1a5276;
+    text-align: center;
+  }
+  .result-box h2 {
+    margin: 0 0 8px;
+    color: #1a5276;
+  }
+  .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid #dce4ec;
+    text-align: center;
+    font-weight: bold;
+    color: #1a5276;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Chapter Two: Number Systems, Operations & Codes (Slides 1–51)</h1>
+    <p>Debark University &bull; Digital Logic Design &bull; 5 True/False &amp; 10 Short Answer Exam (Total = 100%)</p>
+  </div>
+
+  <form id="quizForm">
+    <div class="section-title">Part I: True or False (Questions 1–5 &bull; 6.67% each)</div>
+
+    <div class="question-card" id="card-1">
+      <div class="question-text">1. In a binary fractional number, the weights of bit positions to the right of the binary point decrease as negative powers of two beginning with 2<sup>&minus;1</sup> = 0.5.</div>
+      <div class="tf-options">
+        <label class="tf-label"><input type="radio" name="q1" value="True"> True</label>
+        <label class="tf-label"><input type="radio" name="q1" value="False"> False</label>
+      </div>
+      <div class="feedback" id="fb-1"></div>
+    </div>
+
+    <div class="question-card" id="card-2">
+      <div class="question-text">2. With n = 5 bits in an unsigned binary number system, the largest decimal value that can be represented is 32.</div>
+      <div class="tf-options">
+        <label class="tf-label"><input type="radio" name="q2" value="True"> True</label>
+        <label class="tf-label"><input type="radio" name="q2" value="False"> False</label>
+      </div>
+      <div class="feedback" id="fb-2"></div>
+    </div>
+
+    <div class="question-card" id="card-3">
+      <div class="question-text">3. In binary subtraction, a borrow from the next column to the left is required only when subtracting a 1 from a 0, which creates a 10<sub>2</sub> (decimal 2) in the column being subtracted.</div>
+      <div class="tf-options">
+        <label class="tf-label"><input type="radio" name="q3" value="True"> True</label>
+        <label class="tf-label"><input type="radio" name="q3" value="False"> False</label>
+      </div>
+      <div class="feedback" id="fb-3"></div>
+    </div>
+
+    <div class="question-card" id="card-4">
+      <div class="question-text">4. Positive numbers in sign-magnitude, 1's complement, and 2's complement forms are all represented identically, with a 0 in the left-most sign bit position.</div>
+      <div class="tf-options">
+        <label class="tf-label"><input type="radio" name="q4" value="True"> True</label>
+        <label class="tf-label"><input type="radio" name="q4" value="False"> False</label>
+      </div>
+      <div class="feedback" id="fb-4"></div>
+    </div>
+
+    <div class="question-card" id="card-5">
+      <div class="question-text">5. In an 8-bit 2's complement signed number system, the range of representable decimal integers is from &minus;127 to +128.</div>
+      <div class="tf-options">
+        <label class="tf-label"><input type="radio" name="q5" value="True"> True</label>
+        <label class="tf-label"><input type="radio" name="q5" value="False"> False</label>
+      </div>
+      <div class="feedback" id="fb-5"></div>
+    </div>
+
+    <div class="section-title">Part II: Short Answer Questions (Questions 6–15 &bull; 6.67% each)</div>
+
+    <div class="question-card" id="card-6">
+      <div class="question-text">6. What is the general formula used to determine the largest unsigned decimal number that can be represented using <em>n</em> binary bits?</div>
+      <input type="text" class="sa-input" id="q6" placeholder="Type your answer (e.g., 2^n - 1)...">
+      <div class="feedback" id="fb-6"></div>
+    </div>
+
+    <div class="question-card" id="card-7">
+      <div class="question-text">7. Convert the binary whole number <strong>10010001<sub>2</sub></strong> into its equivalent decimal value.</div>
+      <input type="text" class="sa-input" id="q7" placeholder="Type decimal number...">
+      <div class="feedback" id="fb-7"></div>
+    </div>
+
+    <div class="question-card" id="card-8">
+      <div class="question-text">8. Convert the binary fractional number <strong>10.111<sub>2</sub></strong> into its equivalent decimal value.</div>
+      <input type="text" class="sa-input" id="q8" placeholder="Type decimal number...">
+      <div class="feedback" id="fb-8"></div>
+    </div>
+
+    <div class="question-card" id="card-9">
+      <div class="question-text">9. Convert the decimal number <strong>39<sub>10</sub></strong> into binary using the repeated division-by-2 method.</div>
+      <input type="text" class="sa-input" id="q9" placeholder="Type binary digits...">
+      <div class="feedback" id="fb-9"></div>
+    </div>
+
+    <div class="question-card" id="card-10">
+      <div class="question-text">10. Perform the binary addition: <strong>1111<sub>2</sub> + 1100<sub>2</sub></strong>.</div>
+      <input type="text" class="sa-input" id="q10" placeholder="Type binary sum...">
+      <div class="feedback" id="fb-10"></div>
+    </div>
+
+    <div class="question-card" id="card-11">
+      <div class="question-text">11. Perform the binary subtraction: <strong>110<sub>2</sub> &minus; 101<sub>2</sub></strong> (write as a 3-bit or minimal binary number).</div>
+      <input type="text" class="sa-input" id="q11" placeholder="Type binary difference...">
+      <div class="feedback" id="fb-11"></div>
+    </div>
+
+    <div class="question-card" id="card-12">
+      <div class="question-text">12. Perform the binary multiplication: <strong>1101<sub>2</sub> &times; 1010<sub>2</sub></strong>.</div>
+      <input type="text" class="sa-input" id="q12" placeholder="Type binary product...">
+      <div class="feedback" id="fb-12"></div>
+    </div>
+
+    <div class="question-card" id="card-13">
+      <div class="question-text">13. Determine the 8-bit <strong>2's complement</strong> of the binary number <strong>11001011<sub>2</sub></strong>.</div>
+      <input type="text" class="sa-input" id="q13" placeholder="Type 8-bit 2's complement...">
+      <div class="feedback" id="fb-13"></div>
+    </div>
+
+    <div class="question-card" id="card-14">
+      <div class="question-text">14. Express the negative decimal integer <strong>&minus;19</strong> as an 8-bit binary number in <strong>2's complement form</strong>.</div>
+      <input type="text" class="sa-input" id="q14" placeholder="Type 8-bit binary number...">
+      <div class="feedback" id="fb-14"></div>
+    </div>
+
+    <div class="question-card" id="card-15">
+      <div class="question-text">15. What are the two main parts (besides the sign) that make up a normalized floating-point number such as <strong>0.2415068 &times; 10<sup>9</sup></strong>?</div>
+      <input type="text" class="sa-input" id="q15" placeholder="Type the two parts...">
+      <div class="feedback" id="fb-15"></div>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="btn btn-submit" onclick="gradeExam()">Submit Exam (ውጤት ይታይ)</button>
+      <button type="button" class="btn btn-reset" onclick="resetExam()">Reset (እንደገና ጀምር)</button>
+    </div>
+  </form>
+
+  <div class="result-box" id="resultBox">
+    <h2 id="scoreHeading"></h2>
+    <p id="scoreDetail"></p>
+  </div>
+
+  <div class="footer">prepared by fasikaw.w</div>
+</div>
+
+<script>
+const tfAnswers = {
+  q1: {
+    ans: "True",
+    exp: "True. In fractional binary numbers, positions to the right of the binary point have weights 2^-1 (0.5), 2^-2 (0.25), 2^-3 (0.125), and so on (Slide 10–11)."
+  },
+  q2: {
+    ans: "False",
+    exp: "False. For n = 5 bits, you count from 0 to 2^n - 1 = 2^5 - 1 = 31 (32 total combinations, but the largest decimal value is 31) (Slide 9)."
+  },
+  q3: {
+    ans: "True",
+    exp: "True. Borrowing in binary happens only for 0 - 1, bringing a weight of 2 (written 10 in binary) from the next left column so 10 - 1 = 1 (Slide 28)."
+  },
+  q4: {
+    ans: "True",
+    exp: "True. All three signed integer formats use a 0 sign bit and identical magnitude bits for positive numbers; they differ only in how negative numbers are represented (Slides 43–45)."
+  },
+  q5: {
+    ans: "False",
+    exp: "False. The 2's complement range is -(2^(n-1)) to +(2^(n-1) - 1). For n = 8 bits, the range is -128 to +127 (Slide 48)."
+  }
+};
+
+const saAnswers = {
+  q6: {
+    check: (v) => v.includes("2^n-1") || v.includes("2n-1") || v.includes("2**n-1"),
+    display: "2^n - 1",
+    exp: "For n bits, counting starts at 0 and reaches a maximum decimal value of 2^n - 1 (Slide 9)."
+  },
+  q7: {
+    check: (v) => v === "145" || v === "145_10",
+    display: "145",
+    exp: "10010001_2 = 2^7 + 2^4 + 2^0 = 128 + 16 + 1 = 145 (Slide 12 Related Problem)."
+  },
+  q8: {
+    check: (v) => v === "2.875" || v === "2.875_10",
+    display: "2.875",
+    exp: "10.111_2 = 2^1 + 2^-1 + 2^-2 + 2^-3 = 2 + 0.5 + 0.25 + 0.125 = 2.875 (Slide 13 Related Problem)."
+  },
+  q9: {
+    check: (v) => v === "100111" || v === "100111_2",
+    display: "100111",
+    exp: "39 = 32 + 4 + 2 + 1 = 2^5 + 2^2 + 2^1 + 2^0 = 100111_2 (Slide 19 Related Problem)."
+  },
+  q10: {
+    check: (v) => v === "11011" || v === "11011_2",
+    display: "11011",
+    exp: "1111_2 (15) + 1100_2 (12) = 11011_2 (27) (Slide 27 Related Problem)."
+  },
+  q11: {
+    check: (v) => v === "001" || v === "1" || v === "001_2" || v === "1_2",
+    display: "001 (or 1)",
+    exp: "110_2 (6) - 101_2 (5) = 001_2 (1) (Slide 30 Related Problem)."
+  },
+  q12: {
+    check: (v) => v === "10000010" || v === "10000010_2",
+    display: "10000010",
+    exp: "1101_2 (13) × 1010_2 (10) = 10000010_2 (130) (Slide 32 Related Problem)."
+  },
+  q13: {
+    check: (v) => v === "00110101" || v === "00110101_2",
+    display: "00110101",
+    exp: "1's complement of 11001011 is 00110100; adding 1 gives 00110101 (Slide 37 Related Problem)."
+  },
+  q14: {
+    check: (v) => v === "11101101" || v === "11101101_2",
+    display: "11101101",
+    exp: "+19 = 00010011; 1's complement = 11101100; adding 1 gives 11101101 (Slide 46 Related Problem)."
+  },
+  q15: {
+    check: (v) => v.includes("mantissa") && v.includes("exponent"),
+    display: "Mantissa and Exponent",
+    exp: "A floating-point number consists of a sign, a mantissa (fractional magnitude between 0 and 1), and an exponent (power of the base) (Slides 50–51)."
+  }
+};
+
+function gradeExam() {
+  let correctCount = 0;
+  const total = 15;
+
+  for (let i = 1; i <= 5; i++) {
+    const key = "q" + i;
+    const selected = document.querySelector(`input[name="${key}"]:checked`);
+    const fb = document.getElementById("fb-" + i);
+    const data = tfAnswers[key];
+
+    if (selected && selected.value === data.ans) {
+      correctCount++;
+      fb.className = "feedback correct";
+      fb.innerHTML = `<strong>&#10004; Correct!</strong> ${data.exp}`;
+    } else {
+      fb.className = "feedback incorrect";
+      const chosen = selected ? selected.value : "No answer selected";
+      fb.innerHTML = `<strong>&#10008; Incorrect</strong> (Your answer: ${chosen} | Correct: <strong>${data.ans}</strong>). ${data.exp}`;
+    }
+  }
+
+  for (let i = 6; i <= 15; i++) {
+    const key = "q" + i;
+    const rawVal = document.getElementById(key).value.trim().toLowerCase();
+    const cleanVal = rawVal.replace(/\s+/g, "");
+    const fb = document.getElementById("fb-" + i);
+    const data = saAnswers[key];
+
+    if (cleanVal.length > 0 && data.check(cleanVal)) {
+      correctCount++;
+      fb.className = "feedback correct";
+      fb.innerHTML = `<strong>&#10004; Correct!</strong> Expected answer: <strong>${data.display}</strong>. ${data.exp}`;
+    } else {
+      fb.className = "feedback incorrect";
+      const shown = rawVal.length > 0 ? rawVal : "Blank";
+      fb.innerHTML = `<strong>&#10008; Incorrect</strong> (Your answer: ${shown} | Expected: <strong>${data.display}</strong>). ${data.exp}`;
+    }
+  }
+
+  const pct = ((correctCount / total) * 100).toFixed(1);
+  const resBox = document.getElementById("resultBox");
+  document.getElementById("scoreHeading").innerText = `Final Score: ${pct}% (${correctCount} / ${total} Correct)`;
+  document.getElementById("scoreDetail").innerText = pct >= 80
+    ? "Excellent work! You have mastered Chapter 2 (Slides 1–51)."
+    : "Review the explanations above and try again to reach 100%!";
+  resBox.style.display = "block";
+  resBox.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetExam() {
+  document.getElementById("quizForm").reset();
+  for (let i = 1; i <= 15; i++) {
+    const fb = document.getElementById("fb-" + i);
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  }
+  document.getElementById("resultBox").style.display = "none";
+}
+</script>
+</body>
+</html>

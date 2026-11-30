@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: Introduction to Digital Systems - Interactive Quiz</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #222;
+    margin: 0;
+    padding: 15px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .header {
+    text-align: center;
+    border-bottom: 3px solid #1a5276;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+  }
+  .header h1 {
+    margin: 0;
+    color: #1a5276;
+    font-size: 24px;
+  }
+  .header p {
+    margin: 6px 0 0;
+    color: #555;
+    font-size: 14px;
+  }
+  .question-card {
+    background: #fafbfc;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .question-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #1c2833;
+  }
+  .option-label {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #ffffff;
+    border: 1px solid #d5dbdb;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-label:hover {
+    background: #ebf5fb;
+    border-color: #3498db;
+  }
+  .option-label input {
+    margin-right: 10px;
+    transform: scale(1.15);
+  }
+  .correct-opt {
+    background-color: #d4efdf !important;
+    border-color: #27ae60 !important;
+    font-weight: 600;
+  }
+  .wrong-opt {
+    background-color: #fadbd8 !important;
+    border-color: #e74c3c !important;
+  }
+  .explanation {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #eef7fc;
+    border-left: 4px solid #2980b9;
+    font-size: 14px;
+    color: #1f4e78;
+    border-radius: 4px;
+  }
+  .btn-area {
+    text-align: center;
+    margin-top: 25px;
+  }
+  button {
+    background-color: #1a5276;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+  }
+  button:hover {
+    background-color: #154360;
+  }
+  .reset-btn {
+    background-color: #7f8c8d;
+  }
+  .reset-btn:hover {
+    background-color: #626567;
+  }
+  #result-box {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #e8f8f5;
+    border: 2px solid #1abc9c;
+    border-radius: 10px;
+    text-align: center;
+  }
+  #result-box h2 {
+    margin: 0 0 8px;
+    color: #0e6251;
+    font-size: 24px;
+  }
+  .footer {
+    margin-top: 35px;
+    padding-top: 15px;
+    border-top: 2px solid #d5dbdb;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #1a5276;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Chapter 1: Introduction to Digital Systems</h1>
+    <p>30 Multiple-Choice Interactive Quiz &bull; Debark University</p>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="btn-area">
+    <button type="button" onclick="submitQuiz()">Submit Exam (ውጤት ይታይ)</button>
+    <button type="button" class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
+  </div>
+
+  <div id="result-box">
+    <h2 id="score-text"></h2>
+    <p id="feedback-text"></p>
+  </div>
+
+  <div class="footer">
+    prepared by fasikaw.w
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "1. What is the fundamental difference between digital and analog electronics?",
+    options: [
+      "Digital involves continuous values; analog involves discrete values.",
+      "Digital involves discrete values; analog involves continuous values.",
+      "Both digital and analog involve only two voltage states.",
+      "Analog circuits are faster and immune to noise compared to digital circuits."
+    ],
+    ans: 1,
+    exp: "Digital electronics involves quantities with discrete values, whereas analog electronics involves quantities with continuous values."
+  },
+  {
+    q: "2. Which of the following is an example of an analog quantity?",
+    options: [
+      "A binary bit sequence (10110)",
+      "The number of students in a classroom",
+      "Air temperature changing throughout the day",
+      "A digital clock pulse count"
+    ],
+    ans: 2,
+    exp: "Air temperature, time, pressure, distance, and sound vary smoothly over a continuous range of values, making them analog quantities."
+  },
+  {
+    q: "3. Which of the following is a major advantage of digital representation over analog representation?",
+    options: [
+      "Digital signals are affected more severely by unwanted voltage noise.",
+      "Digital data cannot be stored compactly.",
+      "Digital data can be processed, stored, and transmitted more reliably and is less affected by noise.",
+      "Digital systems require no analog-to-digital conversion."
+    ],
+    ans: 2,
+    exp: "Digital data can be processed and transmitted more efficiently and reliably, stored compactly, and is much less affected by noise than analog signals."
+  },
+  {
+    q: "4. In a basic audio public address (PA) system, which component increases the amplitude of the analog audio signal?",
+    options: [
+      "Microphone",
+      "Linear amplifier",
+      "Digital-to-analog converter (DAC)",
+      "Multiplexer"
+    ],
+    ans: 1,
+    exp: "A linear amplifier takes the small analog voltage from the microphone and produces an increased reproduction of the input voltage to drive the speaker."
+  },
+  {
+    q: "5. In a Compact Disk (CD) player, what is the function of the Digital-to-Analog Converter (DAC)?",
+    options: [
+      "It converts sound waves directly into laser light.",
+      "It changes digital data read from the disk into an analog electrical signal.",
+      "It records analog music onto the CD in binary form.",
+      "It filters out clock pulses from the amplifier."
+    ],
+    ans: 1,
+    exp: "The DAC converts the binary digital data picked up by the laser diode optical system into an analog audio signal."
+  },
+  {
+    q: "6. What is 'mechatronics'?",
+    options: [
+      "The study of purely analog audio amplifiers",
+      "An interdisciplinary field combining both mechanical and electronic components",
+      "A type of semiconductor read-only memory",
+      "A method for testing oscilloscope bandwidth"
+    ],
+    ans: 1,
+    exp: "Mechatronics is the interdisciplinary field comprising both mechanical and electronic components, used in washing machines, automobiles, and robotic arms."
+  },
+  {
+    q: "7. In a positive logic system, how are binary digits 1 and 0 represented?",
+    options: [
+      "HIGH = 0 and LOW = 1",
+      "HIGH = 1 and LOW = 0",
+      "Both HIGH and LOW represent 1",
+      "Neither voltage level represents binary digits"
+    ],
+    ans: 1,
+    exp: "In positive logic, the higher voltage level (HIGH) represents binary 1 and the lower voltage level (LOW) represents binary 0."
+  },
+  {
+    q: "8. For a CMOS digital circuit where HIGH is 2 V to 3.3 V and LOW is 0 V to 0.8 V, how is a voltage of 1.5 V classified?",
+    options: [
+      "Valid HIGH (binary 1)",
+      "Valid LOW (binary 0)",
+      "Unacceptable voltage region",
+      "Ideal baseline voltage"
+    ],
+    ans: 2,
+    exp: "Voltages between VL(max) = 0.8 V and VH(min) = 2.0 V fall into the unacceptable range and can cause unpredictable circuit behavior."
+  },
+  {
+    q: "9. How is a positive-going pulse generated?",
+    options: [
+      "When voltage goes from normally HIGH to LOW and back to HIGH",
+      "When voltage goes from normally LOW to HIGH and back to LOW",
+      "When voltage stays permanently at baseline",
+      "When frequency equals zero"
+    ],
+    ans: 1,
+    exp: "A positive-going pulse occurs when a signal transitions from its normally LOW level to its HIGH level and then returns to LOW."
+  },
+  {
+    q: "10. On a nonideal pulse waveform, how are rise time (tr) and fall time (tf) measured?",
+    options: [
+      "From 0% to 100% of the pulse amplitude",
+      "Between the 50% points of the rising and falling edges",
+      "Between 10% and 90% of the pulse amplitude",
+      "From overshoot peak to undershoot valley"
+    ],
+    ans: 2,
+    exp: "Rise time (tr) is measured from 10% to 90% of pulse amplitude, and fall time (tf) is measured from 90% to 10%, avoiding nonlinearities at the bottom and top 10%."
+  },
+  {
+    q: "11. How is pulse width (tW) defined on a nonideal pulse?",
+    options: [
+      "Time from 10% to 90% on the rising edge",
+      "Time interval between the 50% points on the rising and falling edges",
+      "Total time of two full periods",
+      "Duration of ringing after the falling edge"
+    ],
+    ans: 1,
+    exp: "Pulse width (tW) measures the duration of the pulse between the 50% amplitude points on the rising and falling edges."
+  },
+  {
+    q: "12. A periodic digital waveform has a period T = 10 ms and a pulse width tW = 1 ms. What are its frequency and duty cycle?",
+    options: [
+      "Frequency = 10 Hz, Duty cycle = 1%",
+      "Frequency = 100 Hz, Duty cycle = 10%",
+      "Frequency = 1000 Hz, Duty cycle = 50%",
+      "Frequency = 100 Hz, Duty cycle = 90%"
+    ],
+    ans: 1,
+    exp: "f = 1 / T = 1 / 0.01 s = 100 Hz; Duty cycle = (tW / T) * 100% = (1 ms / 10 ms) * 100% = 10%."
+  },
+  {
+    q: "13. A periodic waveform has a pulse width of 25 microseconds and a period of 150 microseconds. What is its duty cycle?",
+    options: [
+      "16.67%",
+      "25.0%",
+      "6.0%",
+      "60.0%"
+    ],
+    ans: 0,
+    exp: "Duty cycle = (25 us / 150 us) * 100% = 16.67%."
+  },
+  {
+    q: "14. Which statement is true about the clock waveform in a digital system?",
+    options: [
+      "It carries user text and numeric data directly.",
+      "It is a nonperiodic random pulse train.",
+      "It is a periodic timing waveform that synchronizes all other waveforms and carries no data itself.",
+      "Its period equals the time required to transfer 8 bits in parallel."
+    ],
+    ans: 2,
+    exp: "The clock is a periodic waveform whose period equals one bit time used to synchronize digital signals; the clock itself does not carry information."
+  },
+  {
+    q: "15. What is the purpose of a timing diagram in digital systems?",
+    options: [
+      "To measure the physical size of an IC package",
+      "To show the exact time relationship of two or more digital waveforms",
+      "To convert binary numbers into hexadecimal",
+      "To amplify weak audio signals"
+    ],
+    ans: 1,
+    exp: "A timing diagram graphs multiple digital waveforms together so you can determine their HIGH/LOW states and transitions at any exact point in time."
+  },
+  {
+    q: "16. What is the main advantage of serial data transfer over parallel data transfer?",
+    options: [
+      "It transfers 8 bits in one clock period.",
+      "It requires only a single data line.",
+      "It is 8 times faster at the same clock frequency.",
+      "It requires one separate wire for every bit."
+    ],
+    ans: 1,
+    exp: "Serial transfer sends bits one at a time along a single line, requiring minimal wiring compared to parallel transfer."
+  },
+  {
+    q: "17. If binary data are transferred serially on a USB at 480 Mbps (480 million bits/sec), how long does it take to transfer 16 bits?",
+    options: [
+      "33.3 ns",
+      "16 us",
+      "30 ns",
+      "480 ns"
+    ],
+    ans: 0,
+    exp: "Time = number of bits / transfer rate = 16 / (480 x 10^6) = 33.33 x 10^-9 s = 33.3 ns."
+  },
+  {
+    q: "18. Which basic logic circuit changes a HIGH input to a LOW output and a LOW input to a HIGH output?",
+    options: [
+      "AND gate",
+      "OR gate",
+      "Inverter (NOT circuit)",
+      "Comparator"
+    ],
+    ans: 2,
+    exp: "The NOT function (inverter) complements the input logic level: HIGH becomes LOW and LOW becomes HIGH."
+  },
+  {
+    q: "19. When does an AND gate produce a HIGH (1) output?",
+    options: [
+      "Whenever at least one input is HIGH",
+      "Only when all inputs are HIGH",
+      "Only when all inputs are LOW",
+      "Whenever inputs are different"
+    ],
+    ans: 1,
+    exp: "An AND gate outputs HIGH only when every single input is HIGH; if any input is LOW, the output is LOW."
+  },
+  {
+    q: "20. Which logic circuit compares two binary quantities A and B to determine if A > B, A = B, or A < B?",
+    options: [
+      "Encoder",
+      "Multiplexer",
+      "Magnitude comparator",
+      "Shift register"
+    ],
+    ans: 2,
+    exp: "A comparator compares the magnitudes of two binary numbers and activates the corresponding output (A > B, A = B, or A < B)."
+  },
+  {
+    q: "21. What are the two outputs produced by a binary adder?",
+    options: [
+      "Quotient and Remainder",
+      "Sum and Carry out",
+      "Difference and Borrow out",
+      "Encoded data and Clock"
+    ],
+    ans: 1,
+    exp: "An adder adds two binary numbers plus a carry-in (Cin) to produce a Sum and a Carry output (Cout)."
+  },
+  {
+    q: "22. Which logic circuit converts a decimal keystroke (0–9) on a calculator into a binary code?",
+    options: [
+      "Decoder",
+      "Encoder",
+      "Demultiplexer",
+      "Counter"
+    ],
+    ans: 1,
+    exp: "An encoder converts noncoded information (such as a decimal digit or keystroke) into a coded binary form."
+  },
+  {
+    q: "23. Which logic circuit converts a binary-coded input into signals that light up a 7-segment decimal display?",
+    options: [
+      "Decoder",
+      "Encoder",
+      "Adder",
+      "Flip-flop"
+    ],
+    ans: 0,
+    exp: "A decoder converts coded binary information back into a noncoded form, such as driving a 7-segment decimal readout."
+  },
+  {
+    q: "24. How do a multiplexer (MUX) and a demultiplexer (DEMUX) differ?",
+    options: [
+      "A MUX switches one input to many outputs; a DEMUX switches many inputs to one output.",
+      "A MUX switches many inputs onto a single output line; a DEMUX switches one input onto several output lines.",
+      "Both perform binary multiplication and division.",
+      "A MUX stores 8 bits permanently; a DEMUX erases memory."
+    ],
+    ans: 1,
+    exp: "A multiplexer routes several input lines sequentially onto one output line, while a demultiplexer performs the reverse operation."
+  },
+  {
+    q: "25. How many bits can a single flip-flop store at one time?",
+    options: [
+      "1 bit (either 1 or 0)",
+      "4 bits",
+      "8 bits (1 byte)",
+      "16 bits"
+    ],
+    ans: 0,
+    exp: "A flip-flop is a bistable logic circuit capable of storing only one bit (either 1 or 0) at a time."
+  },
+  {
+    q: "26. Which semiconductor memory stores binary data temporarily and allows data to be easily changed?",
+    options: [
+      "ROM (Read-Only Memory)",
+      "RAM (Random-Access Memory)",
+      "CD-ROM",
+      "PAL (Programmable Array Logic)"
+    ],
+    ans: 1,
+    exp: "RAM stores binary data temporarily and allows fast read/write changes, whereas ROM stores data permanently or semi-permanently."
+  },
+  {
+    q: "27. Which Simple Programmable Logic Device (SPLD) can be programmed only one time?",
+    options: [
+      "GAL (Generic Array Logic)",
+      "PAL (Programmable Array Logic)",
+      "FPGA",
+      "RAM"
+    ],
+    ans: 1,
+    exp: "A PAL is one-time programmable (programmable AND array, fixed OR array), whereas a GAL can be reprogrammed many times."
+  },
+  {
+    q: "28. What are the three basic internal elements of an FPGA (Field-Programmable Gate Array)?",
+    options: [
+      "Microphone, Amplifier, and Speaker",
+      "Logic blocks, programmable interconnections, and I/O blocks",
+      "Adders, Subtractors, and Oscilloscopes",
+      "Through-hole pins, DIP sockets, and magnetic tape"
+    ],
+    ans: 1,
+    exp: "An FPGA consists of logic blocks, programmable interconnections, and input/output (I/O) blocks."
+  },
+  {
+    q: "29. Fixed-function integrated circuits with 10 to 100 equivalent gates on a single chip belong to which complexity class?",
+    options: [
+      "SSI (Small-Scale Integration)",
+      "MSI (Medium-Scale Integration)",
+      "LSI (Large-Scale Integration)",
+      "VLSI (Very Large-Scale Integration)"
+    ],
+    ans: 1,
+    exp: "SSI has up to 10 gates; MSI has 10 to 100 gates; LSI has >100 to 10,000; VLSI has >10,000 to 100,000; ULSI has >100,000."
+  },
+  {
+    q: "30. Which oscilloscope specification defines the number of bits used to digitally represent a sampled value?",
+    options: [
+      "Bandwidth",
+      "Sampling Rate",
+      "Record Length",
+      "Resolution"
+    ],
+    ans: 3,
+    exp: "Resolution is the number of bits used to digitally represent a sampled value in the oscilloscope's ADC."
+  }
+];
+
+const container = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "question-card";
+  card.id = "q-card-" + index;
+
+  const title = document.createElement("div");
+  title.className = "question-title";
+  title.textContent = item.q;
+  card.appendChild(title);
+
+  item.options.forEach((opt, optIdx) => {
+    const label = document.createElement("label");
+    label.className = "option-label";
+    label.id = `q${index}_opt${optIdx}`;
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "q" + index;
+    radio.value = optIdx;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(opt));
+    card.appendChild(label);
+  });
+
+  const expDiv = document.createElement("div");
+  expDiv.className = "explanation";
+  expDiv.id = "exp-" + index;
+  expDiv.innerHTML = "<strong>Explanation:</strong> " + item.exp;
+  card.appendChild(expDiv);
+
+  container.appendChild(card);
+});
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((item, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    const correctLabel = document.getElementById(`q${index}_opt${item.ans}`);
+    correctLabel.classList.add("correct-opt");
+
+    if (selected) {
+      const chosenVal = parseInt(selected.value);
+      if (chosenVal === item.ans) {
+        score++;
+      } else {
+        document.getElementById(`q${index}_opt${chosenVal}`).classList.add("wrong-opt");
+      }
+    }
+    document.getElementById("exp-" + index).style.display = "block";
+  });
+
+  const percent = ((score / questions.length) * 100).toFixed(1);
+  const resultBox = document.getElementById("result-box");
+  resultBox.style.display = "block";
+  document.getElementById("score-text").textContent = `Your Score: ${score} / ${questions.length} (${percent}%)`;
+
+  let msg = "";
+  if (percent >= 85) msg = "Excellent work! (በጣም ጎበዝ!)";
+  else if (percent >= 70) msg = "Good job! Review the highlighted explanations to reach 100%.";
+  else msg = "Keep practicing! Read the explanations below each question and try again.";
+
+  document.getElementById("feedback-text").textContent = msg;
+  resultBox.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  questions.forEach((item, index) => {
+    const radios = document.querySelectorAll(`input[name="q${index}"]`);
+    radios.forEach(r => r.checked = false);
+    item.options.forEach((_, optIdx) => {
+      const lbl = document.getElementById(`q${index}_opt${optIdx}`);
+      lbl.classList.remove("correct-opt", "wrong-opt");
+    });
+    document.getElementById("exp-" + index).style.display = "none";
+  });
+  document.getElementById("result-box").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

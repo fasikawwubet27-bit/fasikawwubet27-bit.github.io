@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 Quiz (Slides 1–51) - Number Systems & Signed Numbers</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1e293b;
+    margin: 0;
+    padding: 16px;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 24px;
+  }
+  .header {
+    border-bottom: 3px solid #1d4ed8;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .header h1 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    color: #1e3a8a;
+  }
+  .header p {
+    margin: 0;
+    font-size: 14px;
+    color: #475569;
+  }
+  .q-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+  .option {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .option:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+  }
+  .option input {
+    margin-right: 8px;
+    transform: scale(1.15);
+  }
+  .option.correct-opt {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option.wrong-opt {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+  .exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #1e3a8a;
+  }
+  .btn-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 13px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #submitBtn {
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+  #submitBtn:hover {
+    background: #1e40af;
+  }
+  #resetBtn {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  #resultBox {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    background: #ecfdf5;
+    border: 2px solid #10b981;
+  }
+  #resultBox h2 {
+    margin: 0 0 8px 0;
+    color: #065f46;
+    font-size: 24px;
+  }
+  #resultBox p {
+    margin: 4px 0;
+    font-size: 15px;
+    color: #047857;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Chapter 2: Number Systems, Operations &amp; Signed Numbers</h1>
+    <p>Debark University &bull; Slides 1–51 Interactive Quiz (20 Questions &bull; Total 100%)</p>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="btn-bar">
+    <button id="submitBtn" onclick="gradeQuiz()">Submit Exam (ውጤት ይታይ)</button>
+    <button id="resetBtn" onclick="resetQuiz()">Reset Quiz (እንደገና ጀምር)</button>
+  </div>
+
+  <div id="resultBox">
+    <h2 id="scoreText"></h2>
+    <p id="detailText"></p>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "1. What is the radix (base) of the Binary number system?",
+    options: ["Base 8", "Base 10", "Base 2", "Base 16"],
+    ans: 2,
+    exp: "The binary number system uses only two digits (0 and 1), so its radix (base) is 2."
+  },
+  {
+    q: "2. In the decimal number 568.23, what is the weight of the digit 2?",
+    options: ["10^1 (10)", "10^0 (1)", "10^-1 (0.1)", "10^-2 (0.01)"],
+    ans: 2,
+    exp: "The digit 2 is immediately to the right of the decimal point (tenths place), which has a weight of 10^-1 = 0.1."
+  },
+  {
+    q: "3. Using n = 5 bits, what is the largest decimal number you can count up to from 0?",
+    options: ["15", "31", "32", "63"],
+    ans: 1,
+    exp: "Using the formula 2^n - 1: for n = 5, 2^5 - 1 = 32 - 1 = 31 (counting 0 through 31)."
+  },
+  {
+    q: "4. In a binary whole number, what is the weight of the Least Significant Bit (LSB)?",
+    options: ["2^0 = 1", "2^1 = 2", "2^-1 = 0.5", "2^8 = 256"],
+    ans: 0,
+    exp: "The rightmost bit in a whole binary number is the LSB and always has a weight of 2^0 = 1."
+  },
+  {
+    q: "5. What is the decimal equivalent of the binary whole number 1101101?",
+    options: ["93", "105", "109", "117"],
+    ans: 2,
+    exp: "1101101 = 2^6 + 2^5 + 2^3 + 2^2 + 2^0 = 64 + 32 + 8 + 4 + 1 = 109."
+  },
+  {
+    q: "6. Convert the fractional binary number 0.1011 to decimal.",
+    options: ["0.5625", "0.6875", "0.7500", "0.8125"],
+    ans: 1,
+    exp: "0.1011 = 2^-1 + 2^-3 + 2^-4 = 0.5 + 0.125 + 0.0625 = 0.6875."
+  },
+  {
+    q: "7. Convert the decimal number 58 to binary.",
+    options: ["110010", "111010", "101110", "111100"],
+    ans: 1,
+    exp: "58 = 32 + 16 + 8 + 2 = 2^5 + 2^4 + 2^3 + 2^1 = 111010."
+  },
+  {
+    q: "8. When converting a decimal whole number to binary using repeated division-by-2, the FIRST remainder obtained is the:",
+    options: ["Most Significant Bit (MSB)", "Least Significant Bit (LSB)", "Sign bit", "Carry bit"],
+    ans: 1,
+    exp: "In repeated division-by-2, the first remainder is the LSB and the last remainder is the MSB."
+  },
+  {
+    q: "9. Convert the decimal fraction 0.3125 to binary using repeated multiplication by 2.",
+    options: [".0101", ".1010", ".0110", ".0011"],
+    ans: 0,
+    exp: "0.3125×2=0.625 (0); 0.625×2=1.25 (1); 0.25×2=0.50 (0); 0.50×2=1.00 (1) -> .0101."
+  },
+  {
+    q: "10. What is the binary sum of 111 + 11?",
+    options: ["1000", "1010", "1100", "1001"],
+    ans: 1,
+    exp: "111 (7) + 11 (3) = 1010 (10 in decimal)."
+  },
+  {
+    q: "11. In binary subtraction, when is a borrow from the next column to the left required?",
+    options: ["0 - 0", "1 - 0", "1 - 1", "0 - 1"],
+    ans: 3,
+    exp: "A borrow is required in binary only when trying to subtract 1 from 0 (0 - 1 becomes 10 - 1 = 1)."
+  },
+  {
+    q: "12. Subtract 011 from 101 in binary.",
+    options: ["001", "010", "011", "100"],
+    ans: 1,
+    exp: "101 (5) - 011 (3) = 010 (2 in decimal)."
+  },
+  {
+    q: "13. Multiply the binary numbers 101 × 111.",
+    options: ["100011", "101011", "110011", "100111"],
+    ans: 0,
+    exp: "101 (5) × 111 (7) = 35 in decimal, which is 32 + 2 + 1 = 100011."
+  },
+  {
+    q: "14. Divide the binary number 110 by 10.",
+    options: ["10", "11", "100", "01"],
+    ans: 1,
+    exp: "110 (6) ÷ 10 (2) = 3 in decimal, which is 11 in binary."
+  },
+  {
+    q: "15. How is the 1's complement of a binary number obtained?",
+    options: ["By adding 1 to the LSB", "By inverting all bits (changing 1s to 0s and 0s to 1s)", "By shifting all bits left", "By removing the sign bit"],
+    ans: 1,
+    exp: "The 1's complement is formed by inverting every bit (using NOT gates/inverters)."
+  },
+  {
+    q: "16. What is the 2's complement of the binary number 10110010?",
+    options: ["01001101", "01001110", "10110011", "01001100"],
+    ans: 1,
+    exp: "1's complement of 10110010 is 01001101. Adding 1 gives 01001101 + 1 = 01001110."
+  },
+  {
+    q: "17. In an 8-bit signed binary number, what does a leftmost sign bit of 1 indicate?",
+    options: ["A positive number", "A negative number", "An overflow error", "A fractional point"],
+    ans: 1,
+    exp: "In signed binary numbers, the MSB is the sign bit: 0 = positive, and 1 = negative."
+  },
+  {
+    q: "18. Express the decimal number -39 as an 8-bit number in 2's complement form (given +39 = 00100111).",
+    options: ["10100111", "11011000", "11011001", "11011010"],
+    ans: 2,
+    exp: "+39 = 00100111. Invert bits (1's complement) = 11011000. Add 1 = 11011001."
+  },
+  {
+    q: "19. What is the range of signed integer values that can be represented with 8 bits in 2's complement form?",
+    options: ["-127 to +127", "-128 to +127", "-255 to +255", "-256 to +255"],
+    ans: 1,
+    exp: "Using -(2^(n-1)) to +(2^(n-1) - 1) for n = 8: -(2^7) to +(2^7 - 1) = -128 to +127."
+  },
+  {
+    q: "20. In a normalized floating-point number such as 0.2415068 × 10^9, what are the two main parts besides the sign?",
+    options: ["Base and Radix", "Mantissa and Exponent", "MSB and LSB", "Quotient and Remainder"],
+    ans: 1,
+    exp: "A floating-point number consists of a sign, a mantissa (fractional magnitude between 0 and 1), and an exponent."
+  }
+];
+
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  questions.forEach((item, idx) => {
+    let optsHtml = "";
+    item.options.forEach((opt, oIdx) => {
+      optsHtml += `
+        <label class="option" id="lbl_${idx}_${oIdx}">
+          <input type="radio" name="q${idx}" value="${oIdx}"> ${String.fromCharCode(65 + oIdx)}. ${opt}
+        </label>
+      `;
+    });
+    container.innerHTML += `
+      <div class="q-card">
+        <div class="q-title">${item.q}</div>
+        ${optsHtml}
+        <div class="exp" id="exp_${idx}"><strong>Explanation:</strong> ${item.exp}</div>
+      </div>
+    `;
+  });
+}
+
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+    const expDiv = document.getElementById(`exp_${idx}`);
+    expDiv.style.display = "block";
+
+    item.options.forEach((_, oIdx) => {
+      const lbl = document.getElementById(`lbl_${idx}_${oIdx}`);
+      lbl.classList.remove("correct-opt", "wrong-opt");
+      if (oIdx === item.ans) {
+        lbl.classList.add("correct-opt");
+      }
+    });
+
+    if (selected) {
+      const val = parseInt(selected.value, 10);
+      if (val === item.ans) {
+        score++;
+      } else {
+        document.getElementById(`lbl_${idx}_${val}`).classList.add("wrong-opt");
+      }
+    }
+  });
+
+  const percent = ((score / questions.length) * 100).toFixed(1);
+  const resBox = document.getElementById("resultBox");
+  resBox.style.display = "block";
+  document.getElementById("scoreText").innerText = `Final Score: ${percent}% (${score} / ${questions.length})`;
+  document.getElementById("detailText").innerText = `ትክክለኛ መልሶች: ${score} ከ ${questions.length} | ጠቅላላ ውጤት: ${percent}%`;
+  resBox.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  renderQuiz();
+  document.getElementById("resultBox").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
