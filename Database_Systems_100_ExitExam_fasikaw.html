@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Systems Exit Exam Quiz (100 MCQs) - Prepared by fasikaw.w</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f3f6fb; color: #1e293b; }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff; text-align: center; padding: 32px 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .header h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    .header p { margin: 4px 0; opacity: 0.92; font-size: 1rem; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px 40px; }
+    .score-banner {
+      display: none; background: #ffffff; border: 2px solid #2563eb;
+      border-radius: 12px; padding: 22px; text-align: center; margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.12);
+    }
+    .score-banner h2 { margin: 0 0 8px; color: #1e3a8a; font-size: 1.6rem; }
+    .score-banner p { margin: 0; font-size: 1.05rem; font-weight: 600; color: #334155; }
+    .q-card {
+      background: #fff; border-radius: 10px; padding: 20px 22px; margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-left: 5px solid #2563eb;
+    }
+    .q-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; line-height: 1.5; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px;
+      margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px;
+      cursor: pointer; transition: 0.15s; background: #f8fafc;
+    }
+    .option-label:hover { background: #eff6ff; border-color: #3b82f6; }
+    .option-label input[type="radio"] { margin-top: 4px; accent-color: #2563eb; }
+    .correct-ans { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d; font-weight: 600; }
+    .wrong-ans { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d; }
+    .explanation {
+      display: none; margin-top: 10px; padding: 10px 14px; background: #f0f9ff;
+      border-left: 4px solid #0284c7; border-radius: 4px; font-size: 0.92rem; color: #0c4a6e;
+    }
+    .action-bar {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-top: 28px; padding: 18px; background: #fff; border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .btn {
+      padding: 13px 24px; border: none; border-radius: 8px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-submit { background: #16a34a; color: #fff; }
+    .btn-submit:hover { background: #15803d; }
+    .btn-reset { background: #475569; color: #fff; }
+    .btn-reset:hover { background: #334155; }
+    footer { text-align: center; padding: 20px; color: #64748b; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>FUNDAMENTALS OF DATABASE SYSTEMS (COMP4062)</h1>
+    <p>Conceptual &amp; Exit Exam Practice Test (Chapters 1 – 7)</p>
+    <p><strong>100 Questions • Click Answers &amp; Submit for 100% Score</strong></p>
+  </div>
+
+  <div class="container">
+    <div id="scoreBanner" class="score-banner">
+      <h2 id="finalScoreHeading">Final Score: 0%</h2>
+      <p id="finalScoreDetail">You answered 0 out of 100 questions correctly.</p>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-submit" onclick="submitExam()">Submit Exam (ውጤት ይታይ)</button>
+      <button type="button" class="btn btn-reset" onclick="resetQuiz()">Reset Quiz (እንደገና ጀምር)</button>
+    </div>
+  </div>
+
+  <footer>prepared by fasikaw.w</footer>
+
+  <script>
+    const questions = [
+      { q: "1. Which of the following is defined as a collection of raw, unorganized facts about an entity?", opts: ["Information", "Data", "Record", "Schema"], ans: 1, exp: "Data is a collection of raw or unorganized facts about an entity (people, place, object, event)." },
+      { q: "2. A group of related data items representing a single entity (a row in a table) is called a:", opts: ["Field", "Attribute", "Record", "File"], ans: 2, exp: "A record is a collection of related data describing a single entity." },
+      { q: "3. Which DBMS function involves specifying data types, structures, and constraints for the data to be stored?", opts: ["Constructing", "Manipulating", "Defining", "Sharing"], ans: 2, exp: "Defining involves specifying data types, structures, and constraints." },
+      { q: "4. The process of storing data on some storage medium controlled by the DBMS is known as:", opts: ["Constructing", "Defining", "Querying", "Normalizing"], ans: 0, exp: "Constructing is the process of storing the data into a storage media." },
+      { q: "5. A Database System is defined as:", opts: ["Hardware + Operating System", "Database + DBMS", "Tables + End Users", "SQL + Application Programs"], ans: 1, exp: "Database System = Database + DBMS." },
+      { q: "6. Which of the following is NOT a limitation of the traditional file-based approach?", opts: ["Data isolation and separation", "Program-data dependency", "Centralized information control", "Duplication/redundancy of data"], ans: 2, exp: "Centralized information control is a benefit of the database approach." },
+      { q: "7. When data structure is embedded in application programs so any change requires modifying the program, this is called:", opts: ["Data independence", "Data dependency", "Data integrity", "Concurrency"], ans: 1, exp: "Data dependency means changes in data structure require modifying application programs." },
+      { q: "8. Inconsistencies resulting from insertion, deletion, or modification when records are stored in multiple places are called:", opts: ["Update anomalies", "Data independence", "Query optimizations", "Referential constraints"], ans: 0, exp: "Update anomalies (modification, deletion, insertion) occur due to redundant un-synchronized copies." },
+      { q: "9. A description of the structure of the database stored inside the database ('data about data') is called:", opts: ["User data", "Metadata (Data Dictionary)", "Tuple", "Transaction log"], ans: 1, exp: "Metadata (Data Dictionary or System Catalogue) is data about data." },
+      { q: "10. Which of the following is NOT one of the five main components of a database system?", opts: ["Data", "Hardware", "Procedures", "Compilers"], ans: 3, exp: "The five components are Data, Hardware, Software, Users, and Procedures." },
+      { q: "11. Which component acts as a bridge between the machine parts (hardware/software) and the users?", opts: ["Procedures", "Data", "Network", "Catalog"], ans: 1, exp: "Data acts as a bridge between hardware/software and human users." },
+      { q: "12. Which type of metadata stores the structure and format of queries, reports, and application components?", opts: ["System Metadata", "Application Metadata", "Physical Metadata", "Entity Metadata"], ans: 1, exp: "Application metadata stores the structure and format of queries, reports, and application components." },
+      { q: "13. Who is responsible for authorizing access to the database, coordinating its use, and monitoring performance?", opts: ["End User", "Database Administrator (DBA)", "Application Programmer", "System Analyst"], ans: 1, exp: "The DBA manages database security, access authorization, and performance." },
+      { q: "14. Which of the following is a limitation or risk of the database approach?", opts: ["High data redundancy", "High impact on the system when failure occurs to the central system", "Inability to share data", "Lack of security"], ans: 1, exp: "Centralization means a central DBMS failure impacts all connected applications." },
+      { q: "15. What does 'File Organization' refer to?", opts: ["Writing SQL queries", "Logical structuring of records as determined by the way they are accessed", "Designing user interfaces", "Creating backup tapes"], ans: 1, exp: "File organization is the logical structuring of records determined by how they are accessed." },
+      { q: "16. Which of the following is a key criterion for good file organization?", opts: ["Long access time", "High storage cost", "Short access time and ease of update", "Complex maintenance"], ans: 2, exp: "Criteria include short access time, ease of update, economy of storage, simple maintenance, and reliability." },
+      { q: "17. Which DBMS function allows multiple users to access the database simultaneously without interfering with each other?", opts: ["Concurrency control", "Data isolation", "Physical independence", "Data dictionary"], ans: 0, exp: "Concurrency control manages simultaneous multi-user access." },
+      { q: "18. Which of the following is an example of a DBMS software?", opts: ["COBOL", "Oracle", "Pascal", "Windows"], ans: 1, exp: "Oracle, MS-Access, MySQL, and SQL Server are DBMS software." },
+      { q: "19. What is the main goal of the Three-Level Database Architecture?", opts: ["To increase redundancy", "To separate application programs from the physical database", "To expose physical disk sectors to users", "To eliminate conceptual schemas"], ans: 1, exp: "It separates application programs from physical storage details." },
+      { q: "20. Which level of the Three-Level Database Architecture describes the physical storage structure on the machine?", opts: ["External Level", "Conceptual Level", "Internal (Physical) Level", "View Level"], ans: 2, exp: "The internal (physical) level defines how data is physically stored." },
+      { q: "21. Which level describes the structure of the entire database for a community of users while hiding physical details?", opts: ["Internal Level", "Conceptual Level", "External Level", "Hardware Level"], ans: 1, exp: "The conceptual level describes entities, data types, relations, and constraints for all users." },
+      { q: "22. Which level allows specific user groups to see only those parts of the database relevant to them?", opts: ["Physical Level", "Internal Level", "Conceptual Level", "External (View) Level"], ans: 3, exp: "The external (view) level provides tailored user views." },
+      { q: "23. The ability to modify the schema in one level without affecting the schema in the higher level is called:", opts: ["Data integrity", "Data independence", "Data redundancy", "Data abstraction"], ans: 1, exp: "Data independence isolates higher levels from schema changes in lower levels." },
+      { q: "24. Altering the conceptual schema without having to modify existing views or application programs is called:", opts: ["Physical Data Independence", "Logical Data Independence", "Hardware Independence", "File Dependency"], ans: 1, exp: "Logical data independence shields external views from conceptual schema changes." },
+      { q: "25. Changing the physical schema (e.g., adding a new index) without changing the conceptual schema is called:", opts: ["Logical Data Independence", "Physical Data Independence", "View Independence", "Program Dependency"], ans: 1, exp: "Physical data independence shields the conceptual schema from physical storage changes." },
+      { q: "26. A Database Schema is analogous to which concept in a programming language?", opts: ["Variable value", "Data type definition", "Loop counter", "Compiler error"], ans: 1, exp: "A schema is like a data type definition; an instance is like a variable's value." },
+      { q: "27. The collection of actual data stored in a database at a particular moment in time is called a:", opts: ["Schema", "Database Instance (State)", "Data Model", "Metadata"], ans: 1, exp: "An instance is the data stored in the database at a specific moment." },
+      { q: "28. Which legacy database model organizes data into a tree-like structure with one parent per child?", opts: ["Relational Model", "Network Model", "Hierarchical Model", "ER Model"], ans: 2, exp: "The hierarchical model uses a single-parent tree structure (1:N)." },
+      { q: "29. Which database model uses a graph structure allowing multiple owner (parent) records to be linked to the same record?", opts: ["Hierarchical Model", "Network Model", "Relational Model", "Flat-file Model"], ans: 1, exp: "The network model represents records as nodes and relationships as edges in a graph." },
+      { q: "30. Which database model represents data and relationships using inter-related tables?", opts: ["Hierarchical Model", "Network Model", "Relational Model", "Tree Model"], ans: 2, exp: "The relational model organizes data into tables (relations)." },
+      { q: "31. Which statement correctly compares the Relational model with Hierarchical and Network models?", opts: ["Relational model is based on physical storage details", "Relational model is based on a logical data view and provides SQL", "Hierarchical model supports M:N relationships directly", "Network model does not use pointers"], ans: 1, exp: "The relational model is based on a logical data view, uses PK/FK keys, and provides SQL." },
+      { q: "32. Hiding certain details of how data is stored and maintained to simplify the user's view is called:", opts: ["Data Abstraction", "Data Redundancy", "Data Anomaly", "Data Duplication"], ans: 0, exp: "Data abstraction simplifies user interaction by hiding storage details." },
+      { q: "33. A field or group of fields that uniquely identifies each record in a table is a:", opts: ["Foreign Key", "Primary Key", "Derived Attribute", "View"], ans: 1, exp: "A primary key uniquely identifies each row in a table." },
+      { q: "34. Which level of abstraction is the lowest level and describes how data is allocated to computer memory?", opts: ["View Level", "Logical Level", "Physical Level", "External Level"], ans: 2, exp: "The physical level is the lowest level of data abstraction." },
+      { q: "35. What is the correct order of phases in Database Application Development?", opts: ["Design -> Requirements -> Data Modelling -> Implementation", "Requirements Collection & Analysis -> Data Modelling -> Database Design -> Implementation", "Implementation -> Data Modelling -> Requirements -> Design", "Data Modelling -> Implementation -> Design -> Requirements"], ans: 1, exp: "Requirements Analysis -> Data Modelling (ER) -> Database Design -> Implementation." },
+      { q: "36. In Chen's ER diagram notation, an entity set is represented by a:", opts: ["Diamond", "Ellipse", "Rectangle", "Dashed Ellipse"], ans: 2, exp: "Rectangles represent entity sets." },
+      { q: "37. In Chen's ER diagram notation, a relationship set is represented by a:", opts: ["Rectangle", "Diamond", "Double Ellipse", "Triangle"], ans: 1, exp: "Diamonds represent relationship sets." },
+      { q: "38. How is a multivalued attribute (e.g., Hobbies or Phone_Number) represented in an ER diagram?", opts: ["Single ellipse", "Dashed ellipse", "Double ellipse", "Underlined text"], ans: 2, exp: "Double ellipses denote multivalued attributes." },
+      { q: "39. How is a derived attribute (e.g., Age from Birthdate) represented in an ER diagram?", opts: ["Double rectangle", "Dashed ellipse", "Double diamond", "Solid underline"], ans: 1, exp: "Dashed ellipses denote derived attributes." },
+      { q: "40. An attribute that can be divided into smaller sub-parts (e.g., Name into First and Last) is called a:", opts: ["Simple attribute", "Composite attribute", "Derived attribute", "Multivalued attribute"], ans: 1, exp: "Composite attributes consist of multiple sub-attributes." },
+      { q: "41. An entity set that does NOT have a primary key of its own and depends on a strong entity set is a:", opts: ["Strong entity set", "Weak entity set", "Super entity", "Associative entity"], ans: 1, exp: "Weak entity sets lack a primary key of their own and depend on a strong entity set." },
+      { q: "42. In an ER diagram, a weak entity set is represented by a:", opts: ["Single rectangle", "Double rectangle", "Dashed rectangle", "Double diamond"], ans: 1, exp: "Double rectangles represent weak entity sets." },
+      { q: "43. The attribute that distinguishes among weak entities belonging to the same owner entity is called a:", opts: ["Foreign Key", "Discriminator (Partial Key)", "Superkey", "Alternate Key"], ans: 1, exp: "The discriminator (underlined with a dashed line) distinguishes weak entities of the same strong entity." },
+      { q: "44. How is the primary key of a weak entity set formed?", opts: ["Using only its discriminator", "Primary key of the strong entity set + the weak entity's discriminator", "Using an auto-increment number only", "Weak entities never have primary keys"], ans: 1, exp: "Primary Key = Strong Entity PK + Discriminator." },
+      { q: "45. A candidate key selected as the unique identifying characteristic for an entity type is called the:", opts: ["Foreign Key", "Identifier (Primary Key)", "Secondary Key", "Composite Attribute"], ans: 1, exp: "An identifier is the chosen candidate key for an entity." },
+      { q: "46. An attribute in one table that references the primary key of another table to create a link is a:", opts: ["Primary Key", "Foreign Key (Referential Attribute)", "Derived Attribute", "Multivalued Attribute"], ans: 1, exp: "A foreign key (referential attribute) links two tables." },
+      { q: "47. In Crow's Foot notation, what does the symbol '|<' represent?", opts: ["Mandatory one (1,1)", "Optional zero", "One or many (1..M)", "Exactly two"], ans: 2, exp: "In Crow's Foot notation, '|<' means one or many." },
+      { q: "48. One Department offers many Courses, and each Course is offered by only one Department. What is the cardinality?", opts: ["1:1", "1:N (One-to-Many)", "M:N (Many-to-Many)", "N:1"], ans: 1, exp: "Department to Course is a 1:N relationship." },
+      { q: "49. A Student can enroll in many Courses, and a Course can be enrolled in by many Students. What is the cardinality?", opts: ["1:1", "1:N", "M:1", "M:N (Many-to-Many)"], ans: 3, exp: "Student to Course is a M:N relationship." },
+      { q: "50. One Department has one Head, and one Instructor can head only one Department. What is the cardinality?", opts: ["1:1 (One-to-One)", "1:N", "M:N", "Recursive M:N"], ans: 0, exp: "Department to Head is a 1:1 relationship." },
+      { q: "51. According to ER naming guidelines, an entity type name should be a:", opts: ["Verb phrase", "Singular noun", "Plural noun", "Adjective"], ans: 1, exp: "Entity names should be concise singular nouns." },
+      { q: "52. In an ER diagram, primary key attributes are indicated by:", opts: ["Italicizing the name", "Underlining the attribute name", "Putting parentheses around the name", "Drawing a dashed oval"], ans: 1, exp: "Primary key attributes are underlined." },
+      { q: "53. What is the primary purpose of Normalization?", opts: ["Increasing data duplication", "Reducing data redundancy and eliminating update anomalies", "Merging all tables into one table", "Eliminating primary keys"], ans: 1, exp: "Normalization reduces data redundancy and eliminates update anomalies." },
+      { q: "54. Which anomaly occurs when we cannot insert data about a new record because unrelated data is missing?", opts: ["Deletion Anomaly", "Modification Anomaly", "Insertion Anomaly", "Selection Anomaly"], ans: 2, exp: "Insertion anomaly occurs when inserting data requires unrelated data to be present." },
+      { q: "55. Which anomaly occurs when deleting a row causes the unintended loss of other valuable information?", opts: ["Insertion Anomaly", "Deletion Anomaly", "Update Anomaly", "Concurrency Anomaly"], ans: 1, exp: "Deletion anomaly removes unintended facts when deleting a record." },
+      { q: "56. In the functional dependency A -> B, A is called the ______ and B is called the ______.", opts: ["Dependent, Determinant", "Determinant, Dependent (Object)", "Foreign Key, Primary Key", "Tuple, Attribute"], ans: 1, exp: "A is the determinant; B is the dependent." },
+      { q: "57. Given composite key (StudentID, CourseCode) -> Grade, if Grade depends on BOTH attributes together, this is a:", opts: ["Partial Functional Dependency", "Full Functional Dependency", "Transitive Dependency", "Multivalued Dependency"], ans: 1, exp: "Full functional dependency requires the entire composite key." },
+      { q: "58. Given composite key (StudentID, Subject), if StudentName depends ONLY on StudentID, StudentID -> StudentName is a:", opts: ["Full Functional Dependency", "Partial Functional Dependency", "Transitive Dependency", "Trivial Dependency"], ans: 1, exp: "Partial dependency occurs when an attribute depends on only part of a composite key." },
+      { q: "59. A relation is in First Normal Form (1NF) if and only if:", opts: ["It has no transitive dependencies", "All attribute values are atomic (single-valued) and there are no repeating groups", "It has no partial dependencies", "Every determinant is a superkey"], ans: 1, exp: "1NF requires atomic values and no repeating groups." },
+      { q: "60. When converting an unnormalized table with repeating groups into 1NF by adding rows, what happens to the primary key?", opts: ["It remains a single column", "It becomes a composite key combining the original PK and the repeating group's key", "Primary keys are deleted", "Foreign keys replace primary keys"], ans: 1, exp: "A composite primary key (e.g., StudentID + Subject) is needed to uniquely identify each row." },
+      { q: "61. A relation is in Second Normal Form (2NF) if it is in 1NF and:", opts: ["Every non-key attribute is fully functionally dependent on the entire primary key (no partial dependencies)", "There are no transitive dependencies", "It has only one column", "There are no foreign keys"], ans: 0, exp: "2NF = 1NF + no partial functional dependencies." },
+      { q: "62. Is a 1NF table with a single-column primary key automatically in 2NF?", opts: ["No, never", "Yes, because partial dependency is impossible with a single-attribute PK", "Only if it is in 3NF", "Only if it has no foreign keys"], ans: 1, exp: "Partial dependencies can only occur when the primary key is composite." },
+      { q: "63. How do you convert a 1NF table with partial dependencies into 2NF?", opts: ["Delete the composite key", "Create new tables for each part of the PK and move dependent columns to their matching table", "Combine all columns into one", "Add duplicate rows"], ans: 1, exp: "Decompose the relation so each non-key attribute depends on the full PK of its table." },
+      { q: "64. A relation is in Third Normal Form (3NF) if it is in 2NF and:", opts: ["It has no repeating groups", "It has no partial dependencies", "It has no transitive functional dependencies (no non-key attribute determines another non-key attribute)", "It has at least three tables"], ans: 2, exp: "3NF = 2NF + no transitive dependencies." },
+      { q: "65. In Student(Student_ID, Student_Name, Zip, City, State) where Student_ID -> Zip and Zip -> {City, State}, what dependency exists?", opts: ["Partial dependency", "Transitive dependency", "Full dependency", "Repeating group"], ans: 1, exp: "Student_ID -> Zip -> {City, State} is a transitive dependency." },
+      { q: "66. To normalize Student(Student_ID, Student_Name, Zip, City, State) into 3NF, how should it be split?", opts: ["Student(Student_ID, Student_Name, Zip) and Address(Zip, City, State)", "Student(Student_ID, City, State) and ZipTable(Zip, Student_Name)", "Keep it as one table", "Student(Student_ID, Student_Name) and Location(City, State)"], ans: 0, exp: "Zip becomes the PK of Address(Zip, City, State) and remains as FK in Student." },
+      { q: "67. Which sequence accurately describes 1NF, 2NF, and 3NF?", opts: ["1NF: remove transitive; 2NF: remove partial; 3NF: remove repeating groups", "1NF: remove repeating groups; 2NF: remove partial dependencies; 3NF: remove transitive dependencies", "1NF: remove partial; 2NF: remove repeating groups; 3NF: remove keys", "1NF: add redundancy; 2NF: remove keys; 3NF: add views"], ans: 1, exp: "1NF removes repeating groups; 2NF removes partial dependencies; 3NF removes transitive dependencies." },
+      { q: "68. If K is a key of relation R, which statement is always true?", opts: ["K functionally determines all attributes in R", "K contains NULL values", "K is determined by every non-key attribute", "K cannot be composite"], ans: 0, exp: "A key uniquely identifies rows and thus determines all attributes in R." },
+      { q: "69. Which of the following is an advantage of normalizing tables?", opts: ["Increases storage space required", "Saves typing of repetitive data and reduces disk space", "Causes more update anomalies", "Prevents table joins"], ans: 1, exp: "Normalization saves disk space and prevents anomalies." },
+      { q: "70. In {SSN, PNUMBER} -> HOURS, what is the determinant?", opts: ["HOURS", "SSN only", "The composite set {SSN, PNUMBER}", "PNUMBER only"], ans: 2, exp: "{SSN, PNUMBER} is the composite determinant." },
+      { q: "71. What does SQL stand for?", opts: ["Simple Query Language", "Structured Query Language", "Standard Question Language", "System Quality Language"], ans: 1, exp: "SQL stands for Structured Query Language." },
+      { q: "72. Which SQL sub-language defines, alters, or drops database objects like tables?", opts: ["DML", "DDL (Data Definition Language)", "DCL", "TCL"], ans: 1, exp: "DDL (CREATE, ALTER, DROP, TRUNCATE, RENAME) defines database structures." },
+      { q: "73. Which of the following commands belongs to Data Manipulation Language (DML)?", opts: ["CREATE TABLE", "ALTER TABLE", "UPDATE", "GRANT"], ans: 2, exp: "SELECT, INSERT, UPDATE, DELETE, and MERGE are DML commands." },
+      { q: "74. Which SQL commands belong to Data Control Language (DCL)?", opts: ["INSERT and DELETE", "GRANT and REVOKE", "CREATE and DROP", "SELECT and WHERE"], ans: 1, exp: "GRANT and REVOKE control user access privileges." },
+      { q: "75. How does TRUNCATE differ from DELETE in SQL?", opts: ["TRUNCATE is DML; DELETE is DDL", "TRUNCATE removes all rows and frees allocated space; DELETE removes rows while keeping space and allows WHERE", "DELETE drops the table schema; TRUNCATE does not", "There is no difference"], ans: 1, exp: "TRUNCATE is DDL and removes all records along with allocated space; DELETE is DML." },
+      { q: "76. Which SQL statement returns only distinct (non-duplicate) values?", opts: ["SELECT UNIQUE", "SELECT DISTINCT", "SELECT DIFFERENT", "SELECT SINGLE"], ans: 1, exp: "SELECT DISTINCT eliminates duplicate rows." },
+      { q: "77. Which SQL query selects customers from 'Germany' in either 'Berlin' or 'München'?", opts: ["SELECT * FROM Customers WHERE Country='Germany' OR City='Berlin' AND City='München';", "SELECT * FROM Customers WHERE Country='Germany' AND (City='Berlin' OR City='München');", "SELECT * FROM Customers WHERE Country='Germany' AND City='Berlin' AND City='München';", "SELECT * FROM Customers HAVING Country='Germany';"], ans: 1, exp: "Parentheses group the OR condition properly with AND." },
+      { q: "78. Which SQL statement inserts a new row into only CustomerName and City columns?", opts: ["INSERT Customers VALUES ('Cardinal', 'Stavanger');", "INSERT INTO Customers (CustomerName, City) VALUES ('Cardinal', 'Stavanger');", "ADD INTO Customers (CustomerName, City) VALUES ('Cardinal', 'Stavanger');", "UPDATE Customers SET CustomerName='Cardinal', City='Stavanger';"], ans: 1, exp: "INSERT INTO table (cols) VALUES (vals) inserts data into specified columns." },
+      { q: "79. What happens if you run an UPDATE statement without a WHERE clause?", opts: ["Syntax error", "Only the first row updates", "ALL rows in the table are updated", "No rows are updated"], ans: 2, exp: "Without a WHERE clause, UPDATE modifies every row in the table." },
+      { q: "80. Which SQL query selects customers whose City starts with 's'?", opts: ["SELECT * FROM Customers WHERE City LIKE '%s';", "SELECT * FROM Customers WHERE City LIKE 's%';", "SELECT * FROM Customers WHERE City LIKE '_s';", "SELECT * FROM Customers WHERE City = 's*';"], ans: 1, exp: "'s%' matches strings starting with 's'." },
+      { q: "81. Which LIKE pattern matches strings ending with 's'?", opts: ["'s%'", "'%s'", "'%s%'", "'_s_'"], ans: 1, exp: "'%s' matches strings ending with 's'." },
+      { q: "82. Which SQL operator selects values within an inclusive range?", opts: ["IN", "LIKE", "BETWEEN", "EXISTS"], ans: 2, exp: "BETWEEN value1 AND value2 selects values within a range." },
+      { q: "83. Which SQL command completely deletes a table along with its structure and indexes?", opts: ["DELETE FROM table_name;", "DROP TABLE table_name;", "REMOVE TABLE table_name;", "TRUNCATE TABLE table_name;"], ans: 1, exp: "DROP TABLE removes both data and table definition." },
+      { q: "84. Are SQL keywords like SELECT and FROM case-sensitive?", opts: ["Yes, must be uppercase", "Yes, must be lowercase", "No, SQL keywords are NOT case-sensitive", "Only in Oracle"], ans: 2, exp: "SQL keywords are case-insensitive." },
+      { q: "85. What is the purpose of CREATE INDEX?", opts: ["To delete duplicate rows", "To create a search key that speeds up data retrieval", "To revoke permissions", "To rename a database"], ans: 1, exp: "Indexes speed up data retrieval queries." },
+      { q: "86. Which DML command performs an UPSERT (insert or update)?", opts: ["CALL", "MERGE", "EXPLAIN PLAN", "LOCK TABLE"], ans: 1, exp: "MERGE performs an UPSERT operation." },
+      { q: "87. Which Relational Algebra operator yields a horizontal subset of a table (selects rows)?", opts: ["Projection (π)", "Selection (σ)", "Union (∪)", "Product (×)"], ans: 1, exp: "Selection (σ) filters rows matching a condition." },
+      { q: "88. Which Relational Algebra operator yields a vertical subset of a table (selects columns)?", opts: ["Selection (σ)", "Projection (π)", "Difference (-)", "Intersection (∩)"], ans: 1, exp: "Projection (π) selects specified columns." },
+      { q: "89. Which Relational Algebra operator yields only rows appearing in BOTH tables R1 and R2?", opts: ["Union (∪)", "Intersection (∩)", "Set-Difference (-)", "Cross-Product (×)"], ans: 1, exp: "Intersection (∩) returns rows common to both relations." },
+      { q: "90. Which Relational Algebra operator yields rows in R1 that are NOT in R2?", opts: ["Union (∪)", "Intersection (∩)", "Set-Difference (R1 - R2)", "Natural Join"], ans: 2, exp: "Set-Difference (R1 - R2) returns rows in R1 not present in R2." },
+      { q: "91. If Table A has 6 rows and Table B has 4 rows, how many rows are in their Cartesian Product (A × B)?", opts: ["10", "24", "6", "2"], ans: 1, exp: "Cartesian product yields 6 × 4 = 24 rows." },
+      { q: "92. What are the three stages of a Natural Join?", opts: ["PROJECT -> SELECT -> PRODUCT", "PRODUCT -> SELECT -> PROJECT", "SELECT -> UNION -> DIFFERENCE", "UNION -> INTERSECT -> PROJECT"], ans: 1, exp: "Natural Join: 1) PRODUCT, 2) SELECT matching rows, 3) PROJECT to remove duplicate join column." },
+      { q: "93. How does an Equi-Join differ from a Natural Join?", opts: ["Equi-join uses < or >", "Equi-join uses equality (=) but does NOT eliminate duplicate join columns", "Natural join keeps duplicate columns", "Equi-join needs no condition"], ans: 1, exp: "Equi-join retains duplicate join columns; Natural join eliminates them." },
+      { q: "94. In a Left Outer Join between CUSTOMER and AGENT, what happens to an unmatched CUSTOMER row?", opts: ["It is excluded", "It is retained with NULL values for AGENT attributes", "An error occurs", "Agent rows are deleted"], ans: 1, exp: "Left outer join keeps all left-table rows, padding unmatched right columns with NULL." },
+      { q: "95. Which Relational Algebra operator divides a two-column table by a single-column table?", opts: ["UNION", "DIVIDE (/)", "INTERSECT", "RENAME"], ans: 1, exp: "DIVIDE (/) operates on a 2-column table and a 1-column table." },
+      { q: "96. Relational Calculus is best described as a:", opts: ["Procedural language", "Non-procedural formal relational language (specifies what, not how)", "Physical storage language", "Object-oriented language"], ans: 1, exp: "Relational Calculus is non-procedural." },
+      { q: "97. What are the two types of Relational Calculus?", opts: ["Row and Column Calculus", "Tuple-Oriented and Domain-Oriented Relational Calculus", "Primary and Foreign Calculus", "DDL and DML Calculus"], ans: 1, exp: "Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC)." },
+      { q: "98. For Union, Intersection, and Difference to be valid, two tables must have:", opts: ["Different column counts", "The same attribute characteristics (union-compatible)", "Descending sort order", "Foreign keys"], ans: 1, exp: "Tables must be union-compatible." },
+      { q: "99. Which Data Protection mechanism ensures users only access authorized data?", opts: ["Query Optimization", "Data Security", "Normalization", "Denormalization"], ans: 1, exp: "Data security enforces access control and permissions." },
+      { q: "100. Which Data Protection mechanism restores a database after a crash or failure?", opts: ["Data Recovery", "Projection", "ER Modeling", "View Creation"], ans: 0, exp: "Data recovery restores consistency using backups and logs." }
+    ];
+
+    const form = document.getElementById("quizForm");
+
+    function renderQuiz() {
+      form.innerHTML = "";
+      questions.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card-${qIdx}`;
+
+        let optsHtml = item.opts.map((opt, oIdx) => `
+          <label class="option-label" id="lbl-${qIdx}-${oIdx}">
+            <input type="radio" name="q${qIdx}" value="${oIdx}">
+            <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+          </label>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="q-title">${item.q}</div>
+          ${optsHtml}
+          <div class="explanation" id="exp-${qIdx}"><strong>Explanation:</strong> ${item.exp}</div>
+        `;
+        form.appendChild(card);
+      });
+    }
+
+    function submitExam() {
+      let score = 0;
+      questions.forEach((item, qIdx) => {
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        const expBox = document.getElementById(`exp-${qIdx}`);
+        expBox.style.display = "block";
+
+        item.opts.forEach((_, oIdx) => {
+          const lbl = document.getElementById(`lbl-${qIdx}-${oIdx}`);
+          lbl.classList.remove("correct-ans", "wrong-ans");
+        });
+
+        document.getElementById(`lbl-${qIdx}-${item.ans}`).classList.add("correct-ans");
+
+        if (selected) {
+          const chosen = parseInt(selected.value);
+          if (chosen === item.ans) {
+            score++;
+          } else {
+            document.getElementById(`lbl-${qIdx}-${chosen}`).classList.add("wrong-ans");
+          }
+        }
+      });
+
+      const pct = Math.round((score / questions.length) * 100);
+      const banner = document.getElementById("scoreBanner");
+      document.getElementById("finalScoreHeading").textContent = `Final Score: ${pct}%`;
+      document.getElementById("finalScoreDetail").textContent = `You answered ${score} out of ${questions.length} questions correctly.`;
+      banner.style.display = "block";
+      banner.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      form.reset();
+      document.getElementById("scoreBanner").style.display = "none";
+      questions.forEach((item, qIdx) => {
+        document.getElementById(`exp-${qIdx}`).style.display = "none";
+        item.opts.forEach((_, oIdx) => {
+          const lbl = document.getElementById(`lbl-${qIdx}-${oIdx}`);
+          lbl.classList.remove("correct-ans", "wrong-ans");
+        });
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
