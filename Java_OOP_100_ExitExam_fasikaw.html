@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Object-Oriented Programming (Java) Exit Exam Quiz (100 MCQs) - Prepared by fasikaw.w</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+    .header p {
+      margin: 4px 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+    .score-banner {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: #ffffff;
+      border-left: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .score-info h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .score-info p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    button.action-btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    button.action-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .btn-submit {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-reset {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      color: #0f172a;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .option-label:hover {
+      background: #f8fafc;
+      border-color: var(--accent);
+    }
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+    }
+    .option-label.correct {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-label.wrong {
+      background: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: #7f1d1d;
+    }
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>OBJECT-ORIENTED PROGRAMMING IN JAVA</h1>
+    <p>Conceptual &amp; Exit Exam Practice Test (Chapters 1 – 6)</p>
+    <span class="badge">100 Questions &bull; Click Answers &amp; Submit for 100% Score</span>
+  </div>
+
+  <div class="container">
+    <div class="score-banner">
+      <div class="score-info">
+        <h2 id="scoreText">Final Score: 0%</h2>
+        <p id="detailText">You answered 0 out of 100 questions correctly.</p>
+      </div>
+      <div class="btn-group">
+        <button class="action-btn btn-submit" onclick="gradeQuiz()">Submit Exam (ውጤት ይታይ)</button>
+        <button class="action-btn btn-reset" onclick="resetQuiz()">Reset Quiz (እንደገና ጀምር)</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="footer">
+      Prepared by <strong>fasikaw.w</strong> &bull; Fasikaw Tech E-Learning Hub
+    </div>
+  </div>
+
+  <script>
+    const quizData = [{"q": "1. What is a programming paradigm?", "options": ["A specific hardware architecture used only by supercomputers", "An approach or strategy to solve a problem using a programming language, tools, and techniques", "A compiler that converts bytecode into assembly language", "A type of database management system"], "ans": 1, "exp": "Programming paradigm is an approach/strategy to solve problems using programming tools and techniques."}, {"q": "2. How does the Imperative Programming Paradigm work?", "options": ["By declaring mathematical functions without changing state", "By changing the program state through assignment statements", "By querying relational tables using SQL", "By avoiding variables and loops completely"], "ans": 1, "exp": "Imperative programming focuses on 'how' to accomplish a task by changing program state via assignment statements."}, {"q": "3. Which two broad categories belong to the Imperative programming paradigm?", "options": ["Functional and Logical", "Procedural and Object-Oriented Programming (OOP)", "Markup and Scripting", "Assembly and Machine Code"], "ans": 1, "exp": "Imperative programming is broadly divided into Procedural and Object-Oriented Programming."}, {"q": "4. In Object-Oriented Programming (OOP), where is the main emphasis placed?", "options": ["On procedures and global variables", "On data rather than procedure", "On hardware registers and memory addresses", "On sequential goto statements"], "ans": 1, "exp": "OOP places more emphasis on data (objects) rather than procedures."}, {"q": "5. Using the car analogy in OOP, what represents a 'Class'?", "options": ["Pressing the gas pedal while driving", "The car's engineering drawings/blueprint", "The actual physical car parked outside", "The fuel inside the gas tank"], "ans": 1, "exp": "A class is like a car's engineering drawing\u2014it defines the design, attributes, and methods before any object is built."}, {"q": "6. What is the process of building an object of a class called?", "options": ["Compilation", "Instantiation", "Encapsulation", "Polymorphism"], "ans": 1, "exp": "Creating an object (instance) from a class blueprint is called instantiation."}, {"q": "7. Who led the 1991 Sun Microsystems project that created the Java programming language?", "options": ["Dennis Ritchie", "Bjarne Stroustrup", "James Gosling", "Guido van Rossum"], "ans": 2, "exp": "James Gosling led the internal corporate research project at Sun Microsystems in 1991 that resulted in Java."}, {"q": "8. What does Java's key goal 'WORA' stand for?", "options": ["Write Once, Read Always", "Write Once, Run Anywhere", "Work Online, Run Applications", "Write Objects, Reuse Arrays"], "ans": 1, "exp": "WORA stands for 'Write Once, Run Anywhere', enabled by Java bytecodes and the JVM."}, {"q": "9. Which company acquired Sun Microsystems in 2009?", "options": ["Microsoft", "IBM", "Oracle", "Google"], "ans": 2, "exp": "Sun Microsystems was acquired by Oracle in 2009."}, {"q": "10. What file extension indicates that a file contains Java source code?", "options": [".class", ".jvm", ".java", ".exe"], "ans": 2, "exp": "Java source code files end with the .java extension."}, {"q": "11. Which command compiles a Java source file named Welcome.java into bytecode?", "options": ["java Welcome.java", "javac Welcome.java", "compile Welcome", "jvm Welcome.class"], "ans": 1, "exp": "The javac command invokes the Java compiler to translate .java source code into a .class bytecode file."}, {"q": "12. What is the output produced by the Java compiler (javac)?", "options": ["Platform-specific machine code (.exe)", "Bytecodes stored in a .class file", "An HTML webpage", "A relational database schema"], "ans": 1, "exp": "javac translates Java source code into platform-independent bytecodes inside a .class file."}, {"q": "13. Which component executes Java bytecodes?", "options": ["Java Virtual Machine (JVM)", "Text Editor", "Linker", "Operating System Kernel directly"], "ans": 0, "exp": "Bytecodes are executed by the Java Virtual Machine (JVM)."}, {"q": "14. What is the correct sequence of the 5 phases of a Java program lifecycle?", "options": ["Compile -> Edit -> Verify -> Load -> Execute", "Edit -> Compile -> Load -> Verify -> Execute", "Load -> Edit -> Compile -> Execute -> Verify", "Edit -> Load -> Compile -> Verify -> Execute"], "ans": 1, "exp": "The 5 phases are: Phase 1 Editing, Phase 2 Compiling, Phase 3 Loading, Phase 4 Bytecode Verification, and Phase 5 Execution."}, {"q": "15. Which JVM component transfers .class files from disk or network into primary memory?", "options": ["Bytecode Verifier", "Garbage Collector", "Class Loader", "JIT Compiler"], "ans": 2, "exp": "The Class Loader loads .class files containing bytecodes into primary memory."}, {"q": "16. What is the role of the Bytecode Verifier in Phase 4?", "options": ["To format source code indentation", "To ensure bytecodes are valid and do not violate Java's security restrictions", "To convert .java files into .zip archives", "To allocate 8 bytes for primitive variables"], "ans": 1, "exp": "The Bytecode Verifier checks loaded bytecodes for validity and security compliance."}, {"q": "17. What does JIT stand for in Java execution?", "options": ["Java Interface Technology", "Just-In-Time (compiler)", "Java Integrated Tool", "Joint Instruction Translator"], "ans": 1, "exp": "A Just-In-Time (JIT) compiler (like Java HotSpot) translates frequently executed bytecodes into native machine language."}, {"q": "18. Why are Java bytecodes described as 'portable'?", "options": ["They are always smaller than 1 KB", "The same bytecodes can execute on any platform containing a compatible JVM", "They do not require any memory to run", "They automatically translate into Python"], "ans": 1, "exp": "Bytecodes are platform-independent and portable across any hardware/OS that has a compatible JVM."}, {"q": "19. When does memory allocation take place for a class in Java?", "options": ["Immediately when the class is defined in the .java file", "Only when objects of that class are created (instantiated)", "When the computer is turned on", "During the editing phase"], "ans": 1, "exp": "Defining a class occupies no runtime memory; memory is allocated when objects are created."}, {"q": "20. Which of the following is true about Reference Types vs. Primitive Types in Java?", "options": ["Primitive types begin with an uppercase letter", "Reference types can be used to invoke methods, whereas primitive types cannot", "Primitive types are never pre-defined in Java", "int and double are reference types"], "ans": 1, "exp": "Reference types (e.g., String, Arrays, Classes) begin with uppercase letters and can invoke methods."}, {"q": "21. How many bytes does the JVM allocate by default for each reference variable?", "options": ["1 byte", "2 bytes", "4 bytes", "8 bytes"], "ans": 3, "exp": "According to the lecture notes, the JVM allocates 8 bytes for each reference variable by default."}, {"q": "22. Which of the following is a valid Java naming convention?", "options": ["Class names start with a lowercase letter (e.g., myClass)", "Method names start with a lowercase verb (e.g., actionPerformed())", "Variable names should start with & or $", "Class names should be verbs"], "ans": 1, "exp": "Classes start with an uppercase noun; methods and variables start with a lowercase letter using camelCase."}, {"q": "23. Which statement about Java Constructors is TRUE?", "options": ["A constructor must have a void return type", "A constructor's name must match the class name and has no return type", "Constructors are inherited by subclasses", "A class can only have one constructor"], "ans": 1, "exp": "A constructor matches the class name, initializes a newly created object, and has no return type (not even void)."}, {"q": "24. Which keyword creates an object and invokes the constructor in Java?", "options": ["create", "new", "this", "super"], "ans": 1, "exp": "The 'new' keyword allocates memory for the object and invokes its constructor."}, {"q": "25. What does the 'this' keyword refer to inside a Java class?", "options": ["The superclass", "The current object", "A static package", "The Java compiler"], "ans": 1, "exp": "The 'this' keyword refers to the current object instance."}, {"q": "26. When does the Java compiler automatically insert a default constructor?", "options": ["Always, even if you write parameterized constructors", "Only if you do not implement any constructor in your class", "Only when a class is declared abstract", "Never; programmers must always write it"], "ans": 1, "exp": "If no constructor is defined in a class, the compiler inserts a default no-argument constructor into the .class file."}, {"q": "27. What default values are assigned to uninitialized instance variables by a default constructor?", "options": ["Random garbage values", "0 for numeric types and null for object references", "-1 for all types", "Compilation fails if instance variables are not initialized"], "ans": 1, "exp": "Data members/instance variables are initialized to 0 (or false) and null for references."}, {"q": "28. What is the difference between a Default constructor and a No-arg constructor written by the programmer?", "options": ["A no-arg constructor takes two parameters", "A programmer-written no-arg constructor can have custom code in its body, whereas a compiler default constructor has an empty body", "A default constructor has a return type", "There is no difference at all"], "ans": 1, "exp": "If you write public MyClass() { ... }, it is a no-arg constructor (not the compiler's default constructor) and can execute code."}, {"q": "29. Which access modifier restricts access strictly within the same class only?", "options": ["public", "protected", "default (package-private)", "private"], "ans": 3, "exp": "The 'private' modifier allows access only within the declaring class."}, {"q": "30. What is the access level when you do not specify any access modifier in Java?", "options": ["public", "private", "default (accessible only within the same package)", "protected"], "ans": 2, "exp": "If no modifier is specified, Java applies the default access level, restricting access to classes within the same package."}, {"q": "31. How can a 'protected' member be accessed from outside its package?", "options": ["By any class in any package", "Only through a subclass (child class)", "It can never be accessed outside the package", "Only using static import"], "ans": 1, "exp": "Protected members are accessible within the same package and outside the package through inheritance (child class)."}, {"q": "32. Which OOP concept is achieved by declaring fields private and providing public getter and setter methods?", "options": ["Encapsulation (Information Hiding)", "Multiple Inheritance", "Method Overloading", "Dynamic Binding"], "ans": 0, "exp": "Encapsulation hides internal data using private fields and exposes controlled access via public getters and setters."}, {"q": "33. What happens if class B tries to directly access a private variable 'data' of class A?", "options": ["It prints null", "Compile-time error: data has private access in A", "Runtime ArithmeticException", "It automatically calls the getter method"], "ans": 1, "exp": "Accessing a private member outside its class causes a compile-time error."}, {"q": "34. Which access modifier makes a class or method accessible everywhere (within class, within package, and outside package)?", "options": ["private", "default", "protected", "public"], "ans": 3, "exp": "The 'public' modifier grants universal accessibility."}, {"q": "35. In Java, what is an object also commonly referred to as?", "options": ["A package", "An instance of a class", "A primitive variable", "A bytecode verifier"], "ans": 1, "exp": "An object is an instance of its class, and the terms 'object' and 'instance' are often used interchangeably."}, {"q": "36. What are variables declared inside a class (outside methods) called?", "options": ["Local variables", "Data members / Instance variables", "Parameters", "Static imports"], "ans": 1, "exp": "Variables declared inside a class represent object attributes and are called data members or instance variables."}, {"q": "37. Which of the following is NOT a primitive data type in Java?", "options": ["int", "boolean", "String", "double"], "ans": 2, "exp": "String is a pre-defined Reference type (class) in Java, not a primitive type."}, {"q": "38. Given: MyClass obj1 = new MyClass(\"James\", \"Gosling\"); Which type of constructor is invoked?", "options": ["Default constructor", "No-arg constructor", "Parameterized constructor", "Copy constructor"], "ans": 2, "exp": "Passing arguments during instantiation invokes a matching parameterized constructor."}, {"q": "39. Which keyword is used in Java to inherit a class from a superclass?", "options": ["implements", "inherits", "extends", "super"], "ans": 2, "exp": "A subclass uses the 'extends' keyword to inherit members from a superclass."}, {"q": "40. In Java, every class directly or indirectly inherits from which root class?", "options": ["java.lang.System", "java.lang.Object", "java.util.Collection", "java.lang.Throwable"], "ans": 1, "exp": "The Java class hierarchy begins with class Object in package java.lang."}, {"q": "41. When Class C extends Class B, and Class B extends Class A, what type of inheritance is this?", "options": ["Single Inheritance", "Multi-level Inheritance", "Hierarchical Inheritance", "Multiple Inheritance"], "ans": 1, "exp": "A chain of inheritance across multiple levels (A -> B -> C) is called multi-level inheritance."}, {"q": "42. When multiple subclasses (e.g., Dog and Cat) inherit from a single parent class (Animal), what is it called?", "options": ["Hierarchical Inheritance", "Multi-level Inheritance", "Cyclic Inheritance", "Single Inheritance"], "ans": 0, "exp": "Multiple subclasses sharing the same parent class is hierarchical inheritance."}, {"q": "43. Which types of inheritance are NOT allowed with classes in Java?", "options": ["Single and Multi-level inheritance", "Multiple inheritance and Cyclic inheritance", "Hierarchical inheritance", "Extending Object class"], "ans": 1, "exp": "Java forbids multiple class inheritance (one class extending two classes) and cyclic inheritance."}, {"q": "44. Converting a lower data type (e.g., int) into a higher data type (e.g., double) automatically is called:", "options": ["Downcasting (Narrowing)", "Upcasting (Widening)", "Method Overriding", "Instantiation"], "ans": 1, "exp": "Upcasting (widening) converts a smaller type to a larger type automatically without data loss."}, {"q": "45. Which statement about Downcasting in Java is TRUE?", "options": ["It is performed automatically by the compiler", "It converts a higher type to a lower type and must be done manually/explicitly", "It never causes a compile-time or runtime error", "It is also known as widening"], "ans": 1, "exp": "Downcasting (narrowing) converts a higher type to a lower type and requires explicit casting by the programmer."}, {"q": "46. Given: Animal animal = new Cat(); How do you call a Cat-specific method meow()?", "options": ["animal.meow();", "((Cat) animal).meow();", "super.meow();", "Cat.meow();"], "ans": 1, "exp": "Because animal has an Animal reference type, object downcasting ((Cat) animal).meow() is required."}, {"q": "47. What is Method Overloading?", "options": ["Defining two methods with the same name and same parameters in parent and child classes", "Defining multiple methods with the same name but different parameter lists within the same class", "Hiding private variables inside a class", "Overriding a final method"], "ans": 1, "exp": "Method overloading occurs within a class when methods share the same name but have different parameters."}, {"q": "48. Which type of polymorphism is achieved by Method Overloading?", "options": ["Runtime Polymorphism (Dynamic Method Dispatch)", "Compile-time Polymorphism (Static Polymorphism)", "Cyclic Polymorphism", "Abstract Polymorphism"], "ans": 1, "exp": "Method overloading is resolved at compile time, hence called compile-time (static) polymorphism."}, {"q": "49. Which rule MUST be followed for Method Overriding?", "options": ["It occurs within the same class with different parameters", "It occurs in two classes with an IS-A (inheritance) relationship and must have the exact same method signature", "The child method must be private", "The parent method must be static"], "ans": 1, "exp": "Method overriding requires an IS-A relationship and the exact same method name and parameter list."}, {"q": "50. What is Runtime Polymorphism also known as in Java?", "options": ["Static Binding", "Dynamic Method Dispatch", "Widening Conversion", "Static Import"], "ans": 1, "exp": "Runtime polymorphism (achieved via method overriding) is also known as Dynamic Method Dispatch."}, {"q": "51. What is the purpose of the 'super' keyword in a subclass method?", "options": ["To create a new interface", "To invoke the immediate superclass's method or constructor", "To terminate the JVM", "To prevent inheritance"], "ans": 1, "exp": "The 'super' keyword accesses members (methods, constructors, fields) of the immediate parent class."}, {"q": "52. Which statement is TRUE about an Abstract Class in Java?", "options": ["An abstract class can be directly instantiated using 'new'", "An abstract class cannot be directly instantiated and is designed to be extended by subclasses", "An abstract class cannot contain any concrete methods", "An abstract class cannot have constructors"], "ans": 1, "exp": "Abstract classes cannot be instantiated directly; subclasses extend them and implement their abstract methods."}, {"q": "53. What is an abstract method?", "options": ["A method with a full implementation body", "A method declared without a body (only signature) that concrete subclasses must implement", "A private static method", "A constructor with no parameters"], "ans": 1, "exp": "Abstract methods have no body and must be overridden by concrete subclasses."}, {"q": "54. Which keyword is used by a class to inherit from an Interface?", "options": ["extends", "implements", "inherits", "uses"], "ans": 1, "exp": "A class uses the 'implements' keyword to implement one or more interfaces."}, {"q": "55. By default, what are all methods inside a Java Interface (prior to Java 8 default/static methods)?", "options": ["private and final", "public and abstract", "protected and static", "package-private and concrete"], "ans": 1, "exp": "Methods inside an interface are implicitly public and abstract."}, {"q": "56. What are variables declared inside an Interface implicitly?", "options": ["private and volatile", "public, static, and final (constants)", "protected and mutable", "local variables"], "ans": 1, "exp": "Variables in interfaces are constants: public, static, and final."}, {"q": "57. How does Java support multiple inheritance of behavior?", "options": ["By extending multiple classes", "By implementing multiple interfaces at a time", "By using multiple packages", "By using multiple constructors"], "ans": 1, "exp": "A single Java class can implement multiple interfaces simultaneously."}, {"q": "58. What happens if a concrete class implements an interface but fails to implement all of its abstract methods?", "options": ["It compiles and runs normally", "A compile-time error occurs unless the class is declared abstract", "The JVM ignores the missing methods", "It throws NullPointerException at runtime"], "ans": 1, "exp": "A non-abstract class implementing an interface must provide implementations for all abstract methods."}, {"q": "59. Which of the following best describes Polymorphism?", "options": ["Hiding data inside a class", "The ability to perform a single action in many different forms", "Grouping classes into folders", "Deleting unused objects from memory"], "ans": 1, "exp": "Polymorphism means 'many forms'\u2014allowing one interface/method name to have multiple implementations."}, {"q": "60. Given: float f = 7.0001F; double d = f; What is this an example of?", "options": ["Primitive Downcasting", "Primitive Upcasting (Implicit conversion)", "Object Downcasting", "Compile-time error"], "ans": 1, "exp": "Assigning a 32-bit float to a 64-bit double is implicit primitive upcasting."}, {"q": "61. What is an Exception in Java?", "options": ["A syntax error that prevents code from being typed", "A problem or error condition that arises during the execution of a program", "A comment ignored by the compiler", "A type of Java package"], "ans": 1, "exp": "An exception is an abnormal condition that arises during program execution and disrupts normal flow."}, {"q": "62. What are the two direct subclasses of java.lang.Throwable?", "options": ["RuntimeException and IOException", "Exception and Error", "CheckedException and UncheckedException", "Try and Catch"], "ans": 1, "exp": "Throwable has two direct subclasses: Exception and Error."}, {"q": "63. Which statement describes Java's 'Catch or Specify Requirement'?", "options": ["All RuntimeExceptions must be caught using try-catch", "Code that might throw a checked exception must either enclose it in a try-catch block or declare it using 'throws'", "Errors must always be caught and recovered from", "Every method must have a finally block"], "ans": 1, "exp": "Checked exceptions are subject to the Catch or Specify requirement; otherwise, the code will not compile."}, {"q": "64. Which of the following is a Checked Exception (checked at compile time)?", "options": ["ArithmeticException", "NullPointerException", "IOException / FileNotFoundException", "ArrayIndexOutOfBoundsException"], "ans": 2, "exp": "IOException, FileNotFoundException, and SQLException are checked exceptions."}, {"q": "65. Which of the following is an Unchecked (Runtime) Exception?", "options": ["SQLException", "MalformedURLException", "ArithmeticException (e.g., division by zero)", "ClassNotFoundException"], "ans": 2, "exp": "Subclasses of RuntimeException (such as ArithmeticException, NullPointerException) are unchecked exceptions."}, {"q": "66. What are 'Errors' (such as OutOfMemoryError or StackOverflowError) in Java?", "options": ["Minor user input typos easily fixed by try-catch", "Catastrophic runtime environment problems beyond program control that programs normally cannot recover from", "Checked exceptions required in method headers", "Warnings shown only in IDE editors"], "ans": 1, "exp": "Errors indicate serious system/JVM failures (e.g., OutOfMemoryError) that programs are not expected to catch."}, {"q": "67. What output does this code produce?\nString[] greek = {\"Alpha\", \"Beta\", \"Gamma\"};\nSystem.out.println(greek[3]);", "options": ["Gamma", "Beta", "ArrayIndexOutOfBoundsException", "NullPointerException"], "ans": 2, "exp": "The array has indices 0, 1, and 2. Accessing index 3 throws ArrayIndexOutOfBoundsException."}, {"q": "68. What exception is thrown when Float.parseFloat(\"5x\") is executed?", "options": ["ArithmeticException", "NumberFormatException", "IOException", "ClassCastException"], "ans": 1, "exp": "Attempting to parse a non-numeric string '5x' into a float throws NumberFormatException."}, {"q": "69. When using Scanner's nextInt(), what exception occurs if the user enters \"5.6\" or \"asas\"?", "options": ["InputMismatchException", "FileNotFoundException", "ArrayIndexOutOfBoundsException", "SocketException"], "ans": 0, "exp": "Scanner.nextInt() throws java.util.InputMismatchException when the input token does not match an integer."}, {"q": "70. What is the ordered list of methods called to reach the method where an exception occurred called?", "options": ["The Classpath", "The Call Stack", "The Heap", "The Bytecode Verifier"], "ans": 1, "exp": "The JVM searches backward through the Call Stack to find a matching exception handler."}, {"q": "71. Which five keywords are used for exception handling in Java?", "options": ["try, catch, finally, throw, throws", "try, except, finally, raise, pass", "public, private, protected, static, final", "if, else, switch, case, default"], "ans": 0, "exp": "Java exception handling uses try, catch, finally, throw, and throws."}, {"q": "72. When does the 'finally' block execute in a try-catch-finally structure?", "options": ["Only when an exception is thrown", "Only when NO exception is thrown", "Always\u2014whether an exception occurs or not (used for cleanup like closing files)", "Only if there are multiple catch blocks"], "ans": 2, "exp": "The finally block always executes regardless of whether an exception was thrown or caught."}, {"q": "73. What is the difference between 'throw' and 'throws' in Java?", "options": ["'throw' is used in method headers; 'throws' creates an object", "'throw' is used inside a method body to explicitly throw an exception instance; 'throws' is used in a method signature to declare exceptions", "They are identical and interchangeable", "'throws' is only for RuntimeExceptions"], "ans": 1, "exp": "'throw new Exception()' throws an exception instance; 'throws' declares potential exceptions in the method header."}, {"q": "74. How do you create a custom (user-defined) checked exception class in Java?", "options": ["public class MyException extends System", "public class MyException extends java.lang.Exception", "public class MyException implements Runnable", "public class MyException extends Math"], "ans": 1, "exp": "Custom exception classes extend java.lang.Exception (or RuntimeException for unchecked)."}, {"q": "75. Which Throwable method returns the error message string passed to the exception's constructor?", "options": ["printStackTrace()", "getMessage()", "toString()", "getError()"], "ans": 1, "exp": "getMessage() returns the detailed error message string stored in the exception object."}, {"q": "76. When catching multiple exceptions in separate catch blocks, how should they be ordered?", "options": ["General Exception class first, specific subclasses last", "More specific subclass exceptions first, general superclass Exception last", "Alphabetical order only", "Order does not matter in Java"], "ans": 1, "exp": "Specific subclasses must come before superclass exceptions (like Exception), otherwise unreachable catch block compile errors occur."}, {"q": "77. If a program throws an exception and no matching handler exists anywhere on the call stack, what happens?", "options": ["The program ignores it and continues", "The runtime system (JVM) prints the stack trace and terminates the program", "The compiler deletes the method", "It restarts main() automatically"], "ans": 1, "exp": "If no handler is found on the call stack, the program terminates abruptly."}, {"q": "78. Someone tripping over the power cord of the computer while a program runs is classified as:", "options": ["A checked exception", "A catastrophic failure / Error beyond program control", "A compile-time syntax error", "Method overloading"], "ans": 1, "exp": "Hardware/power loss is a catastrophic external failure that cannot be prevented by code."}, {"q": "79. What is a Package in Java?", "options": ["A primitive data type for storing decimals", "A mechanism to encapsulate/group related classes, interfaces, and sub-packages", "A hardware component inside the CPU", "A type of loop"], "ans": 1, "exp": "Packages organize related classes and interfaces, prevent naming conflicts, and provide access control."}, {"q": "80. Where must the 'package' statement appear in a Java source file?", "options": ["At the very bottom of the file", "Immediately after import statements", "As the very first statement in the program (before imports and class definitions)", "Inside the main() method"], "ans": 2, "exp": "The package declaration must be the first non-comment statement in a Java file."}, {"q": "81. Which built-in Java package is automatically imported into every Java program?", "options": ["java.util", "java.io", "java.lang", "java.sql"], "ans": 2, "exp": "java.lang (which contains String, System, Object, Math, Exception) is imported automatically."}, {"q": "82. Which package contains the Scanner and Date utility classes?", "options": ["java.awt", "java.util", "java.net", "java.applet"], "ans": 1, "exp": "Scanner, Date, ArrayList, and HashMap reside in the java.util package."}, {"q": "83. Which command compiles Attendance.java and automatically creates its package directory structure?", "options": ["javac Attendance.java", "javac -d . Attendance.java", "java -p Attendance", "javac -run Attendance.java"], "ans": 1, "exp": "The '-d .' flag tells javac to generate the folder hierarchy matching the package name in the current directory."}, {"q": "84. If you write 'import pack.*;', what becomes accessible?", "options": ["All classes and interfaces directly inside 'pack', but NOT its sub-packages", "All classes in 'pack' AND all nested sub-packages", "Only private methods of 'pack'", "Every package in the entire JDK"], "ans": 0, "exp": "import pack.*; imports all public classes/interfaces directly in 'pack', excluding sub-packages."}, {"q": "85. When is using a fully qualified class name (e.g., java.sql.Date vs java.util.Date) most useful?", "options": ["When you want to slow down compilation", "When two imported packages contain classes with the exact same name", "When a class has no methods", "When writing a private constructor"], "ans": 1, "exp": "Using fully qualified names resolves naming ambiguity when two packages have classes with the same name."}, {"q": "86. What does 'import static java.lang.Math.*;' allow you to do?", "options": ["Instantiate the Math class", "Call static members like sqrt(2) directly without prefixing Math.", "Override final methods in Math", "Import all sub-packages of java"], "ans": 1, "exp": "Static import brings static fields and methods into scope so they can be used without the class name."}, {"q": "87. What is the purpose of the CLASSPATH environment variable?", "options": ["To set the screen resolution of a Java GUI", "To tell the JVM and ClassLoader where to locate user-defined and third-party .class files", "To store database passwords", "To count the number of lines in a .java file"], "ans": 1, "exp": "CLASSPATH specifies the path used by the ClassLoader to find .class files."}, {"q": "88. What is the root interface of the Java Collections hierarchy (from which List, Set, and Queue derive)?", "options": ["Map", "Collection", "ArrayList", "Arrays"], "ans": 1, "exp": "Collection (extending Iterable) is the root interface for List, Set, and Queue."}, {"q": "89. Which interface in the Java Collections Framework does NOT derive from the Collection interface?", "options": ["List", "Set", "Queue", "Map"], "ans": 3, "exp": "Map stores key-value pairs and does not extend the Collection interface."}, {"q": "90. Which Collection sub-interface represents an ordered collection that ALLOWS duplicate elements?", "options": ["Set", "List", "SortedSet", "HashSet"], "ans": 1, "exp": "List preserves insertion order, allows positional index access, and permits duplicate elements."}, {"q": "91. Which Collection sub-interface represents a collection that does NOT allow duplicate elements?", "options": ["List", "ArrayList", "Set", "Vector"], "ans": 2, "exp": "Set models a mathematical set and rejects duplicate elements."}, {"q": "92. Which of the following classes implement the List interface?", "options": ["HashSet, LinkedHashSet, TreeSet", "ArrayList, LinkedList, Vector, Stack", "HashMap, TreeMap, LinkedHashMap", "PriorityQueue, ArrayDeque"], "ans": 1, "exp": "ArrayList, LinkedList, Vector, and Stack are implementations of the List interface."}, {"q": "93. How do you sort a List<String> named 'fruits' in alphabetical order using the Collections utility class?", "options": ["fruits.order();", "Collections.sort(fruits);", "Collection.arrange(fruits);", "Arrays.sort(fruits);"], "ans": 1, "exp": "Collections.sort(list) sorts the elements of a List into natural ascending order."}, {"q": "94. What is the key difference between HashSet and LinkedHashSet?", "options": ["HashSet allows duplicates; LinkedHashSet does not", "Both store unique elements, but LinkedHashSet maintains insertion order while HashSet does not", "LinkedHashSet is a Map implementation", "HashSet only stores integers"], "ans": 1, "exp": "HashSet uses a hash table with no guaranteed order, whereas LinkedHashSet maintains insertion order."}, {"q": "95. Which Set implementation automatically stores unique elements in sorted ascending order?", "options": ["HashSet", "LinkedHashSet", "TreeSet", "ArrayList"], "ans": 2, "exp": "TreeSet implements SortedSet and stores elements in sorted order."}, {"q": "96. What ordering principle does a standard Queue interface typically follow?", "options": ["LIFO (Last-In, First-Out)", "FIFO (First-In, First-Out)", "Random access only", "Reverse alphabetical order"], "ans": 1, "exp": "Queue typically models a waiting line following First-In, First-Out (FIFO) order."}, {"q": "97. Which Queue method retrieves, but does NOT remove, the head of the queue?", "options": ["remove()", "poll()", "peek()", "clear()"], "ans": 2, "exp": "peek() inspects the head element without removing it from the queue."}, {"q": "98. Which statement about the Map interface (e.g., HashMap) is TRUE?", "options": ["It can contain duplicate keys", "It associates keys to values and cannot contain duplicate keys", "It extends the List interface", "It only stores single values without keys"], "ans": 1, "exp": "A Map stores key-value pairs where each key must be unique."}, {"q": "99. Which method is used to insert a key-value pair into a HashMap?", "options": ["add(key, value)", "insert(key, value)", "put(key, value)", "push(key, value)"], "ans": 2, "exp": "Map.put(key, value) inserts or updates a key-value mapping in a Map."}, {"q": "100. Which interface provides hasNext() and next() methods to traverse elements in a collection?", "options": ["Comparator", "Iterator", "Serializable", "Cloneable"], "ans": 1, "exp": "The Iterator interface provides hasNext(), next(), and remove() to traverse collections."}];
+
+    const letters = ["A", "B", "C", "D"];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      quizData.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + qIndex;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, oIndex) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          label.id = `opt-${qIndex}-${oIndex}`;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "q" + qIndex;
+          radio.value = oIndex;
+
+          const span = document.createElement("span");
+          span.textContent = `${letters[oIndex]}. ${optText}`;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optsDiv.appendChild(label);
+        });
+
+        card.appendChild(optsDiv);
+
+        const expDiv = document.createElement("div");
+        expDiv.className = "explanation";
+        expDiv.id = "exp-" + qIndex;
+        expDiv.textContent = "Explanation: " + item.exp;
+        card.appendChild(expDiv);
+
+        container.appendChild(card);
+      });
+    }
+
+    function gradeQuiz() {
+      let correctCount = 0;
+      quizData.forEach((item, qIndex) => {
+        const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+        item.options.forEach((_, oIndex) => {
+          const lbl = document.getElementById(`opt-${qIndex}-${oIndex}`);
+          lbl.classList.remove("correct", "wrong");
+        });
+
+        const correctLabel = document.getElementById(`opt-${qIndex}-${item.ans}`);
+        correctLabel.classList.add("correct");
+
+        if (selected) {
+          const chosen = parseInt(selected.value, 10);
+          if (chosen === item.ans) {
+            correctCount++;
+          } else {
+            const wrongLabel = document.getElementById(`opt-${qIndex}-${chosen}`);
+            wrongLabel.classList.add("wrong");
+          }
+        }
+
+        document.getElementById("exp-" + qIndex).style.display = "block";
+      });
+
+      const percent = Math.round((correctCount / quizData.length) * 100);
+      document.getElementById("scoreText").textContent = `Final Score: ${percent}%`;
+      document.getElementById("detailText").textContent = `You answered ${correctCount} out of ${quizData.length} questions correctly.`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.option-label').forEach(l => l.classList.remove("correct", "wrong"));
+      document.querySelectorAll('.explanation').forEach(e => e.style.display = "none");
+      document.getElementById("scoreText").textContent = "Final Score: 0%";
+      document.getElementById("detailText").textContent = "You answered 0 out of 100 questions correctly.";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
