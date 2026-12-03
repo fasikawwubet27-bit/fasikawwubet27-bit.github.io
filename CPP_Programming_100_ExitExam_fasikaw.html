@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ Programming Exit Exam Quiz (100 MCQs) - Prepared by fasikaw.w</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+    header p {
+      margin: 4px 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #2563eb;
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .score-box {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-submit:hover { background: #1d4ed8; }
+    .btn-reset {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-reset:hover { background: #cbd5e1; }
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 50px;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .q-num {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #f8fafc;
+    }
+    .option-label:hover {
+      background: #eff6ff;
+      border-color: var(--accent);
+    }
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+    }
+    .option-label.correct-opt {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-label.wrong-opt {
+      background: var(--wrong-bg) !important;
+      border-color: var(--wrong) !important;
+      color: #7f1d1d;
+    }
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f0f9ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>C++ PROGRAMMING EXIT EXAM QUIZ (100 MCQs)</h1>
+  <p>Basics, Loops, Functions, Pointers, OOP, Templates &amp; STL (Chapters 1 – 6)</p>
+  <span class="badge">100 Questions &bull; Click Answers &amp; Submit for 100% Score</span>
+</header>
+
+<div class="sticky-bar">
+  <div class="score-box" id="scoreDisplay">Final Score: 0% (0 / 100)</div>
+  <div class="btn-group">
+    <button class="btn-submit" onclick="submitQuiz()">Submit Exam (ውጤት ይታይ)</button>
+    <button class="btn-reset" onclick="resetQuiz()">Reset Quiz (እንደገና ጀምር)</button>
+  </div>
+</div>
+
+<div class="container" id="quizContainer"></div>
+
+<footer>
+  Prepared by <strong>fasikaw.w</strong> &bull; Fasikaw Tech E-Learning &amp; Computer Science Hub
+</footer>
+
+<script>
+  const quizData = [{"q": "Who developed the C++ programming language at Bell Labs in the early 1980s?", "options": ["Dennis Ritchie", "Bjarne Stroustrup", "James Gosling", "Guido van Rossum"], "answer": 1, "explanation": "Bjarne Stroustrup developed C++ at Bell Labs starting in 1979 as 'C with Classes'."}, {"q": "Which header file is required in C++ to use standard input and output objects like cin and cout?", "options": ["<stdio.h>", "<iostream>", "<stdlib.h>", "<fstream>"], "answer": 1, "explanation": "<iostream> provides standard input/output stream objects such as cin, cout, cerr, and clog."}, {"q": "What is the correct output operator (insertion operator) used with cout in C++?", "options": [">>", "<<", "::", "->"], "answer": 1, "explanation": "The insertion operator (<<) sends data to the output stream cout."}, {"q": "What is the correct input operator (extraction operator) used with cin in C++?", "options": ["<<", ">>", "&", "*"], "answer": 1, "explanation": "The extraction operator (>>) reads formatted data from the input stream cin."}, {"q": "Which symbol is used as the scope resolution operator in C++?", "options": [".", "->", "::", ":"], "answer": 2, "explanation": "The double colon (::) accesses global variables or members defined outside a class/namespace."}, {"q": "Which of the following is NOT a valid C++ variable identifier?", "options": ["_totalSum", "student1", "2ndValue", "max_Height"], "answer": 2, "explanation": "Identifiers in C++ cannot begin with a digit (0\u20139)."}, {"q": "What is the size of a standard 'char' data type in C++?", "options": ["1 byte", "2 bytes", "4 bytes", "8 bytes"], "answer": 0, "explanation": "In C++, sizeof(char) is guaranteed by the standard to be 1 byte (8 bits)."}, {"q": "Which keyword is used to define a constant variable whose value cannot be changed after initialization?", "options": ["final", "static", "const", "immutable"], "answer": 2, "explanation": "The 'const' qualifier prevents modification of a variable after initialization."}, {"q": "What is the result of the integer division expression `17 / 5` in C++?", "options": ["3.4", "3", "2", "4"], "answer": 1, "explanation": "Dividing two integers performs integer division, truncating the decimal part to yield 3."}, {"q": "What does the modulus operator `17 % 5` evaluate to in C++?", "options": ["3", "2", "3.4", "0"], "answer": 1, "explanation": "The modulus operator (%) returns the remainder of integer division: 17 = 5*3 + 2."}, {"q": "Which C++ keyword instructs the compiler to automatically deduce a variable's type from its initializer?", "options": ["var", "auto", "typeof", "dynamic"], "answer": 1, "explanation": "Since C++11, 'auto' deduces the data type of a variable at compile time from its initializer."}, {"q": "What is the main difference between `++x` (pre-increment) and `x++` (post-increment)?", "options": ["No difference at all", "++x increments before using the value; x++ uses the value before incrementing", "x++ is faster than ++x", "++x only works on floats"], "answer": 1, "explanation": "Pre-increment modifies the variable first and returns the updated value; post-increment returns the original value first."}, {"q": "Which escape sequence inserts a newline character in C++ strings?", "options": ["\\t", "\\n", "\\r", "\\b"], "answer": 1, "explanation": "\\n represents a newline character, moving the cursor to the start of the next line."}, {"q": "What does `using namespace std;` allow a C++ programmer to do?", "options": ["Skip the main() function", "Use standard library names like cout and string without the std:: prefix", "Import all C libraries automatically", "Disable compiler warnings"], "answer": 1, "explanation": "It brings all identifiers from the std namespace into the current scope."}, {"q": "Which bitwise operator performs a bitwise AND operation in C++?", "options": ["&&", "&", "|", "^"], "answer": 1, "explanation": "Single ampersand (&) is bitwise AND, whereas double ampersand (&&) is logical AND."}, {"q": "Which type conversion operator is preferred in modern C++ for safe compile-time conversions like double to int?", "options": ["dynamic_cast", "static_cast", "reinterpret_cast", "const_cast"], "answer": 1, "explanation": "static_cast performs compile-time checked type conversions between related types."}, {"q": "In C++, what is the return value of `main()` that typically signals successful program execution to the OS?", "options": ["-1", "1", "0", "true"], "answer": 2, "explanation": "Returning 0 from main() indicates normal, error-free program termination."}, {"q": "Which stage of C++ compilation processes directives starting with `#` such as `#include` and `#define`?", "options": ["Linker", "Preprocessor", "Assembler", "Loader"], "answer": 1, "explanation": "The preprocessor handles macro expansion and header file inclusion before compilation."}, {"q": "Which C++ loop is guaranteed to execute its body at least once regardless of the condition?", "options": ["for loop", "while loop", "do-while loop", "range-based for loop"], "answer": 2, "explanation": "A do-while loop checks its condition at the bottom after executing the loop body once."}, {"q": "What does the `break` statement do inside a `switch` block or loop?", "options": ["Skips the current iteration and continues", "Immediately exits the enclosing switch or loop", "Terminates the entire program", "Restarts the loop from index 0"], "answer": 1, "explanation": "'break' terminates execution of the nearest enclosing loop or switch statement."}, {"q": "What does the `continue` statement do inside a `for` loop?", "options": ["Exits the loop completely", "Skips the remaining statements in the current iteration and jumps to the update step", "Pauses execution", "Resets loop variables"], "answer": 1, "explanation": "'continue' bypasses the rest of the current iteration and proceeds to the next iteration."}, {"q": "Which data types can be used as the controlling expression in a C++ `switch` statement?", "options": ["float and double", "string and array", "Integral and enumeration types (int, char, enum)", "Any class object"], "answer": 2, "explanation": "C++ switch statements only accept integral types (int, char, long, bool) or enums."}, {"q": "What happens in a `switch` statement if a matching `case` does not end with a `break`?", "options": ["Compilation error", "Execution falls through into the subsequent case blocks", "The switch exits automatically", "A runtime exception is thrown"], "answer": 1, "explanation": "Without 'break', control falls through sequentially into the next case labels."}, {"q": "How many times will `for(int i = 0; i < 5; i++)` execute its loop body?", "options": ["4 times", "5 times", "6 times", "Infinite times"], "answer": 1, "explanation": "The loop runs for i = 0, 1, 2, 3, and 4 \u2014 a total of 5 iterations."}, {"q": "Which operator is known as the ternary conditional operator in C++?", "options": ["?:", "::", "??", "->"], "answer": 0, "explanation": "The ternary operator `condition ? expr1 : expr2` evaluates expr1 if true, otherwise expr2."}, {"q": "What is an infinite loop in C++?", "options": ["for(int i=0; i<10; i++)", "while(true) { }", "do { } while(false);", "for(int i=10; i>0; i--)"], "answer": 1, "explanation": "while(true) has a condition that never becomes false unless exited with break/return."}, {"q": "In C++, what is short-circuit evaluation in logical expressions (`&&` and `||`)?", "options": ["Evaluating both operands always", "Stopping evaluation as soon as the final truth value is determined", "Converting booleans to integers", "Skipping syntax checks"], "answer": 1, "explanation": "In `A && B`, if A is false, B is not evaluated; in `A || B`, if A is true, B is not evaluated."}, {"q": "What is the output of `int x = 5; if(x = 0) cout << 'A'; else cout << 'B';`?", "options": ["A", "B", "0", "Compilation error"], "answer": 1, "explanation": "`x = 0` assigns 0 to x, which evaluates to false in a boolean context, so 'B' is printed."}, {"q": "Which loop syntax in C++11 iterates directly over all elements of an array or STL container?", "options": ["foreach(x in arr)", "for(auto x : arr)", "loop(x : arr)", "for(x of arr)"], "answer": 1, "explanation": "Range-based for loop syntax `for(auto x : container)` traverses every element cleanly."}, {"q": "What is a nested loop?", "options": ["A loop without a condition", "A loop placed inside the body of another loop", "A loop that uses pointers", "A recursive function"], "answer": 1, "explanation": "A nested loop runs all its iterations for each single iteration of the outer loop."}, {"q": "What value represents boolean `false` when converted to an integer in C++?", "options": ["-1", "0", "1", "NULL"], "answer": 1, "explanation": "In C++, false converts to 0, and any non-zero integer converts to true."}, {"q": "Which keyword can jump unconditionally to a labeled statement within the same function (though discouraged)?", "options": ["jump", "goto", "skip", "branch"], "answer": 1, "explanation": "The `goto` statement transfers control directly to a label within the same function."}, {"q": "What is a function prototype (declaration) in C++?", "options": ["The full body of a function", "A declaration specifying the function's return type, name, and parameter types before its definition", "A pointer to main()", "A built-in macro"], "answer": 1, "explanation": "A prototype tells the compiler a function's signature before it is called."}, {"q": "What happens when an argument is passed 'by value' to a C++ function?", "options": ["The original variable is modified directly", "A copy of the argument's value is passed to the function", "The memory address is passed", "The variable is deleted after the call"], "answer": 1, "explanation": "Pass-by-value copies the argument, leaving the caller's original variable unchanged."}, {"q": "How do you pass an argument 'by reference' in C++ so the function can modify the caller's variable?", "options": ["void func(int *x)", "void func(int &x)", "void func(int x)", "void func(ref int x)"], "answer": 1, "explanation": "Using `&` in the parameter list (`int &x`) creates an alias to the original variable."}, {"q": "What is function overloading in C++?", "options": ["Defining two functions with the exact same name and parameter list", "Defining multiple functions with the same name but different parameter lists", "Calling a function inside itself", "Overriding a global variable"], "answer": 1, "explanation": "Overloaded functions share a name but differ in number or types of parameters."}, {"q": "Can two overloaded functions in C++ differ ONLY by their return type?", "options": ["Yes, always", "No, the parameter list must differ", "Only if they are void", "Only inside classes"], "answer": 1, "explanation": "The C++ compiler cannot resolve overload calls based solely on return type."}, {"q": "What are default arguments in a C++ function?", "options": ["Arguments that cannot be passed by the caller", "Values specified in a function declaration used automatically if the caller omits them", "Global variables", "Arguments passed only by pointers"], "answer": 1, "explanation": "Default arguments must be specified from right to left in the parameter list."}, {"q": "What is recursion in C++?", "options": ["A loop inside main()", "A function calling itself directly or indirectly until a base case is reached", "Using multiple header files", "Inheriting from two classes"], "answer": 1, "explanation": "Recursion solves problems by breaking them into smaller self-similar subproblems with a base case."}, {"q": "What happens if a recursive function lacks a reachable base case?", "options": ["It returns 0 automatically", "It causes infinite recursion leading to a stack overflow", "The compiler refuses to compile it", "It converts into a while loop"], "answer": 1, "explanation": "Each recursive call pushes a frame onto the call stack; without a base case, stack memory runs out."}, {"q": "What does the `inline` keyword suggest to the C++ compiler?", "options": ["Execute the function on a separate thread", "Replace the function call with the actual function body code to reduce call overhead", "Make the function private", "Store the function on the heap"], "answer": 1, "explanation": "Inline expansion avoids function call overhead for small, frequently called functions."}, {"q": "What is the lifetime of a `static` local variable declared inside a C++ function?", "options": ["Destroyed when the function exits", "Created once and persists across all calls until the program ends", "Shared across all computers", "Stored on the heap and deleted manually"], "answer": 1, "explanation": "A local static variable retains its value between subsequent invocations of the function."}, {"q": "Which header file provides mathematical functions like `sqrt()`, `pow()`, and `sin()` in C++?", "options": ["<math>", "<cmath>", "<numeric>", "<algorithm>"], "answer": 1, "explanation": "<cmath> declares standard C++ mathematical functions in the std namespace."}, {"q": "What is variable scope?", "options": ["The physical size of a variable in RAM", "The region of program code where a variable can be accessed", "The speed at which a variable is read", "The binary representation of a number"], "answer": 1, "explanation": "Scope determines visibility (e.g., local block scope, function scope, class scope, global scope)."}, {"q": "When passing a large object to a function that should NOT modify it, what is the best parameter type?", "options": ["Pass by value (Obj x)", "Pass by const reference (const Obj &x)", "Pass by global variable", "Pass by non-const value"], "answer": 1, "explanation": "`const Obj &x` avoids expensive copying while guaranteeing the object cannot be altered."}, {"q": "What does a `void` return type indicate in a C++ function?", "options": ["The function returns an integer 0", "The function does not return any value", "The function takes no arguments", "The function is abstract"], "answer": 1, "explanation": "`void` specifies that the function performs a task without returning a value."}, {"q": "Where are local non-static variables and function parameters stored in memory?", "options": ["Heap", "Call Stack", "Read-Only Data Segment", "Hard Disk"], "answer": 1, "explanation": "Automatic local variables and function call frames are allocated on the call stack."}, {"q": "What is a `constexpr` function in C++?", "options": ["A function that only runs at runtime", "A function whose return value can be evaluated at compile time when given constant arguments", "A virtual destructor", "A function without a body"], "answer": 1, "explanation": "`constexpr` enables compile-time computation for performance and constant expressions."}, {"q": "What is the index of the first element in a C++ array of size N?", "options": ["1", "0", "-1", "N-1"], "answer": 1, "explanation": "C++ uses zero-based indexing, so elements are indexed from 0 to N-1."}, {"q": "What is the index of the last element in `int arr[10];`?", "options": ["10", "9", "8", "11"], "answer": 1, "explanation": "An array of 10 elements has valid indices 0 through 9."}, {"q": "What happens when you access `arr[10]` on an array declared as `int arr[10];`?", "options": ["C++ throws an ArrayIndexOutOfBoundsException automatically", "Undefined behavior (reading/writing out-of-bounds memory)", "It returns 0 safely", "It resizes the array automatically"], "answer": 1, "explanation": "Raw C++ arrays do not perform bounds checking; accessing out of bounds causes undefined behavior."}, {"q": "How are C-style character arrays (strings) terminated in C++?", "options": ["With '\\n'", "With the null character '\\0'", "With EOF", "With a space ' '"], "answer": 1, "explanation": "C-strings end with a null terminator ('\\0') so functions know where the string stops."}, {"q": "Which header file provides the modern `std::string` class in C++?", "options": ["<cstring>", "<string>", "<strings.h>", "<text>"], "answer": 1, "explanation": "<string> defines the std::string class with dynamic sizing and rich member functions."}, {"q": "What does a pointer variable store in C++?", "options": ["A copy of another variable's value", "The memory address of another variable", "A class definition", "A compiler directive"], "answer": 1, "explanation": "Pointers hold memory addresses pointing to locations in RAM."}, {"q": "Which operator returns the memory address of a variable `x`?", "options": ["*", "&", "->", "::"], "answer": 1, "explanation": "The address-of operator (`&x`) yields the memory address where `x` is stored."}, {"q": "Which operator is used to access the value stored at the address held by a pointer `ptr`?", "options": ["&ptr", "*ptr", "ptr.val", "#ptr"], "answer": 1, "explanation": "The dereference (indirection) operator (`*ptr`) accesses the object pointed to by `ptr`."}, {"q": "What is `nullptr` in modern C++ (C++11 and later)?", "options": ["An uninitialized integer", "A type-safe null pointer literal indicating a pointer points to nothing", "A zero-length string", "A deleted array"], "answer": 1, "explanation": "`nullptr` replaces the legacy macro `NULL` with a type-safe null pointer constant."}, {"q": "Which operator dynamically allocates memory on the heap in C++?", "options": ["malloc", "alloc", "new", "create"], "answer": 2, "explanation": "The `new` operator allocates memory on the heap and invokes the object's constructor."}, {"q": "Which operator frees memory that was dynamically allocated for a single object using `new`?", "options": ["free()", "delete", "remove", "dispose"], "answer": 1, "explanation": "`delete ptr;` invokes the destructor and releases the heap memory back to the system."}, {"q": "How must you deallocate a dynamic array created with `int* arr = new int[50];`?", "options": ["delete arr;", "delete[] arr;", "free(arr);", "clear arr;"], "answer": 1, "explanation": "Dynamic arrays allocated with `new[]` must be freed using `delete[]` to avoid memory leaks/undefined behavior."}, {"q": "What is a memory leak in C++?", "options": ["Running out of hard drive space", "Dynamically allocated heap memory that is never freed with delete/delete[]", "Using too many local variables", "Reading from a closed file"], "answer": 1, "explanation": "A memory leak occurs when all pointers to heap-allocated memory are lost before calling delete."}, {"q": "What is a dangling pointer?", "options": ["A pointer set to nullptr", "A pointer that still holds the address of memory that has already been deallocated", "A pointer to a constant", "A pointer inside a struct"], "answer": 1, "explanation": "Dereferencing a dangling pointer after `delete` leads to crashes or corrupted data."}, {"q": "Which operator accesses a member of an object through a pointer to that object (`ptr` to `obj`)?", "options": [".", "::", "->", "&"], "answer": 2, "explanation": "The arrow operator (`ptr->member`) is shorthand for `(*ptr).member`."}, {"q": "What is the relationship between an array's name `arr` and pointers in C++?", "options": ["No relationship", "An array name decays into a pointer to its first element (&arr[0]) in most expressions", "arr points to the last element", "arr is stored on the heap"], "answer": 1, "explanation": "In expressions, `arr` implicitly converts to `&arr[0]`."}, {"q": "Which smart pointer in `<memory>` enforces exclusive single ownership of a dynamically allocated object?", "options": ["std::shared_ptr", "std::unique_ptr", "std::weak_ptr", "std::auto_ptr"], "answer": 1, "explanation": "`std::unique_ptr` automatically deletes its managed resource when it goes out of scope and cannot be copied."}, {"q": "Which smart pointer uses reference counting to allow multiple pointers to share ownership of an object?", "options": ["std::unique_ptr", "std::shared_ptr", "std::weak_ptr", "raw pointer"], "answer": 1, "explanation": "`std::shared_ptr` destroys the managed object when the last `shared_ptr` owning it is destroyed."}, {"q": "What is a C++ reference (`int &ref = x;`) compared to a pointer?", "options": ["A reference can be null and reassigned anytime", "A reference is an alias that must be initialized when declared and cannot be rebound", "A reference uses the -> operator", "References only work with arrays"], "answer": 1, "explanation": "References act as permanent aliases to existing valid objects and cannot be null."}, {"q": "How are 2D arrays stored in memory in C++?", "options": ["Column-major order", "Row-major order", "Random order", "Diagonal order"], "answer": 1, "explanation": "C++ stores multidimensional arrays in contiguous row-major order (row by row)."}, {"q": "What is the default access specifier for members of a `class` in C++?", "options": ["public", "private", "protected", "internal"], "answer": 1, "explanation": "In a C++ `class`, members are `private` by default unless specified otherwise."}, {"q": "What is the primary difference between a `struct` and a `class` in C++?", "options": ["Structs cannot have member functions", "Struct members are public by default; class members are private by default", "Structs cannot inherit", "Classes cannot have data members"], "answer": 1, "explanation": "In C++, the only technical difference is default member and base-class access (public for struct, private for class)."}, {"q": "What is a constructor in a C++ class?", "options": ["A function that destroys objects", "A special member function with the same name as the class that initializes objects", "A static global variable", "A friend function"], "answer": 1, "explanation": "Constructors have no return type and execute automatically whenever an object is instantiated."}, {"q": "What is a destructor in C++ and how is it named?", "options": ["~ClassName() \u2014 called automatically when an object is destroyed", "deleteClassName()", "finalize()", "destroy()"], "answer": 0, "explanation": "A destructor begins with a tilde (`~`), takes no arguments, and cleans up resources upon object destruction."}, {"q": "What does the `this` pointer represent inside a non-static member function?", "options": ["A pointer to the parent class", "A pointer to the current object instance on which the method was invoked", "A pointer to main()", "A null pointer"], "answer": 1, "explanation": "`this` holds the memory address of the invoking object."}, {"q": "What is encapsulation in OOP?", "options": ["Deriving a class from multiple base classes", "Bundling data and methods inside a class while restricting direct access to internal state", "Writing multiple functions with the same name", "Converting types at runtime"], "answer": 1, "explanation": "Encapsulation protects internal object state using `private`/`protected` access specifiers and public interfaces."}, {"q": "Which C++ keyword allows an external non-member function or another class to access `private` and `protected` members?", "options": ["public", "friend", "virtual", "extern"], "answer": 1, "explanation": "A `friend` declaration grants a specific external function or class access to private/protected members."}, {"q": "What is the correct syntax for class `Dog` to publicly inherit from class `Animal` in C++?", "options": ["class Dog extends Animal", "class Dog : public Animal", "class Dog implements Animal", "class Dog -> Animal"], "answer": 1, "explanation": "C++ uses a colon followed by the inheritance access mode: `class Derived : public Base`."}, {"q": "Does C++ support multiple inheritance (a class inheriting from more than one base class)?", "options": ["No, only single inheritance is allowed", "Yes, e.g., class C : public A, public B", "Only through interfaces", "Only for structs"], "answer": 1, "explanation": "C++ directly supports multiple inheritance, using `virtual` inheritance when needed to solve the diamond problem."}, {"q": "How does `virtual` inheritance solve the 'Diamond Problem' in C++ multiple inheritance?", "options": ["By preventing inheritance completely", "By ensuring only a single shared instance of the common grandparent base class exists", "By deleting duplicate methods", "By making all methods static"], "answer": 1, "explanation": "Virtual base classes prevent ambiguous duplicate subobjects in diamond inheritance hierarchies."}, {"q": "Which keyword in a base class enables runtime polymorphism (dynamic dispatch) when overriding a method?", "options": ["static", "virtual", "override", "inline"], "answer": 1, "explanation": "Declaring a base method `virtual` enables dynamic binding via the vtable at runtime."}, {"q": "What is a pure virtual function in C++?", "options": ["virtual void draw() { }", "virtual void draw() = 0;", "void draw() = null;", "abstract void draw();"], "answer": 1, "explanation": "Adding `= 0` makes a virtual function pure virtual, turning the class into an abstract class."}, {"q": "Can you instantiate an object directly from an abstract class in C++?", "options": ["Yes, using new", "No, abstract classes cannot be instantiated directly", "Yes, if it has a constructor", "Only on the stack"], "answer": 1, "explanation": "A class with at least one pure virtual function is abstract and can only be used via pointers/references to derived classes."}, {"q": "Why should a base class with virtual functions always declare a `virtual` destructor?", "options": ["To make compilation faster", "To ensure the derived class destructor runs when deleting a derived object through a base pointer", "To prevent inheritance", "To overload operator delete"], "answer": 1, "explanation": "Without a virtual destructor, `delete basePtr;` only calls the base destructor, causing resource leaks in the derived part."}, {"q": "What is operator overloading in C++?", "options": ["Creating brand new symbols like @#$", "Giving custom definitions to existing C++ operators (like +, ==, <<) for user-defined classes", "Disabling arithmetic operators", "Overloading preprocessor macros"], "answer": 1, "explanation": "Operator overloading lets objects work naturally with operators like `c1 + c2` or `cout << obj`."}, {"q": "What is a copy constructor in C++?", "options": ["ClassName(const ClassName &other)", "ClassName(ClassName other)", "void copy(ClassName &x)", "~ClassName()"], "answer": 0, "explanation": "A copy constructor initializes a new object as a copy of an existing object of the same class."}, {"q": "Why is a 'deep copy' necessary when a class manages dynamically allocated pointer members?", "options": ["To save memory", "So each object gets its own separate heap memory copy rather than sharing and double-deleting the same pointer", "Because shallow copy is illegal in C++", "To speed up loops"], "answer": 1, "explanation": "A shallow copy copies raw pointer addresses, leading to double-free crashes when both objects are destroyed."}, {"q": "What is the `protected` access specifier in C++?", "options": ["Accessible everywhere", "Accessible within the class itself and by derived (child) classes, but not outside", "Accessible only inside main()", "Accessible only by friend functions"], "answer": 1, "explanation": "`protected` allows subclasses to access inherited members while keeping them hidden from external code."}, {"q": "What is `static` data member in a C++ class?", "options": ["A variable unique to every object instance", "A single class-wide variable shared among all objects of that class", "A constant that cannot be initialized", "A local loop counter"], "answer": 1, "explanation": "Static class members belong to the class itself rather than individual object instances."}, {"q": "Which C++11 keyword explicitly tells the compiler that a derived method is intended to override a base virtual method?", "options": ["virtual", "override", "implements", "super"], "answer": 1, "explanation": "`override` causes a compile-time error if the method signature does not match a base virtual function."}, {"q": "What is the primary purpose of C++ Templates (`template <typename T>`)?", "options": ["To format HTML pages", "To write generic, type-independent functions and classes that work with any data type", "To handle runtime errors", "To compress files"], "answer": 1, "explanation": "Templates enable generic programming by generating type-specific code at compile time."}, {"q": "What does STL stand for in C++?", "options": ["System Type Library", "Standard Template Library", "Structured Text Language", "Static Thread Linker"], "answer": 1, "explanation": "The Standard Template Library (STL) provides generic containers, iterators, algorithms, and functors."}, {"q": "Which STL container represents a dynamic array that automatically resizes and allows fast O(1) random access?", "options": ["std::list", "std::vector", "std::set", "std::queue"], "answer": 1, "explanation": "`std::vector` stores elements contiguously and grows dynamically as elements are pushed."}, {"q": "Which STL container stores unique sorted elements with O(log n) lookup time?", "options": ["std::vector", "std::set", "std::stack", "std::deque"], "answer": 1, "explanation": "`std::set` automatically maintains unique keys in sorted order (typically via a Red-Black tree)."}, {"q": "Which STL associative container stores key-value pairs with unique keys?", "options": ["std::vector", "std::map", "std::queue", "std::array"], "answer": 1, "explanation": "`std::map<Key, Value>` maps unique sorted keys to associated values."}, {"q": "What are the three keywords used for Exception Handling in C++?", "options": ["try, except, finally", "try, catch, throw", "check, handle, raise", "begin, rescue, end"], "answer": 1, "explanation": "C++ uses `try` to wrap risky code, `throw` to signal an exception, and `catch` to handle it."}, {"q": "How do you catch ANY type of exception in a C++ `catch` block?", "options": ["catch(Exception e)", "catch(...)", "catch(all)", "catch(void*)"], "answer": 1, "explanation": "The ellipsis `catch(...)` acts as a catch-all handler for any thrown exception type."}, {"q": "Which header file provides `ifstream`, `ofstream`, and `fstream` for file handling in C++?", "options": ["<iostream>", "<fstream>", "<cstdio>", "<filesystem>"], "answer": 1, "explanation": "<fstream> provides file stream classes for reading from and writing to files."}, {"q": "Which file stream class is used specifically for writing output to a file in C++?", "options": ["ifstream", "ofstream", "istream", "sstream"], "answer": 1, "explanation": "`ofstream` (output file stream) creates and writes data to files."}, {"q": "Which file open mode flag appends new data to the end of an existing file without erasing its contents?", "options": ["ios::trunc", "ios::app", "ios::in", "ios::binary"], "answer": 1, "explanation": "`std::ios::app` opens the file in append mode so all writes occur at the end."}, {"q": "Which STL algorithm in `<algorithm>` sorts elements in a range `[begin, end)` in ascending order?", "options": ["std::order()", "std::sort()", "std::arrange()", "std::qsort_cpp()"], "answer": 1, "explanation": "`std::sort(v.begin(), v.end())` sorts random-access containers efficiently in O(n log n) time."}, {"q": "What is an iterator in the C++ STL?", "options": ["A loop counter variable", "An object that acts like a generalized pointer to traverse elements in an STL container", "A type of exception", "A compiler flag"], "answer": 1, "explanation": "Iterators connect STL containers and algorithms by providing pointer-like traversal (`*it`, `++it`)."}];
+  const letters = ["A", "B", "C", "D"];
+
+  function renderQuiz() {
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+    quizData.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-${idx}`;
+
+      let optionsHtml = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHtml += `
+          <label class="option-label" id="lbl-${idx}-${optIdx}">
+            <input type="radio" name="q${idx}" value="${optIdx}" />
+            <span><strong>${letters[optIdx]}.</strong> ${escapeHtml(opt)}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="q-title"><span class="q-num">${idx + 1}.</span> ${escapeHtml(item.q)}</div>
+        <div class="options">${optionsHtml}</div>
+        <div class="explanation" id="exp-${idx}"><strong>Explanation:</strong> ${escapeHtml(item.explanation)}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    quizData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const correctIdx = item.answer;
+
+      for (let i = 0; i < item.options.length; i++) {
+        const lbl = document.getElementById(`lbl-${idx}-${i}`);
+        lbl.classList.remove("correct-opt", "wrong-opt");
+      }
+
+      document.getElementById(`lbl-${idx}-${correctIdx}`).classList.add("correct-opt");
+
+      if (selected) {
+        const chosenIdx = parseInt(selected.value, 10);
+        if (chosenIdx === correctIdx) {
+          score++;
+        } else {
+          document.getElementById(`lbl-${idx}-${chosenIdx}`).classList.add("wrong-opt");
+        }
+      }
+
+      document.getElementById(`exp-${idx}`).style.display = "block";
+    });
+
+    const percent = Math.round((score / quizData.length) * 100);
+    document.getElementById("scoreDisplay").textContent = `Final Score: ${percent}% (${score} / ${quizData.length})`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetQuiz() {
+    document.getElementById("scoreDisplay").textContent = `Final Score: 0% (0 / ${quizData.length})`;
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
