@@ -21,282 +21,71 @@
       --border-glass: rgba(255, 255, 255, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
-
-    /* Navigation Bar */
-    header {
-      background: rgba(11, 17, 32, 0.85);
-      backdrop-filter: blur(12px);
-      padding: 16px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border-glass);
-    }
-    .logo { font-size: 22px; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; }
-    .logo span { color: var(--accent); }
-    nav { display: flex; gap: 24px; align-items: center; }
-    nav a { color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: 14.5px; transition: 0.2s; }
-    nav a:hover { color: var(--primary); }
-    .nav-btn { background: rgba(56, 189, 248, 0.15); color: var(--primary) !important; padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.3); }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 70px 8% 50px;
-      background: radial-gradient(circle at top center, #1e3a8a 0%, #0b1120 70%);
-      position: relative;
-    }
-    .profile-ring {
-      display: inline-block;
-      padding: 4px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      margin-bottom: 20px;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
-    }
-    .profile-ring img {
-      width: 125px;
-      height: 125px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      border: 3px solid var(--bg-dark);
-    }
-    .badge-pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 14px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: 42px;
-      font-weight: 800;
-      margin-bottom: 16px;
-      background: linear-gradient(to right, #ffffff, #bae6fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-    }
-    .hero p { font-size: 17px; color: #cbd5e1; max-width: 680px; margin: 0 auto 30px; }
-
-    /* Buttons */
-    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 26px;
-      background: var(--primary);
-      color: #0b1120;
-      font-weight: 700;
-      font-size: 15px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
-    }
-    .btn:hover { background: #7dd3fc; transform: translateY(-2px); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(56, 189, 248, 0.5);
-      color: #f8fafc;
-      box-shadow: none;
-    }
-    .btn-outline:hover { background: rgba(56, 189, 248, 0.15); border-color: var(--primary); color: #fff; }
-
-    /* Stats Bar */
-    .stats-bar {
-      max-width: 900px;
-      margin: 45px auto 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 15px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .stat-item h4 { font-size: 26px; color: var(--accent); font-weight: 800; }
-    .stat-item span { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-
-    /* Sections */
-    section { padding: 65px 8%; max-width: 1300px; margin: 0 auto; }
-    .section-header { text-align: center; margin-bottom: 40px; }
-    .section-header h2 { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-    .section-header p { color: var(--text-muted); font-size: 15px; }
-
-    /* Course Grid & Cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
-    .card {
-      background: var(--bg-card);
-      backdrop-filter: blur(10px);
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid var(--border-glass);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.3s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    .tag {
-      display: inline-block;
-      width: fit-content;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .tag.gold { background: rgba(250, 204, 21, 0.15); color: var(--accent); }
-    .card h3 { color: #fff; margin-bottom: 10px; font-size: 20px; font-weight: 700; }
-    .card p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 22px; flex-grow: 1; }
-    .card .btn { width: 100%; padding: 11px; font-size: 14px; }
-
-    /* Contact Box */
-    .contact-box {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
-      padding: 40px;
-      border-radius: 20px;
-      text-align: center;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      max-width: 850px;
-      margin: 0 auto;
-    }
-    .contact-box h3 { font-size: 24px; color: #fff; margin-bottom: 12px; }
-    .contact-box p { color: #cbd5e1; font-size: 15px; }
-
-    footer {
-      text-align: center;
-      padding: 30px 8%;
-      background: #070b14;
-      color: var(--text-muted);
-      font-size: 14px;
-      border-top: 1px solid var(--border-glass);
-      margin-top: 40px;
-    }
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      header { flex-direction: column; gap: 12px; padding: 14px 5%; }
-      nav { gap: 14px; flex-wrap: wrap; justify-content: center; }
-      .hero h1 { font-size: 30px; }
-      .hero p { font-size: 15px; }
-    }
+   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header { background: #1e293b; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+    .logo { font-size: 24px; font-weight: 800; color: #38bdf8; letter-spacing: 1px; }
+    .logo span { color: #facc15; }
+    nav a { color: #e2e8f0; text-decoration: none; margin-left: 20px; font-weight: 600; font-size: 15px; }
+    nav a:hover { color: #38bdf8; }
+    .hero { text-align: center; padding: 80px 8%; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
+    .hero h1 { font-size: 40px; margin-bottom: 15px; color: #ffffff; }
+    .hero p { font-size: 18px; color: #cbd5e1; max-width: 720px; margin: 0 auto 30px; }
+    .btn { display: inline-block; padding: 12px 26px; background: #38bdf8; color: #0f172a; font-weight: 700; border-radius: 8px; text-decoration: none; margin: 6px; transition: 0.3s; }
+    .btn:hover { background: #0284c7; color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid #38bdf8; color: #38bdf8; }
+    section { padding: 60px 8%; }
+    h2 { font-size: 28px; margin-bottom: 25px; color: #38bdf8; border-left: 5px solid #facc15; padding-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; }
+    .card h3 { color: #facc15; margin-bottom: 10px; font-size: 20px; }
+    .price { font-size: 19px; font-weight: bold; color: #4ade80; margin: 12px 0; }
+    .tag { display: inline-block; background: #334155; color: #38bdf8; padding: 4px 10px; border-radius: 5px; font-size: 12px; margin-bottom: 10px; }
+    pre { background: #020617; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #a5f3fc; margin-top: 10px; }
+    .contact-box { background: #1e293b; padding: 30px; border-radius: 12px; text-align: center; border: 1px solid #38bdf8; }
+    footer { text-align: center; padding: 25px; background: #020617; color: #94a3b8; font-size: 14px; margin-top: 40px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">FASIKAW <span>TECH</span></div>
-    <nav>
-      <a href="#cs-courses">Exit Exams</a>
-      <a href="grade9/index.html">Grade 9–12</a>
-      <a href="dld-quiz.html">Digital Quiz</a>
-      <a href="store.html">Tech Store</a>
-      <a href="#contact" class="nav-btn">Contact</a>
-    </nav>
-  </header>
 
-  <!-- Hero Section -->
-  <div class="hero">
-    <div class="profile-ring">
-      <img src="photo_2026-11-22_13-45-28.jpg" alt="Fasikaw Wubet">
-    </div>
-    <div class="badge-pill">Free Ethiopian E-Learning & Exit Exam Hub</div>
-    <h1>Fasikaw Wubet — Online Learning & Tech Platform</h1>
-    <p>Interactive Self-Grading Quizzes, Lecture Slides, Textbooks, and Exit Exam Preparation (Java, C++, Database, DLD & High School) — Accessible Anytime, Anywhere.</p>
-    
-    <div class="hero-buttons">
-      <a href="#cs-courses" class="btn">Start Exit Exam Practice</a>
-      <a href="grade9/index.html" class="btn btn-outline">Grade 9–12 Learning System</a>
-      <a href="https://t.me" target="_blank" class="btn btn-outline">Join Telegram Channel</a>
-    </div>
+<header>
+  <div class="logo">FASIKAW <span>TECH</span></div>
+<nav>
+  <a href="#cs-courses">Exit Exams</a>
+  <a href="grade9/index.html">Grade 9-12</a>
+  <a href="dld-quiz.html">Digital Quiz</a>
+  <a href="store.html">Store</a>
+  <a href="#contact">Contact</a>
+</nav>
+</header>
+<div class="hero">
+    <img src="photo_2026-11-22_13-45-28.jpg" alt="Fasikaw Wubet" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid #38bdf8; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
 
-    <!-- Stats Bar -->
-    <div class="stats-bar">
-      <div class="stat-item">
-        <h4>400+</h4>
-        <span>Interactive Exit Exam Questions</span>
-      </div>
-      <div class="stat-item">
-        <h4>Grade 9–12</h4>
-        <span>Textbooks & Study Guides</span>
-      </div>
-      <div class="stat-item">
-        <h4>100% Free</h4>
-        <span>Offline-Ready Learning</span>
-      </div>
-    </div>
+ <h1>Fasikaw Wubet — Online Learning & Tech Platform</h1>
+<p>Interactive Quizzes, Video Lessons, Lecture Notes, and Programming Tutorials (Java, C++, etc... &amp; High School) — Accessible Anytime, Anywhere.</p>
+<div class="hero-buttons">
+ <a href="https://t.me/fasikawtech1" target="_blank" class="btn btn-primary">Join Learning Channel</a>
+    <a href="grade9/index.html" class="btn btn-outline">Full Learning System</a>
+    <a href="dld-quiz.html" class="btn btn-outline">Computer Science Learning System</a>
+</div>
+<section id="contact">
+  <h2>Contact & Payment Methods</h2>
+  <div class="contact-box">
+    <h3>Ready to Order or Join Our Programming Courses?</h3>
+    <p style="margin: 12px 0;"><strong>Payments Accepted:</strong> Commercial Bank of Ethiopia (CBE), Telebirr, and Cash on Delivery in Bishoftu.</p>
+    <p style="margin-bottom: 20px;"><strong>Phone:</strong> 0941616449 | <strong>Location:</strong> Debark (Addis Ababa), Ethiopia</p>
+    <a href="https://t.me/fasikawtech" target="_blank" class="btn">Telegram (@fasikawtech1)</a>
   </div>
-
-  <!-- Computer Science & Exit Exam Section -->
-  <section id="cs-courses">
-    <div class="section-header">
-      <h2>Computer Science & Exit Exam Preparation</h2>
-      <p>Practice real exam-style multiple choice questions with instant grading and explanations</p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <span class="tag gold">Exit Exam • 100 Qs</span>
-        <h3>Java OOP Programming</h3>
-        <p>Master classes, objects, inheritance, polymorphism, exception handling, and interfaces with 100 self-grading questions.</p>
-        <a href="Java_OOP_100_ExitExam_fasikaw.html" class="btn">Start Java Exit Exam</a>
-      </div>
-
-      <div class="card">
-        <span class="tag gold">Exit Exam • 100 Qs</span>
-        <h3>C++ Programming</h3>
-        <p>Test your skills in pointers, arrays, functions, structures, and object-oriented C++ concepts for university exams.</p>
-        <a href="CPP_Programming_100_ExitExam.html" class="btn">Start C++ Exit Exam</a>
-      </div>
-
-      <div class="card">
-        <span class="tag gold">Exit Exam • 100 Qs</span>
-        <h3>Database Systems</h3>
-Comprehensive SQL queries, relational algebra, normalization (1NF–BCNF), ERD, and transaction management questions.
-Start Database Exam
-Course & Quiz
-Digital Logic Design (DLD)
-Interactive digital systems quiz, logic gates, Boolean algebra, and Chapter 1 & 2 exam preparation materials.
-Open DLD Quiz
-Lecture Notes
-DLD Chapter 1 & 2 Slides
-Short answers, True/False exercises, and slide summaries (Slides 1 to 51) designed for fast exam revision.
-Study DLD Notes
-High School
-Grade 9–12 Learning Portal
-Access Ethiopian secondary school textbooks, chapter summaries, and subject-by-subject study resources.
-Enter High School Portal
-
-Contact & Support
-Have questions about courses, exam materials, or tech products? Reach out anytime.
-Phone: 0941616449 | Locations: Bishoftu, Addis Ababa & Debark (Gondar), Ethiopia
-Message on Telegram (@fasikawtech1)
-© 2026 Fasikaw Tech (Fasikaw Wubet). Empowering Ethiopian Students Through Technology.
-if ('serviceWorker' in navigator) {
-navigator.serviceWorker.register('./sw.js')
-.then(() => console.log('Service Worker Registered'))
-.catch(err => console.log('Service Worker Failed', err));
-}
+</section>
+<footer>
+  &copy; 2026 Fasikaw Tech. All Rights Reserved. | Hosted Free Forever on GitHub Pages.
+</footer>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Fasikaw Tech App Ready!"))
+      .catch((err) => console.log("SW Error:", err));
+  }
 </script>
 </body>
 </html>
