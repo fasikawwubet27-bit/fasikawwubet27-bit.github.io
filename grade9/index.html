@@ -204,46 +204,7 @@
 
               <!-- ከላይ የሚታዩ የ 4 ክፍል መለያ እና የ + መቀላቀያ ምልክቶች -->
               <div id="live-grid-overlay" style="position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; pointer-events: none;">
-                <!-- ሳጥን 1: Host / Owner -->
-                <div style="border: 1px solid rgba(255,255,255,0.2); padding: 8px; display: flex; flex-direction: column; justify-content: space-between;">
-                  <span style="background: #ef4444; color: #fff; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 12px; width: fit-content;">👑 HOST (መምህር)</span>
-                </div>
-
-                <!-- ሳጥን 2: + Join Guest 1 -->
-                <div id="slot-1" style="border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
-                  <button type="button" onclick="joinLiveSlot(1)" style="pointer-events: auto; background: rgba(30, 41, 59, 0.85); color: #fff; border: 2px dashed #60a5fa; border-radius: 50%; width: 64px; height: 64px; font-size: 28px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;" title="Join Live Class">
-                    <span>+</span>
-                    <span style="font-size: 10px;">Join</span>
-                  </button>
-                </div>
-
-                <!-- ሳጥን 3: + Join Guest 2 -->
-                <div id="slot-2" style="border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
-                  <button type="button" onclick="joinLiveSlot(2)" style="pointer-events: auto; background: rgba(30, 41, 59, 0.85); color: #fff; border: 2px dashed #60a5fa; border-radius: 50%; width: 64px; height: 64px; font-size: 28px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;" title="Join Live Class">
-                    <span>+</span>
-                    <span style="font-size: 10px;">Join</span>
-                  </button>
-                </div>
-
-                <!-- ሳጥን 4: + Join Guest 3 -->
-                <div id="slot-3" style="border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
-                  <button type="button" onclick="joinLiveSlot(3)" style="pointer-events: auto; background: rgba(30, 41, 59, 0.85); color: #fff; border: 2px dashed #60a5fa; border-radius: 50%; width: 64px; height: 64px; font-size: 28px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;" title="Join Live Class">
-                    <span>+</span>
-                    <span style="font-size: 10px;">Join</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-          <!-- በቀኝ በኩል: የ 9ኛ ክፍል መጽሐፍ (PDF) -->
-          <div class="split-pane">
-            <h4>📕 Grade 9 Textbook (PDF)</h4>
-            <iframe id="split-pdf-frame" src="" title="PDF Reader"></iframe>
-          </div>
-        </div>
-          <!-- በታችኛው ክፍል: የሁሉም ተማሪዎች እና የመምህሩ የቀጥታ ጽሑፍ መወያያ (Live Group Chat) -->
+             
           <div style="margin-top: 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;">
             <h4 style="margin: 0 0 8px 0;">💬 Live Classroom Group Chat (ሁላችንም የምንጻጻፍበት)</h4>
             <iframe
@@ -253,9 +214,7 @@
               title="Live Classroom Chat"
             ></iframe>
           </div>
-
       </div>
-
       <!-- Tab 2: Full Screen PDF Reader -->
       <div id="pdf-content" class="tab-panel hidden">
         <div class="study-toolbar">
@@ -264,7 +223,6 @@
         </div>
         <iframe id="full-pdf-frame" class="full-pdf-viewer" src="" title="Full PDF Textbook"></iframe>
       </div>
-
       <!-- Tab 3: Chapter Notes -->
       <div id="notes-content" class="tab-panel hidden">
         <div id="chapters-list"></div>
@@ -299,7 +257,7 @@
       </div>
       <div class="footer-col">
         <h4>Contact & Support</h4>
-        <p>Location: Bishoftu (Debre Zeit), Ethiopia</p>
+        <p>Location: Debark (Gondar), Ethiopia</p>
         <p>Telegram: <a href="https://t.me" target="_blank" rel="noopener noreferrer">@fasikawtech</a></p>
         <p>Phone: 0941616449</p>
       </div>
@@ -312,4 +270,3 @@
 <script src="script.js?v=22"></script>
 </body>
 </html>
-
