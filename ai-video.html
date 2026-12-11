@@ -482,7 +482,7 @@ async function prepareVideo() {
 
       const pdf = await pdfjsLib.getDocument(source).promise;
       let fullText = "";
-      const maxPages = Math.min(pdf.numPages, 15);
+   const maxPages = pdf.numPages;
       for (let p = 1; p <= maxPages; p++) {
         const page = await pdf.getPage(p);
         const content = await page.getTextContent();
@@ -568,8 +568,8 @@ async function buildLessonSlides(title, rawText, lang, style) {
       : `Welcome to the lesson on ${title}. Presented in ${style} mode.`
   });
 
-  const chunkSize = 2;
-  const maxSlides = 10;
+   const chunkSize = 2;
+  const maxSlides = 150;
   for (let i = 0; i < sentences.length && slides.length < maxSlides; i += chunkSize) {
     let chunk = sentences.slice(i, i + chunkSize).join(" ");
     if (isAmharic) {
