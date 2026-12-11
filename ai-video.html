@@ -625,42 +625,83 @@ function splitForSpeech(text, maxLen = 130) {
   return chunks.filter(Boolean);
 }
 
-function speakChunks(chunks, langCode, index, onComplete) {
+let speechKeepAlive = null;
+
+function speakChunks(chunks, langCode, index, bodyEl, onComplete) {
   if (!isPlaying || index >= chunks.length) {
+    clearInterval(speechKeepAlive);
     if (isPlaying && onComplete) onComplete();
     return;
   }
 
-  const cleanChunk = chunks[index].replace(/[^\p{L}\p{N}\s.,!?።፣]/gu, " ").trim();
+  const rawChunk = chunks[index];
+  const cleanChunk = rawChunk.replace(/[^\p{L}\p{N}\s.,!?።፣]/gu, " ").trim();
   if (!cleanChunk) {
-    speakChunks(chunks, langCode, index + 1, onComplete);
+    speakChunks(chunks, langCode, index + 1, bodyEl, onComplete);
     return;
   }
 
-  const playNext = () => {
+  // እያንዳንዱን ዓረፍተ ነገር ከድምፁ ፍጥነት ጋር እኩል እየጻፈ የሚያሳይ
+  clearInterval(typingTimer);
+  const startLen = bodyEl.textContent.length;
+  const textToType = (startLen > 0 ? " " : "") + rawChunk;
+  const estimatedMs = Math.max(1800, cleanChunk.length * (langCode === "am" ? 75 : 58));
+  const charDelay = Math.max(25, Math.floor(estimatedMs / Math.max(1, textToType.length)));
+
+  let cIdx = 0;
+  typingTimer = setInterval(() => {
+    if (!isPlaying) {
+      clearInterval(typingTimer);
+      return;
+    }
+    if (cIdx < textToType.length) {
+      bodyEl.textContent += textToType.charAt(cIdx);
+      cIdx++;
+    } else {
+      clearInterval(typingTimer);
+    }
+  }, charDelay);
+
+  const finishChunk = () => {
+    clearInterval(typingTimer);
+    clearInterval(speechKeepAlive);
+    // ዓረፍተ ነገሩ ሙሉ በሙሉ መጻፉን ማረጋገጥ
+    if (cIdx < textToType.length) {
+      bodyEl.textContent += textToType.slice(cIdx);
+    }
     if (!isPlaying) return;
     slideTimeout = setTimeout(() => {
-      speakChunks(chunks, langCode, index + 1, onComplete);
-    }, 350);
+      speakChunks(chunks, langCode, index + 1, bodyEl, onComplete);
+    }, 450);
   };
 
   if (langCode === "en") {
     window.speechSynthesis.cancel();
-    // Chrome cancel() ካደረገ በኋላ ድምፅ እንዳይቆልፍ 80ms ፋታ መስጠት
+    clearInterval(speechKeepAlive);
+
     setTimeout(() => {
       if (!isPlaying) return;
       const u = new SpeechSynthesisUtterance(cleanChunk);
       u.lang = "en-US";
       u.volume = 1;
-      u.rate = 0.95;
+      u.rate = 0.92; // መምህር በሚያስረዳበት ረጋ ያለ ፍጥነት
 
-      // በኮምፒውተሩ ላይ ያለ የእንግሊዝኛ ድምፅ በግልጽ መምረጥ
       const voices = window.speechSynthesis.getVoices();
       const enVoice = voices.find(v => v.lang.startsWith("en") && v.localService) || voices.find(v => v.lang.startsWith("en"));
       if (enVoice) u.voice = enVoice;
 
-      u.onend = playNext;
-      u.onerror = () => setTimeout(playNext, 2500);
+      // Chrome ረጅም ንባብ እንዳያቋርጥ በየ 5 ሰከንዱ ማንቃት
+      speechKeepAlive = setInterval(() => {
+        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        }
+      }, 5000);
+
+      u.onend = finishChunk;
+      u.onerror = () => {
+        setTimeout(finishChunk, estimatedMs);
+      };
       window.speechSynthesis.speak(u);
     }, 80);
     return;
@@ -670,9 +711,9 @@ function speakChunks(chunks, langCode, index, onComplete) {
   const ttsBase = ["https:/", "translate." + "googleapis." + "com", "translate_tts"].join("/");
   const audioUrl = ttsBase + "?ie=UTF-8&client=tw-ob&tl=am&q=" + encodeURIComponent(cleanChunk);
 
-  sharedAudio.onended = playNext;
+  sharedAudio.onended = finishChunk;
   sharedAudio.onerror = () => {
-    setTimeout(playNext, Math.max(2500, cleanChunk.length * 60));
+    setTimeout(finishChunk, estimatedMs);
   };
 
   sharedAudio.referrerPolicy = "no-referrer";
@@ -685,6 +726,7 @@ function speakChunks(chunks, langCode, index, onComplete) {
 async function startSlideVideo(title, text, lang, style) {
   stopAllAudio();
   clearInterval(typingTimer);
+  clearInterval(speechKeepAlive);
 
   lessonSlides = await buildLessonSlides(title, text, lang, style);
   currentSlideIndex = 0;
@@ -702,6 +744,7 @@ function playCurrentSlide(lang = "English") {
 
   stopAllAudio();
   clearInterval(typingTimer);
+  clearInterval(speechKeepAlive);
 
   const slide = lessonSlides[currentSlideIndex];
   document.getElementById("slideCounter").textContent = `Slide ${currentSlideIndex + 1} / ${lessonSlides.length}`;
@@ -713,24 +756,17 @@ function playCurrentSlide(lang = "English") {
   const progress = ((currentSlideIndex + 1) / lessonSlides.length) * 100;
   document.getElementById("slideProgress").style.width = progress + "%";
 
-  // ፊደል በፊደል እየጻፈ ማሳየት (Typewriter effect)
-  let charIndex = 0;
-  typingTimer = setInterval(() => {
-    if (charIndex < slide.text.length) {
-      bodyEl.textContent += slide.text.charAt(charIndex);
-      charIndex++;
-    } else {
-      clearInterval(typingTimer);
-    }
-  }, 35);
-
-  if (!isPlaying) return;
+  if (!isPlaying) {
+    bodyEl.textContent = slide.text;
+    return;
+  }
 
   const isAmharic = lang.toLowerCase().includes("amharic");
   const langCode = isAmharic ? "am" : "en";
-  const speechChunks = splitForSpeech(slide.heading + "። " + slide.text);
+  // ርዕሱን እና ዋናውን ጽሑፍ ለየብቻ በቅደም ተከተል እንዲያነብ ማድረግ
+  const speechChunks = splitForSpeech(slide.text, 110);
 
-  speakChunks(speechChunks, langCode, 0, () => {
+  speakChunks(speechChunks, langCode, 0, bodyEl, () => {
     slideTimeout = setTimeout(() => {
       if (isPlaying && currentSlideIndex < lessonSlides.length - 1) {
         currentSlideIndex++;
@@ -739,7 +775,7 @@ function playCurrentSlide(lang = "English") {
         isPlaying = false;
         document.getElementById("playPauseBtn").textContent = "🔄 Replay";
       }
-    }, 1000);
+    }, 1200);
   });
 }
 
