@@ -212,7 +212,9 @@ async function loadWebsiteBooks() {
     const foundMap = new Map();
 
     // 1. ከGitHub Repository ውስጥ ሁሉንም HTML እና PDF ፋይሎች መፈለግ
-   const url = `https://api.${"github.com"}/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+// ትክክለኛው መሆን ያለበት (መስመር 215)፦
+const treeUrl = `https://api.${"github.com"}/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
 
     const response = await fetch(treeUrl);
 
