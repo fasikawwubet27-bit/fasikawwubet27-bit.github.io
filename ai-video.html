@@ -641,22 +641,32 @@ function speakChunks(chunks, langCode, index, onComplete) {
     if (!isPlaying) return;
     slideTimeout = setTimeout(() => {
       speakChunks(chunks, langCode, index + 1, onComplete);
-    }, 300);
+    }, 350);
   };
 
-  // ቋንቋው እንግሊዝኛ ከሆነ በቀጥታ የኮምፒውተሩን ፈጣንና ጥርት ያለ ድምፅ ይጠቀማል
   if (langCode === "en") {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(cleanChunk);
-    u.lang = "en-US";
-    u.rate = 0.95;
-    u.onend = playNext;
-    u.onerror = () => setTimeout(playNext, 2500);
-    window.speechSynthesis.speak(u);
+    // Chrome cancel() ካደረገ በኋላ ድምፅ እንዳይቆልፍ 80ms ፋታ መስጠት
+    setTimeout(() => {
+      if (!isPlaying) return;
+      const u = new SpeechSynthesisUtterance(cleanChunk);
+      u.lang = "en-US";
+      u.volume = 1;
+      u.rate = 0.95;
+
+      // በኮምፒውተሩ ላይ ያለ የእንግሊዝኛ ድምፅ በግልጽ መምረጥ
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith("en") && v.localService) || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) u.voice = enVoice;
+
+      u.onend = playNext;
+      u.onerror = () => setTimeout(playNext, 2500);
+      window.speechSynthesis.speak(u);
+    }, 80);
     return;
   }
 
-  // ቋንቋው አማርኛ ከሆነ ከGoogle TTS ድምፅ ያመጣል
+  // አማርኛ ሲሆን ከGoogle TTS ድምፅ ያመጣል
   const ttsBase = ["https:/", "translate." + "googleapis." + "com", "translate_tts"].join("/");
   const audioUrl = ttsBase + "?ie=UTF-8&client=tw-ob&tl=am&q=" + encodeURIComponent(cleanChunk);
 
@@ -671,9 +681,6 @@ function speakChunks(chunks, langCode, index, onComplete) {
     sharedAudio.onerror();
   });
 }
-
-
-
 
 async function startSlideVideo(title, text, lang, style) {
   stopAllAudio();
