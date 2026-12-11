@@ -1,119 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fasikaw Tech | AI Book to Video</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#0b1120;color:#f8fafc;
+books.forEach(book=>{
+  const option=document.createElement("option");
+  option.value=book.path;
+  option.textContent=book.title;
+  bookSelect.appendChild(option);
+ });
+
+ bookSelect.disabled=false;
 }
-header{
- background:#101b32;padding:20px 7%;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:15px;
- border-bottom:1px solid #334155;
-}
-.logo{font-size:23px;font-weight:bold;color:#38bdf8}
-a{color:#38bdf8;text-decoration:none}
-main{max-width:850px;margin:45px auto;padding:20px}
-h1{text-align:center;color:#38bdf8}
-.intro{text-align:center;color:#cbd5e1;line-height:1.7}
-.panel{
- background:#16243c;padding:28px;
- border-radius:15px;border:1px solid #334155;
- margin-top:30px;
-}
-label{display:block;margin:20px 0 9px;font-weight:bold}
-input,select{
- width:100%;padding:14px;border-radius:8px;
- border:1px solid #475569;background:#0b1120;
- color:white;font-size:16px;
-}
-button{
- width:100%;padding:15px;margin-top:25px;
- border:0;border-radius:8px;
- background:#0284c7;color:white;
- font-size:17px;font-weight:bold;cursor:pointer;
-}
-button:hover{background:#0369a1}
-#message{margin-top:18px;color:#facc15;line-height:1.6}
-.note{color:#94a3b8;font-size:13px;line-height:1.6}
-footer{text-align:center;padding:25px;color:#94a3b8}
-</style>
-</head>
-<body>
 
-<header>
- <div class="logo">FASIKAW TECH</div>
- <a href="index.html">← Back to Home</a>
-</header>
+gradeSelect.addEventListener("change",()=>{
+ populateSubjects();
+ bookStatus.textContent="Choose a subject.";
+});
 
-<main>
- <h1>AI Book-to-Video Generator</h1>
- <p class="intro">
- Upload your book, choose your language, and prepare
- to turn your learning materials into educational videos.
- <br>
- መጽሐፍህን ጫን፣ ቋንቋ ምረጥ፣ ወደ ትምህርታዊ ቪዲዮ ለመቀየር ተዘጋጅ።
- </p>
+subjectSelect.addEventListener("change",()=>{
+ populateBooks();
+ bookStatus.textContent="Choose a book.";
+});
 
- <div class="panel">
-  <label for="book">1. Upload your book (PDF)</label>
-  <input type="file" id="book" accept=".pdf,application/pdf">
+bookSelect.addEventListener("change",()=>{
+ pdfInput.value="";
+ selectedBookText="";
+ const book=allBooks.find(b=>b.path===bookSelect.value);
 
-  <label for="language">2. Choose video language</label>
-  <select id="language">
-   <option value="Amharic">Amharic (አማርኛ)</option>
-   <option value="English">English</option>
-   <option value="tigray">Tigray</option>
-   <option value="Afaan Oromo">Afaan Oromo</option>
-   <option value="Arabic">Arabic</option>
-   <option value="French">French</option>
-  </select>
+ bookStatus.textContent=book
+  ? "✓ Selected: " + book.title
+  : "Choose a website book.";
+});
 
-  <label for="style">3. Choose video style</label>
-  <select id="style">
-   <option>Teacher explanation</option>
-   <option>Animated educational video</option>
-   <option>Presentation with narration</option>
-  </select>
+pdfInput.addEventListener("change",()=>{
+ if(pdfInput.files.length) {
+  bookSelect.value="";
+  selectedBookText="";
+  bookStatus.textContent="PDF selected from your computer.";
+ }
+});
 
-  <button onclick="prepareVideo()">Generate Educational Video</button>
-  <div id="message"></div>
-  <p class="note">
-   Supported file: PDF. Video generation requires connecting
-   a secure AI processing service.
-  </p>
- </div>
-</main>
-
-<footer>© 2026 Fasikaw Tech. All Rights Reserved.</footer>
-
-<script>
-function prepareVideo(){
- const file=document.getElementById("book").files[0];
+async function prepareVideo() {
+ const file=pdfInput.files[0];
+ const bookPath=bookSelect.value;
  const language=document.getElementById("language").value;
  const style=document.getElementById("style").value;
- const message=document.getElementById("message");
 
- if(!file){
-  message.textContent="Please upload a PDF book first.";
-  return;
- }
- if(file.type!=="application/pdf"){
-  message.textContent="Please select a PDF file.";
+ if(!file && !bookPath) {
+  message.textContent=
+   "Please upload a PDF or choose a book from the website.";
   return;
  }
 
- message.textContent=
- "Your PDF is selected: "+file.name+
- ". Language: "+language+
- ". Style: "+style+
- ". The AI video generation service must now be connected.";
+ generateBtn.disabled=true;
+ message.textContent="Preparing your learning material...";
+
+ try {
+  let sourceName="";
+
+  if(file) {
+   if(file.type!=="application/pdf" &&
+      !file.name.toLowerCase().endsWith(".pdf")) {
+    throw new Error("Please select a valid PDF file.");
+   }
+   sourceName=file.name;
+
+  } else {
+   const book=allBooks.find(b=>b.path===bookPath);
+
+   if(!book) {
+    throw new Error("Please select a valid website book.");
+   }
+
+   message.textContent="Reading selected website book...";
+
+   const response=await fetch(rawUrl(bookPath));
+
+   if(!response.ok) {
+    throw new Error("Could not read the selected book.");
+   }
+
+   const html=await response.text();
+   const doc=new DOMParser().parseFromString(html,"text/html");
+
+   doc.querySelectorAll(
+    "script,style,noscript,nav,footer,header,button,input"
+   ).forEach(el=>el.remove());
+
+   selectedBookText=(doc.body.innerText  doc.body.textContent  "")
+    .replace(/\s+/g," ").trim();
+
+   if(!selectedBookText) {
+    throw new Error("No readable text found in this HTML book.");
+   }
+
+   sourceName=book.title;
+  }
+
+  message.textContent=
+   "✓ Learning material selected successfully!" +
+   "\nBook: " + sourceName +
+   "\nLanguage: " + language +
+   "\nStyle: " + style +
+   "\n\nThe content is ready for the AI processing service. " +
+   "Video generation is not active until that service is connected.";
+
+ } catch(error) {
+  message.textContent="⚠ " + error.message;
+ } finally {
+  generateBtn.disabled=false;
+ }
 }
+
+loadWebsiteBooks();
 </script>
 
 </body>
