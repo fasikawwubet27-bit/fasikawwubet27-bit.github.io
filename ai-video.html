@@ -209,8 +209,9 @@ async function loadWebsiteBooks() {
  try {
   bookStatus.textContent = "Searching all website books...";
 
-  const url =
-   https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1;
+const url = `https://github.com{OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+
 
   const response = await fetch(url);
 
@@ -392,7 +393,7 @@ async function prepareVideo() {
     "script,style,noscript,nav,footer,header,button,input"
    ).forEach(el=>el.remove());
 
-   selectedBookText=(doc.body.innerText  doc.body.textContent  "")
+  selectedBookText=(doc.body.innerText || doc.body.textContent || "")
     .replace(/\s+/g," ").trim();
 
    if(!selectedBookText) {
@@ -416,6 +417,7 @@ async function prepareVideo() {
   generateBtn.disabled=false;
  }
 }
+generateBtn.addEventListener("click", prepareVideo);
 
 loadWebsiteBooks();
 </script>
