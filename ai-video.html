@@ -165,6 +165,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <footer>© 2026 Fasikaw Tech. All Rights Reserved.</footer>
 <script src="https://cloudflare.com"></script>
 
+
 <script>
 const OWNER = "fasikawwubet27-bit";
 const REPO = "fasikawwubet27-bit.github.io";
@@ -454,8 +455,9 @@ async function prepareVideo() {
 
     // PDF ጽሑፍ ማንበቢያ ተግባር
     async function extractPdfText(source) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cloudflare.com";
+     pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cloudflare.com";
+
       const pdf = await pdfjsLib.getDocument(source).promise;
       let fullText = "";
       const maxPages = Math.min(pdf.numPages, 15);
