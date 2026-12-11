@@ -461,6 +461,16 @@ async function prepareVideo() {
  message.textContent="Preparing your learning material...";
 
  try {
+      // Browser-ኡ ድምፁን እንዲፈቅድ ወዲያውኑ መክፈት (Unlock Audio on Click)
+    window.speechSynthesis.cancel();
+    const unlockSpeech = new SpeechSynthesisUtterance(" ");
+    unlockSpeech.volume = 0;
+    window.speechSynthesis.speak(unlockSpeech);
+
+    sharedAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    sharedAudio.play().catch(() => {});
+
+
   let sourceName="";
 
     // PDF ጽሑፍ ማንበቢያ ተግባር
@@ -627,33 +637,42 @@ function speakChunks(chunks, langCode, index, onComplete) {
     return;
   }
 
-  const ttsBase = ["https:/", "translate." + "googleapis." + "com", "translate_tts"].join("/");
-  const audioUrl = ttsBase + "?ie=UTF-8&client=gtx&tl=" + langCode + "&q=" + encodeURIComponent(cleanChunk);
-
   const playNext = () => {
     if (!isPlaying) return;
     slideTimeout = setTimeout(() => {
       speakChunks(chunks, langCode, index + 1, onComplete);
-    }, 350);
+    }, 300);
   };
 
-  sharedAudio.onended = playNext;
-  sharedAudio.onerror = () => {
+  // ቋንቋው እንግሊዝኛ ከሆነ በቀጥታ የኮምፒውተሩን ፈጣንና ጥርት ያለ ድምፅ ይጠቀማል
+  if (langCode === "en") {
+    window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(cleanChunk);
-    u.lang = langCode === "am" ? "am-ET" : "en-US";
+    u.lang = "en-US";
+    u.rate = 0.95;
     u.onend = playNext;
     u.onerror = () => setTimeout(playNext, 2500);
     window.speechSynthesis.speak(u);
+    return;
+  }
+
+  // ቋንቋው አማርኛ ከሆነ ከGoogle TTS ድምፅ ያመጣል
+  const ttsBase = ["https:/", "translate." + "googleapis." + "com", "translate_tts"].join("/");
+  const audioUrl = ttsBase + "?ie=UTF-8&client=tw-ob&tl=am&q=" + encodeURIComponent(cleanChunk);
+
+  sharedAudio.onended = playNext;
+  sharedAudio.onerror = () => {
+    setTimeout(playNext, Math.max(2500, cleanChunk.length * 60));
   };
 
+  sharedAudio.referrerPolicy = "no-referrer";
   sharedAudio.src = audioUrl;
-  const playPromise = sharedAudio.play();
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      sharedAudio.onerror();
-    });
-  }
+  sharedAudio.play().catch(() => {
+    sharedAudio.onerror();
+  });
 }
+
+
 
 
 async function startSlideVideo(title, text, lang, style) {
