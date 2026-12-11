@@ -200,61 +200,123 @@ function getTitle(path) {
 }
 
 function rawUrl(path) {
+   if (/^https?:\/\//i.test(path)) return path;     
  return "https://raw.githubusercontent.com/" +
  OWNER + "/" + REPO + "/" + BRANCH + "/" +
  path.split("/").map(encodeURIComponent).join("/");
 }
-
+                               
 async function loadWebsiteBooks() {
- try {
-  bookStatus.textContent = "Searching all website books...";
-const url = `https://api.${"github.com"}/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+  try {
+    bookStatus.textContent = "Searching Grade 9 & Computer Science books...";
+    const foundMap = new Map();
 
+    // 1. ከGitHub Repository ውስጥ ሁሉንም HTML እና PDF ፋይሎች መፈለግ
+    const treeUrl = "https://api." + "https://github.com" + OWNER + "/" + REPO + "/git/trees/" + BRANCH + "?recursive=1";
+    const response = await fetch(treeUrl);
 
-  const response = await fetch(url);
+    if (response.ok) {
+      const data = await response.json();
+      (data.tree || []).forEach(item => {
+        if (
+          item.type === "blob" &&
+          /\.(html?|pdf)$/i.test(item.path) &&
+          !["index.html", "ai-video.html"].includes(item.path.split("/").pop().toLowerCase())
+        ) {
+          const fullUrl = rawUrl(item.path);
+          foundMap.set(fullUrl, classifyBook(item.path, fullUrl));
+        }
+      });
+    }
 
-  if(!response.ok) {
-   throw new Error("GitHub repository could not be accessed.");
+    // 2. ከ grade9/index.html እና dld-quiz.html ውስጥ የተገናኙ ሊንኮችንና PDF መጽሐፍትን መሰብሰብ
+    const sourcePages = [
+      { page: "grade9/index.html", defaultGrade: "Grade 9" },
+      { page: "dld-quiz.html", defaultGrade: "Computer Science (University)" }
+    ];
+
+    for (const src of sourcePages) {
+      try {
+        const res = await fetch(rawUrl(src.page));
+        if (!res.ok) continue;
+        const htmlText = await res.text();
+        const doc = new DOMParser().parseFromString(htmlText, "text/html");
+
+        doc.querySelectorAll("a[href], iframe[src], embed[src], [data-file], [data-url]").forEach(el => {
+          const rawLink = el.getAttribute("href") || el.getAttribute("src") || el.getAttribute("data-file") || el.getAttribute("data-url");
+          if (!rawLink || rawLink.startsWith("#") || rawLink.startsWith("mailto:") || rawLink.startsWith("tel:")) return;
+
+          if (/\.(pdf|html?)($|\?)/i.test(rawLink) || rawLink.includes("https://google.com")) {
+            let resolvedUrl = rawLink;
+            if (!/^https?:\/\//i.test(rawLink)) {
+              const baseFolder = src.page.includes("/") ? src.page.split("/")[0] + "/" : "";
+              const cleanPath = rawLink.replace(/^\.?\//, "");
+              resolvedUrl = rawUrl(cleanPath.startsWith(baseFolder) ? cleanPath : baseFolder + cleanPath);
+            }
+
+            if (!foundMap.has(resolvedUrl)) {
+              const linkTitle = (el.textContent || "").trim() || decodeURIComponent(rawLink.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "));
+              foundMap.set(resolvedUrl, {
+                path: resolvedUrl,
+                title: linkTitle,
+                grade: src.defaultGrade,
+                subject: detectSubject(linkTitle + " " + rawLink)
+              });
+            }
+          }
+        });
+      } catch (e) {
+        console.warn("Could not scan:", src.page, e);
+      }
+    }
+
+    allBooks = Array.from(foundMap.values());
+    populateGrades();
+    bookStatus.textContent = `✓ Loaded ${allBooks.length} books (Grade 9 & Computer Science).`;
+  } catch (err) {
+    gradeSelect.innerHTML = '<option value="">Could not load books</option>';
+    bookStatus.textContent = "⚠️ " + err.message;
   }
-
-  const data = await response.json();
-
-  if(data.truncated) {
-   throw new Error("Repository file list was incomplete.");
-  }
-
-  allBooks = data.tree
-   .filter(item =>
-    item.type === "blob" &&
-    /\.html?$/i.test(item.path) &&
-    !["index.html","ai-video.html"].includes(
-      item.path.split("/").pop().toLowerCase()
-    )
-   )
-   .map(item => ({
-    path:item.path,
-    title:getTitle(item.path),
-    grade:getGrade(item.path),
-    subject:getSubject(item.path)
-   }))
-   .sort((a,b)=>a.title.localeCompare(b.title));
-
-  if(!allBooks.length) {
-   throw new Error("No HTML learning files were found.");
-  }
-
-  populateGrades();
-
-  bookStatus.textContent =
-   "✓ Found " + allBooks.length +
-   " HTML files in your website library.";
-
- } catch(error) {
-  bookStatus.textContent = "⚠ " + error.message;
-  gradeSelect.innerHTML =
-   '<option value="">Could not load books</option>';
- }
 }
+
+function classifyBook(path, fullUrl) {
+  const lower = path.toLowerCase();
+  let grade = "Other / Unclassified";
+  if (lower.includes("grade9") || lower.includes("grade-9") || lower.includes("grade 9")) grade = "Grade 9";
+  else if (lower.includes("grade10") || lower.includes("grade-10")) grade = "Grade 10";
+  else if (lower.includes("grade11") || lower.includes("grade-11")) grade = "Grade 11";
+  else if (lower.includes("grade12") || lower.includes("grade-12")) grade = "Grade 12";
+  else if (lower.includes("oop") || lower.includes("java") || lower.includes("c++") || lower.includes("dld") || lower.includes("fdbs") || lower.includes("database")) {
+    grade = "Computer Science (University)";
+  }
+
+  const fileName = path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+  return {
+    path: fullUrl,
+    title: fileName,
+    grade: grade,
+    subject: detectSubject(path)
+  };
+}
+
+function detectSubject(text) {
+  const t = text.toLowerCase();
+  if (t.includes("math")) return "Mathematics";
+  if (t.includes("english")) return "English";
+  if (t.includes("phys")) return "Physics";
+  if (t.includes("chem")) return "Chemistry";
+  if (t.includes("bio")) return "Biology";
+  if (t.includes("hist")) return "History";
+  if (t.includes("geo")) return "Geography";
+  if (t.includes("citizen")) return "Citizenship";
+  if (t.includes("it") || t.includes("information")) return "Information Technology";
+  if (t.includes("java") || t.includes("oop")) return "Java OOP";
+  if (t.includes("c++") || t.includes("cpp")) return "C++ Programming";
+  if (t.includes("dld") || t.includes("digital")) return "Digital Logic Design";
+  if (t.includes("db") || t.includes("database") || t.includes("fdbs")) return "Database Systems";
+  return "General Course";
+}
+
 
 function populateGrades() {
  const grades = [...new Set(allBooks.map(b=>b.grade))];
@@ -369,37 +431,28 @@ async function prepareVideo() {
    }
    sourceName=file.name;
 
-  } else {
-   const book=allBooks.find(b=>b.path===bookPath);
+      } else {
+      const book = allBooks.find(b => b.path === bookPath);
+      if (!book) throw new Error("Please select a valid website book.");
 
-   if(!book) {
-    throw new Error("Please select a valid website book.");
-   }
+      if (book.path.toLowerCase().includes(".pdf") || book.path.includes("https://google.com")) {
+        message.textContent = "Reading selected PDF textbook...";
+        selectedBookText = "PDF Textbook selected: " + book.title + " (" + book.path + ")";
+        sourceName = book.title;
+      } else {
+        message.textContent = "Reading selected website book...";
+        const response = await fetch(rawUrl(bookPath));
+        if (!response.ok) throw new Error("Could not read the selected book.");
 
-   message.textContent="Reading selected website book...";
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        doc.querySelectorAll("script,style,noscript,nav,footer,header,button,input").forEach(el => el.remove());
 
-   const response=await fetch(rawUrl(bookPath));
-
-   if(!response.ok) {
-    throw new Error("Could not read the selected book.");
-   }
-
-   const html=await response.text();
-   const doc=new DOMParser().parseFromString(html,"text/html");
-
-   doc.querySelectorAll(
-    "script,style,noscript,nav,footer,header,button,input"
-   ).forEach(el=>el.remove());
-
-  selectedBookText=(doc.body.innerText || doc.body.textContent || "")
-    .replace(/\s+/g," ").trim();
-
-   if(!selectedBookText) {
-    throw new Error("No readable text found in this HTML book.");
-   }
-
-   sourceName=book.title;
-  }
+        selectedBookText = (doc.body.innerText || doc.body.textContent || "").replace(/\s+/g, " ").trim();
+        if (!selectedBookText) throw new Error("No readable text found in this HTML book.");
+        sourceName = book.title;
+      }
+    }
 
   message.textContent=
    "✓ Learning material selected successfully!" +
