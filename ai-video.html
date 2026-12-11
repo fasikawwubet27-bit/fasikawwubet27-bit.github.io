@@ -229,8 +229,7 @@ async function loadWebsiteBooks() {
         }
       });
     }
-
-    // 2. ከ grade9/index.html እና dld-quiz.html ውስጥ የተገናኙ ሊንኮችንና PDF መጽሐፍትን መሰብሰብ
+     // 2. ከ grade9/index.html እና dld-quiz.html ውስጥ ሊንኮችን መሰብሰብ
     const sourcePages = [
       { page: "grade9/index.html", defaultGrade: "Grade 9" },
       { page: "dld-quiz.html", defaultGrade: "Computer Science (University)" }
@@ -238,7 +237,7 @@ async function loadWebsiteBooks() {
 
     for (const src of sourcePages) {
       try {
-        const res = await fetch(rawUrl(src.page));
+        const res = await fetch(src.page);
         if (!res.ok) continue;
         const htmlText = await res.text();
         const doc = new DOMParser().parseFromString(htmlText, "text/html");
@@ -247,7 +246,7 @@ async function loadWebsiteBooks() {
           const rawLink = el.getAttribute("href") || el.getAttribute("src") || el.getAttribute("data-file") || el.getAttribute("data-url");
           if (!rawLink || rawLink.startsWith("#") || rawLink.startsWith("mailto:") || rawLink.startsWith("tel:")) return;
 
-          if (/\.(pdf|html?)($|\?)/i.test(rawLink) || rawLink.includes("https://google.com")) {
+          if (/\.(pdf|html?)($|\?)/i.test(rawLink) || rawLink.includes("drive.") || rawLink.includes("docs.")) {
             let resolvedUrl = rawLink;
             if (!/^https?:\/\//i.test(rawLink)) {
               const baseFolder = src.page.includes("/") ? src.page.split("/")[0] + "/" : "";
@@ -270,8 +269,7 @@ async function loadWebsiteBooks() {
         console.warn("Could not scan:", src.page, e);
       }
     }
-
-    allBooks = Array.from(foundMap.values());
+ allBooks = Array.from(foundMap.values());
     populateGrades();
     bookStatus.textContent = `✓ Loaded ${allBooks.length} books (Grade 9 & Computer Science).`;
   } catch (err) {
