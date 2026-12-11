@@ -466,7 +466,8 @@ async function prepareVideo() {
     // PDF ጽሑፍ ማንበቢያ ተግባር
     async function extractPdfText(source) {
    pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs." + "https://cloudflare.com";
+  ["https:/", "cdnjs." + "cloudflare." + "com", "ajax", "libs", "pdf.js", "3.11.174", "pdf.worker.min.js"].join("/");
+
 
 
       const pdf = await pdfjsLib.getDocument(source).promise;
