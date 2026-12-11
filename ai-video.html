@@ -512,7 +512,7 @@ async function prepareVideo() {
     }
 
      // ጽሑፉን ወደ ስላይዶች መከፋፈል እና በድምፅ ማጫወት
-    startSlideVideo(sourceName, selectedBookText, language, style);
+await startSlideVideo(sourceName, selectedBookText, language, style);
 
     message.textContent = `✓ Playing educational lesson for "${sourceName}" (${language} - ${style})`;
   } catch (error) {
@@ -522,16 +522,29 @@ async function prepareVideo() {
   }
 }
 
-// ===== Audio + Slides Video Engine =====
+// ===== Audio + Slides Video Engine (with Auto-Amharic Translation & Typewriter Effect) =====
 let lessonSlides = [];
 let currentSlideIndex = 0;
 let isPlaying = false;
+let typingTimer = null;
 
-function buildLessonSlides(title, rawText, lang, style) {
+// ነፃ የትርጉም ተግባር (እንግሊዝኛውን ወደ አማርኛ ይተረጉማል)
+async function translateToAmharic(text) {
+  try {
+    const url = "https://googleapis.com" + encodeURIComponent(text);
+    const res = await fetch(url);
+    if (!res.ok) return text;
+    const data = await res.json();
+    return data[0].map(item => item[0]).join("");
+  } catch (e) {
+    return text;
+  }
+}
+
+async function buildLessonSlides(title, rawText, lang, style) {
   const clean = rawText.replace(/\s+/g, " ").trim();
   const sentences = clean.split(/(?<=[.!?።])\s+/).filter(s => s.length > 15);
   const slides = [];
-
   const isAmharic = lang.toLowerCase().includes("amharic");
 
   slides.push({
@@ -542,11 +555,15 @@ function buildLessonSlides(title, rawText, lang, style) {
   });
 
   const chunkSize = 2;
-  const maxSlides = 12;
+  const maxSlides = 10;
   for (let i = 0; i < sentences.length && slides.length < maxSlides; i += chunkSize) {
-    const chunk = sentences.slice(i, i + chunkSize).join(" ");
+    let chunk = sentences.slice(i, i + chunkSize).join(" ");
+    if (isAmharic) {
+      message.textContent = `Translating slide ${slides.length} to Amharic...`;
+      chunk = await translateToAmharic(chunk);
+    }
     slides.push({
-      heading: isAmharic ? `ክፍል ${slides.length} — ዋና ነጥብ` : `Part ${slides.length} — Key Concept`,
+      heading: isAmharic ? `ክፍል ${slides.length} — ዋና ማብራሪያ` : `Part ${slides.length} — Key Concept`,
       text: chunk
     });
   }
@@ -561,9 +578,11 @@ function buildLessonSlides(title, rawText, lang, style) {
   return slides;
 }
 
-function startSlideVideo(title, text, lang, style) {
+async function startSlideVideo(title, text, lang, style) {
   window.speechSynthesis.cancel();
-  lessonSlides = buildLessonSlides(title, text, lang, style);
+  clearInterval(typingTimer);
+
+  lessonSlides = await buildLessonSlides(title, text, lang, style);
   currentSlideIndex = 0;
   isPlaying = true;
 
@@ -574,25 +593,41 @@ function startSlideVideo(title, text, lang, style) {
   playCurrentSlide(lang);
 }
 
+// ጽሑፉን እንደ ሰሌዳ እየጻፈ የሚያሳይ (Typewriter) እና የሚያነብ ተግባር
 function playCurrentSlide(lang = "English") {
   if (!lessonSlides.length) return;
 
+  clearInterval(typingTimer);
   const slide = lessonSlides[currentSlideIndex];
   document.getElementById("slideCounter").textContent = `Slide ${currentSlideIndex + 1} / ${lessonSlides.length}`;
   document.getElementById("slideHeading").textContent = slide.heading;
-  document.getElementById("slideBody").textContent = slide.text;
+
+  const bodyEl = document.getElementById("slideBody");
+  bodyEl.textContent = "";
 
   const progress = ((currentSlideIndex + 1) / lessonSlides.length) * 100;
   document.getElementById("slideProgress").style.width = progress + "%";
 
+  // ፊደል በፊደል እየጻፈ ማሳየት (Typewriter effect)
+  let charIndex = 0;
+  typingTimer = setInterval(() => {
+    if (charIndex < slide.text.length) {
+      bodyEl.textContent += slide.text.charAt(charIndex);
+      charIndex++;
+    } else {
+      clearInterval(typingTimer);
+    }
+  }, 35);
+
   window.speechSynthesis.cancel();
   if (!isPlaying) return;
 
+  const isAmharic = lang.toLowerCase().includes("amharic");
   const utterance = new SpeechSynthesisUtterance(slide.heading + ". " + slide.text);
-  utterance.lang = lang.toLowerCase().includes("amharic") ? "am-ET" : "en-US";
+  utterance.lang = isAmharic ? "am-ET" : "en-US";
   utterance.rate = 0.95;
 
-  utterance.onend = () => {
+  const goNext = () => {
     if (isPlaying && currentSlideIndex < lessonSlides.length - 1) {
       currentSlideIndex++;
       playCurrentSlide(lang);
@@ -602,7 +637,17 @@ function playCurrentSlide(lang = "English") {
     }
   };
 
-  window.speechSynthesis.speak(utterance);
+  utterance.onend = () => setTimeout(goNext, 1200);
+
+  // ኮምፒውተሩ ላይ የአማርኛ ድምፅ ከሌለ ስላይዱ ቆሞ እንዳይቀር በጊዜ ቆጣሪ እንዲቀጥል ማድረግ
+  const voices = window.speechSynthesis.getVoices();
+  const hasAmharicVoice = voices.some(v => v.lang.toLowerCase().includes("am"));
+  if (isAmharic && !hasAmharicVoice) {
+    const readTime = Math.max(5000, slide.text.length * 65);
+    setTimeout(goNext, readTime);
+  } else {
+    window.speechSynthesis.speak(utterance);
+  }
 }
 
 document.getElementById("playPauseBtn").addEventListener("click", () => {
