@@ -1,3 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fasikaw Tech | AI Book to Video</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#0b1120;color:#f8fafc;
+}
+header{
+ background:#101b32;padding:20px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+ border-bottom:1px solid #334155;
+}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8}
+a{color:#38bdf8;text-decoration:none}
+main{max-width:850px;margin:45px auto;padding:20px}
+h1{text-align:center;color:#38bdf8}
+.intro{text-align:center;color:#cbd5e1;line-height:1.7}
+.panel{
+ background:#16243c;padding:28px;
+ border-radius:15px;border:1px solid #334155;
+ margin-top:30px;
+}
+label{display:block;margin:20px 0 9px;font-weight:bold}
+input,select{
+ width:100%;padding:14px;border-radius:8px;
+ border:1px solid #475569;background:#0b1120;
+ color:white;font-size:16px;
+}
+button{
+ width:100%;padding:15px;margin-top:25px;
+ border:0;border-radius:8px;
+ background:#0284c7;color:white;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#0369a1}
+button:disabled{opacity:.5;cursor:not-allowed}
+#message{margin-top:18px;color:#facc15;line-height:1.7}
+.note{color:#94a3b8;font-size:13px;line-height:1.6}
+.divider{
+ text-align:center;color:#94a3b8;
+ margin:25px 0;border-bottom:1px solid #334155;
+ line-height:.1em;
+}
+.divider span{background:#16243c;padding:0 12px}
+.book-section{
+ background:#101b32;padding:18px;
+ border:1px solid #334155;border-radius:10px;
+ margin-top:12px;
+}
+.status{font-size:13px;color:#38bdf8;margin-top:12px}
+footer{text-align:center;padding:25px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FASIKAW TECH</div>
+ <a href="index.html">← Back to Home</a>
+</header>
+
+<main>
+ <h1>AI Book-to-Video Generator</h1>
+ <p class="intro">
+ Upload your book or select a book from our website.
+ Choose your language and prepare educational videos.
+ <br>
+ መጽሐፍህን ጫን ወይም ከድረገጹ ምረጥ።
+ </p>
+
+ <div class="panel">
+
+  <h3>📚 Choose Your Learning Material</h3>
+
+  <div class="book-section">
+   <label for="grade">1. Choose Grade / Class</label>
+   <select id="grade" disabled>
+    <option value="">Loading books...</option>
+   </select>
+
+   <label for="subject">2. Choose Subject</label>
+   <select id="subject" disabled>
+    <option value="">Select grade first</option>
+   </select>
+
+   <label for="websiteBook">3. Choose Book from Website</label>
+   <select id="websiteBook" disabled>
+    <option value="">Loading website books...</option>
+   </select>
+
+   <div id="bookStatus" class="status">
+    Connecting to Fasikaw Tech Library...
+   </div>
+  </div>
+
+  <div class="divider"><span>OR</span></div>
+
+  <label for="book">Upload PDF from Your Computer</label>
+  <input type="file" id="book" accept=".pdf,application/pdf">
+
+  <label for="language">4. Choose Video Language</label>
+  <select id="language">
+   <option value="Amharic">Amharic (አማርኛ)</option>
+   <option value="English">English</option>
+   <option value="Tigray">Tigray</option>
+   <option value="Afaan Oromo">Afaan Oromo</option>
+   <option value="Arabic">Arabic</option>
+   <option value="French">French</option>
+  </select>
+
+  <label for="style">5. Choose Video Style</label>
+  <select id="style">
+   <option>Teacher explanation</option>
+   <option>Animated educational video</option>
+   <option>Presentation with narration</option>
+  </select>
+
+  <button id="generateBtn" onclick="prepareVideo()">
+   Generate Educational Video
+  </button>
+
+  <div id="message"></div>
+
+  <p class="note">
+   Supported sources: Website HTML books and PDF files.
+   Website books are discovered automatically from the
+   public GitHub repository.
+   Actual video generation requires connecting a secure
+   AI processing service.
+  </p>
+ </div>
+</main>
+
+<footer>© 2026 Fasikaw Tech. All Rights Reserved.</footer>
+
+<script>
+const OWNER = "fasikawwubet27-bit";
+const REPO = "fasikawwubet27-bit.github.io";
+const BRANCH = "main";
+
+const gradeSelect = document.getElementById("grade");
+const subjectSelect = document.getElementById("subject");
+const bookSelect = document.getElementById("websiteBook");
+const pdfInput = document.getElementById("book");
+const bookStatus = document.getElementById("bookStatus");
+const message = document.getElementById("message");
+const generateBtn = document.getElementById("generateBtn");
+
+let allBooks = [];
+let selectedBookText = "";
+
+function getGrade(path) {
+ const s = path.toLowerCase();
+
+ const folder = s.match(/grade[\s_-]*(9|10|11|12)/);
+ if(folder) return "Grade " + folder[1];
+
+ const match = s.match(/(?:^|[_/-])(9|10|11|12)(?:tf|sa|stf|_|\b)/i);
+ if(match) return "Grade " + match[1];
+
+ return "Other / Unclassified";
+}
+
+function getSubject(path) {
+ const s = path.toLowerCase();
+
+ const rules = [
+  [/mathematics|maths|math/, "Mathematics"],
+  [/physics/, "Physics"],
+  [/chemistry/, "Chemistry"],
+  [/biology/, "Biology"],
+  [/database/, "Database Systems"],
+  [/computer.?science|cpp.?programming|java.?oop|programming/, "Computer Science"],
+  [/digital.?systems/, "Digital Systems"],
+  [/english/, "English"],
+  [/geography/, "Geography"],
+  [/history/, "History"],
+  [/economics/, "Economics"],
+  [/civics/, "Civics"],
+  [/amharic/, "Amharic"]
+ ];
+
+ for(const [pattern, subject] of rules) {
+  if(pattern.test(s)) return subject;
+ }
+
+ return "Other / Mixed";
+}
+
+function getTitle(path) {
+ return path.split("/").pop()
+  .replace(/\.html$/i,"")
+  .replace(/[_-]+/g," ")
+  .replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function rawUrl(path) {
+ return "https://raw.githubusercontent.com/" +
+ OWNER + "/" + REPO + "/" + BRANCH + "/" +
+ path.split("/").map(encodeURIComponent).join("/");
+}
+
+async function loadWebsiteBooks() {
+ try {
+  bookStatus.textContent = "Searching all website books...";
+
+  const url =
+   https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1;
+
+  const response = await fetch(url);
+
+  if(!response.ok) {
+   throw new Error("GitHub repository could not be accessed.");
+  }
+
+  const data = await response.json();
+
+  if(data.truncated) {
+   throw new Error("Repository file list was incomplete.");
+  }
+
+  allBooks = data.tree
+   .filter(item =>
+    item.type === "blob" &&
+    /\.html?$/i.test(item.path) &&
+    !["index.html","ai-video.html"].includes(
+      item.path.split("/").pop().toLowerCase()
+    )
+   )
+   .map(item => ({
+    path:item.path,
+    title:getTitle(item.path),
+    grade:getGrade(item.path),
+    subject:getSubject(item.path)
+   }))
+   .sort((a,b)=>a.title.localeCompare(b.title));
+
+  if(!allBooks.length) {
+   throw new Error("No HTML learning files were found.");
+  }
+
+  populateGrades();
+
+  bookStatus.textContent =
+   "✓ Found " + allBooks.length +
+   " HTML files in your website library.";
+
+ } catch(error) {
+  bookStatus.textContent = "⚠ " + error.message;
+  gradeSelect.innerHTML =
+   '<option value="">Could not load books</option>';
+ }
+}
+
+function populateGrades() {
+ const grades = [...new Set(allBooks.map(b=>b.grade))];
+
+ gradeSelect.innerHTML =
+  '<option value="">Choose Grade</option>';
+
+ grades.forEach(grade=>{
+  const option=document.createElement("option");
+  option.value=grade;
+  option.textContent=grade;
+  gradeSelect.appendChild(option);
+ });
+
+ gradeSelect.disabled=false;
+}
+
+function populateSubjects() {
+ const grade=gradeSelect.value;
+
+ const books=allBooks.filter(b=>b.grade===grade);
+ const subjects=[...new Set(books.map(b=>b.subject))];
+
+ subjectSelect.innerHTML =
+  '<option value="">Choose Subject</option>';
+
+ subjects.forEach(subject=>{
+  const option=document.createElement("option");
+  option.value=subject;
+  option.textContent=subject;
+  subjectSelect.appendChild(option);
+ });
+
+ subjectSelect.disabled=false;
+ bookSelect.innerHTML =
+  '<option value="">Choose Book</option>';
+ bookSelect.disabled=true;
+}
+
+function populateBooks() {
+ const grade=gradeSelect.value;
+ const subject=subjectSelect.value;
+
+ const books=allBooks.filter(b=>
+  b.grade===grade && b.subject===subject
+ );
+
+ bookSelect.innerHTML =
+  '<option value="">Choose Your Book</option>';
+
+
 books.forEach(book=>{
   const option=document.createElement("option");
   option.value=book.path;
