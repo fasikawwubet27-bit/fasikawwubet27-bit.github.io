@@ -526,8 +526,10 @@ let lessonSlides = [];
 let currentSlideIndex = 0;
 let isPlaying = false;
 let typingTimer = null;
-let currentAudio = null;
+let sharedAudio = new Audio();
+sharedAudio.preload = "auto";
 let slideTimeout = null;
+
 
 // እንግሊዝኛውን ወደ አማርኛ መተርጎሚያ
 async function translateToAmharic(text) {
@@ -583,16 +585,15 @@ async function buildLessonSlides(title, rawText, lang, style) {
 function stopAllAudio() {
   window.speechSynthesis.cancel();
   clearTimeout(slideTimeout);
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.src = "";
-    currentAudio = null;
-  }
+  try {
+    sharedAudio.pause();
+    sharedAudio.removeAttribute("src");
+    sharedAudio.load();
+  } catch (e) {}
 }
 
-// ረጅም ጽሑፍን ለድምፅ አንባቢው እንዲመች አሳጥሮ የሚከፋፍል
-function splitForSpeech(text, maxLen = 160) {
-  const parts = text.split(/(?<=[.!?።፣])\s+/);
+function splitForSpeech(text, maxLen = 130) {
+  const parts = text.split(/(?<=[.!?።፣;:])\s+/);
   const chunks = [];
   let current = "";
   for (const p of parts) {
@@ -600,46 +601,60 @@ function splitForSpeech(text, maxLen = 160) {
       current = (current + " " + p).trim();
     } else {
       if (current) chunks.push(current);
-      current = p.slice(0, maxLen);
+      if (p.length > maxLen) {
+        for (let i = 0; i < p.length; i += maxLen) {
+          chunks.push(p.slice(i, i + maxLen));
+        }
+        current = "";
+      } else {
+        current = p;
+      }
     }
   }
   if (current) chunks.push(current);
   return chunks.filter(Boolean);
 }
 
-// እውነተኛ የአማርኛ ወይም የእንግሊዝኛ ድምፅ ማጫወቻ
 function speakChunks(chunks, langCode, index, onComplete) {
   if (!isPlaying || index >= chunks.length) {
     if (isPlaying && onComplete) onComplete();
     return;
   }
 
-  const ttsBase = ["https:/", "translate." + "googleapis." + "com", "translate_tts"].join("/");
-  const audioUrl = ttsBase + "?ie=UTF-8&client=tw-ob&tl=" + langCode + "&q=" + encodeURIComponent(chunks[index]);
+  const cleanChunk = chunks[index].replace(/[^\p{L}\p{N}\s.,!?።፣]/gu, " ").trim();
+  if (!cleanChunk) {
+    speakChunks(chunks, langCode, index + 1, onComplete);
+    return;
+  }
 
-  currentAudio = new Audio(audioUrl);
-  currentAudio.onended = () => {
-    if (isPlaying) speakChunks(chunks, langCode, index + 1, onComplete);
+  const ttsBase = ["https:/", "translate." + "googleapis." + "com", "translate_tts"].join("/");
+  const audioUrl = ttsBase + "?ie=UTF-8&client=gtx&tl=" + langCode + "&q=" + encodeURIComponent(cleanChunk);
+
+  const playNext = () => {
+    if (!isPlaying) return;
+    slideTimeout = setTimeout(() => {
+      speakChunks(chunks, langCode, index + 1, onComplete);
+    }, 350);
   };
-  currentAudio.onerror = () => {
-    // ኢንተርኔት ወይም TTS ቢዘጋ በBrowser ድምፅ ይሞክራል
-    const u = new SpeechSynthesisUtterance(chunks[index]);
+
+  sharedAudio.onended = playNext;
+  sharedAudio.onerror = () => {
+    const u = new SpeechSynthesisUtterance(cleanChunk);
     u.lang = langCode === "am" ? "am-ET" : "en-US";
-    u.onend = () => {
-      if (isPlaying) speakChunks(chunks, langCode, index + 1, onComplete);
-    };
-    u.onerror = () => {
-      slideTimeout = setTimeout(() => {
-        if (isPlaying) speakChunks(chunks, langCode, index + 1, onComplete);
-      }, 3000);
-    };
+    u.onend = playNext;
+    u.onerror = () => setTimeout(playNext, 2500);
     window.speechSynthesis.speak(u);
   };
 
-  currentAudio.play().catch(() => {
-    currentAudio.onerror();
-  });
+  sharedAudio.src = audioUrl;
+  const playPromise = sharedAudio.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      sharedAudio.onerror();
+    });
+  }
 }
+
 
 async function startSlideVideo(title, text, lang, style) {
   stopAllAudio();
