@@ -163,6 +163,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 </main>
 
 <footer>© 2026 Fasikaw Tech. All Rights Reserved.</footer>
+<script src="https://cloudflare.com"></script>
 
 <script>
 const OWNER = "fasikawwubet27-bit";
@@ -451,20 +452,35 @@ async function prepareVideo() {
  try {
   let sourceName="";
 
-  if(file) {
-   if(file.type!=="application/pdf" &&
-      !file.name.toLowerCase().endsWith(".pdf")) {
-    throw new Error("Please select a valid PDF file.");
-   }
-   sourceName=file.name;
+    // PDF ጽሑፍ ማንበቢያ ተግባር
+    async function extractPdfText(source) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cloudflare.com";
+      const pdf = await pdfjsLib.getDocument(source).promise;
+      let fullText = "";
+      const maxPages = Math.min(pdf.numPages, 15);
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        fullText += content.items.map(item => item.str).join(" ") + "\n";
+      }
+      return fullText.replace(/\s+/g, " ").trim();
+    }
 
-      } else {
+    if (file) {
+      message.textContent = "Reading uploaded PDF pages...";
+      const arrayBuffer = await file.arrayBuffer();
+      selectedBookText = await extractPdfText({ data: arrayBuffer });
+      if (!selectedBookText) throw new Error("No readable text found in this PDF.");
+      sourceName = file.name.replace(/\.pdf$/i, "");
+    } else {
       const book = allBooks.find(b => b.path === bookPath);
       if (!book) throw new Error("Please select a valid website book.");
 
-      if (book.path.toLowerCase().includes(".pdf") || book.path.includes("https://google.com")) {
-        message.textContent = "Reading selected PDF textbook...";
-        selectedBookText = "PDF Textbook selected: " + book.title + " (" + book.path + ")";
+      if (book.path.toLowerCase().includes(".pdf")) {
+        message.textContent = "Reading PDF textbook from website...";
+        selectedBookText = await extractPdfText(book.path);
+        if (!selectedBookText) throw new Error("No readable text found in this PDF.");
         sourceName = book.title;
       } else {
         message.textContent = "Reading selected website book...";
