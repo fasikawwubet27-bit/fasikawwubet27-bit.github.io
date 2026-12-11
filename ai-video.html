@@ -208,11 +208,7 @@ function rawUrl(path) {
 async function loadWebsiteBooks() {
  try {
   bookStatus.textContent = "Searching all website books...";
-
-const url = `https://github.com{OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
-
-
-
+const url = "https://api." + "https://github.com" + OWNER + "/" + REPO + "/git/trees/" + BRANCH + "?recursive=1";
   const response = await fetch(url);
 
   if(!response.ok) {
