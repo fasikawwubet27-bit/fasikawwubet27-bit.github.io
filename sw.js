@@ -1,4 +1,4 @@
-const CACHE_NAME = "fasikaw-tech-v7";
+const CACHE_NAME = "fasikaw-tech-v8";
 
 const ASSETS_TO_CACHE = [
   "./",
