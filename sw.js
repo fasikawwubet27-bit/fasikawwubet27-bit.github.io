@@ -1,4 +1,4 @@
-const CACHE_NAME = "fasikaw-tech-v6";
+const CACHE_NAME = "fasikaw-tech-v7";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -10,7 +10,7 @@ const ASSETS_TO_CACHE = [
   "./icon-512.png",
   "./icon-192.jpg",
   "./icon-512.jpg",
-  "./photo_2026-11-22_13-45-28.jpg",
+  "./new-photo.jpg",
   "./dld-quiz.html",
   "./Chapter1_10TF_10SA_fasikaw.html",
   "./Chapter1_Digital_Systems_Quiz_fasikaw.html",
